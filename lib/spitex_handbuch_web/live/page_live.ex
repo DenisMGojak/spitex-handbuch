@@ -25,11 +25,19 @@ defmodule SpitexHandbuchWeb.PageLive do
         <div class="px-4 py-6 sm:px-0">
           <div class="bg-white overflow-hidden shadow rounded-lg">
             <div class="px-4 py-5 sm:p-6">
-              <h2 class="text-lg font-medium text-gray-900 mb-4">Willkommen zum Spitex Bemeda Handbuch</h2>
-              <p class="text-gray-600 mb-6">
-                Dieses digitale Handbuch enthält alle wichtigen Informationen, Prozesse und Richtlinien
-                für die Spitex Bemeda Organisation.
-              </p>
+              <div class="flex justify-between items-start mb-6">
+                <div>
+                  <h2 class="text-lg font-medium text-gray-900 mb-2">Willkommen zum Spitex Bemeda Handbuch</h2>
+                  <p class="text-gray-600">
+                    Dieses digitale Handbuch enthält alle wichtigen Informationen, Prozesse und Richtlinien
+                    für die Spitex Bemeda Organisation.
+                  </p>
+                </div>
+                <a href="/create-process" class="bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700 flex items-center space-x-2">
+                  <i class="fas fa-plus"></i>
+                  <span>Neuen Prozess erstellen</span>
+                </a>
+              </div>
 
               <!-- Navigation Menu -->
               <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">

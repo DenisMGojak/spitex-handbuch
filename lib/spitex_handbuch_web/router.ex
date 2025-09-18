@@ -27,7 +27,16 @@ defmodule SpitexHandbuchWeb.Router do
     pipe_through :browser
 
     live "/", PageLive, :index
-    live "/pages/:slug", PageViewerLive, :show
+  end
+
+  scope "/", SpitexHandbuchWeb do
+    pipe_through [:browser, :require_authenticated_user]
+
+    live_session :require_authenticated_user,
+      on_mount: [{SpitexHandbuchWeb.UserAuth, :ensure_authenticated}] do
+      live "/pages/:slug", PageViewerLive, :show
+      live "/create-process", ProcessCreatorLive, :new
+    end
   end
 
   # Authentication routes

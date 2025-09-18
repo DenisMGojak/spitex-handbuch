@@ -98,6 +98,65 @@ let liveSocket = new LiveSocket("/live", Socket, {
   hooks: Hooks
 })
 
+// Hook for Department Mappings
+Hooks.DepartmentMappings = {
+  mounted() {
+    this.updateMappingIndices()
+  },
+
+  updated() {
+    this.updateMappingIndices()
+  },
+
+  updateMappingIndices() {
+    const mappingItems = this.el.querySelectorAll('.mapping-item')
+    mappingItems.forEach((item, index) => {
+      item.setAttribute('data-index', index)
+      // Update form field names to maintain proper indexing
+      const inputs = item.querySelectorAll('input, select')
+      inputs.forEach(input => {
+        const name = input.getAttribute('name')
+        if (name) {
+          const newName = name.replace(/\[\d+\]/, `[${index}]`)
+          input.setAttribute('name', newName)
+        }
+      })
+    })
+  }
+}
+
+// Hook for Process Steps
+Hooks.ProcessSteps = {
+  mounted() {
+    this.updateStepIndices()
+  },
+
+  updated() {
+    this.updateStepIndices()
+  },
+
+  updateStepIndices() {
+    const stepItems = this.el.querySelectorAll('.step-item')
+    stepItems.forEach((item, index) => {
+      item.setAttribute('data-index', index)
+      // Update step title
+      const titleElement = item.querySelector('h4')
+      if (titleElement) {
+        titleElement.textContent = `Schritt ${index + 1}`
+      }
+      // Update form field names to maintain proper indexing
+      const inputs = item.querySelectorAll('input, select, textarea')
+      inputs.forEach(input => {
+        const name = input.getAttribute('name')
+        if (name) {
+          const newName = name.replace(/\[\d+\]/, `[${index}]`)
+          input.setAttribute('name', newName)
+        }
+      })
+    })
+  }
+}
+
 // Show progress bar on live navigation and form submits
 topbar.config({barColors: {0: "#29d"}, shadowColor: "rgba(0, 0, 0, .3)"})
 window.addEventListener("phx:page-loading-start", _info => topbar.show(300))

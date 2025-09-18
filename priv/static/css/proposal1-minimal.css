@@ -1,0 +1,411 @@
+/* Proposal 1: Minimalistic Monochromatic Design */
+body { 
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+    margin: 0; 
+    padding: 0; 
+    line-height: 1.8;
+    color: #333;
+    background: #f8f9fa;
+}
+
+header { 
+    background: white; 
+    color: #333; 
+    padding: 40px 30px;
+    border: none;
+    border-radius: 0;
+    margin: 0;
+    box-shadow: none;
+    border-bottom: 1px solid #e9ecef;
+}
+
+.header-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: 800px;
+    margin: 0 auto;
+    gap: 30px;
+}
+
+.logo-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.logo {
+    height: 80px;
+    width: auto;
+    opacity: 0.9;
+}
+
+.title-section {
+    text-align: center;
+}
+
+.title-section h1 {
+    margin: 0;
+    font-size: 2.2em;
+    color: #333;
+    font-weight: 300;
+    letter-spacing: -0.5px;
+}
+
+.search-section {
+    width: 100%;
+    max-width: 400px;
+    display: flex;
+    justify-content: center;
+    padding: 0;
+    border: none;
+    border-radius: 0;
+    background: transparent;
+}
+
+.main-search {
+    width: 100%;
+    padding: 15px 20px;
+    border: 1px solid #dee2e6;
+    border-radius: 0;
+    font-size: 16px;
+    outline: none;
+    transition: border-color 0.2s;
+    box-shadow: none;
+    background: white;
+}
+
+.main-search:focus {
+    border-color: #007bff;
+    box-shadow: none;
+}
+
+.header-divider {
+    display: none;
+}
+
+main { 
+    padding: 40px 30px; 
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+section {
+    background: white;
+    padding: 40px 30px;
+    margin-bottom: 30px;
+    border-radius: 0;
+    border: 1px solid #e9ecef;
+}
+
+h2 {
+    color: #333;
+    border-bottom: 1px solid #e9ecef;
+    padding-bottom: 15px;
+    margin-bottom: 30px;
+    font-weight: 400;
+    font-size: 1.8em;
+}
+
+/* Simplified Organization Structure */
+.org-structure {
+    margin-top: 30px;
+}
+
+.department {
+    border: none;
+    border-radius: 0;
+    margin-bottom: 20px;
+    overflow: hidden;
+    background: transparent;
+    box-shadow: none;
+}
+
+.department h3 {
+    background: #f8f9fa;
+    margin: 0;
+    padding: 20px;
+    cursor: pointer;
+    user-select: none;
+    border: 1px solid #e9ecef;
+    transition: background-color 0.2s;
+    font-weight: 400;
+    color: #333;
+}
+
+.department h3:hover {
+    background: #e9ecef;
+}
+
+.toggle {
+    display: inline-block;
+    margin-right: 15px;
+    transition: transform 0.2s;
+    font-family: monospace;
+    color: #666;
+}
+
+.department.expanded .toggle {
+    transform: rotate(90deg);
+}
+
+.dept-content {
+    padding: 0;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease-out, padding 0.3s ease-out;
+    background: white;
+    border: 1px solid #e9ecef;
+    border-top: none;
+}
+
+.department.expanded .dept-content {
+    padding: 30px;
+    max-height: none;
+}
+
+/* Simplified Standort Columns */
+.standort-columns {
+    display: block;
+    margin: 20px 0;
+}
+
+.standort-column {
+    background: transparent;
+    padding: 20px 0;
+    border-radius: 0;
+    border: none;
+    border-bottom: 1px solid #e9ecef;
+    min-height: fit-content;
+    box-shadow: none;
+    margin-bottom: 20px;
+}
+
+.standort-column:last-child {
+    border-bottom: none;
+}
+
+.standort-column h4 {
+    margin: 0 0 20px 0;
+    text-align: left;
+    font-size: 1.1em;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #e9ecef;
+    font-weight: 500;
+    color: #333;
+}
+
+/* Simplified Person Cards */
+.person-card {
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    padding: 15px 0;
+    margin: 10px 0;
+    cursor: pointer;
+    transition: all 0.2s;
+    border-left: none;
+    box-shadow: none;
+    display: block;
+    border-bottom: 1px solid #f1f3f4;
+}
+
+.person-card:hover {
+    background: #f8f9fa;
+    transform: none;
+    box-shadow: none;
+}
+
+.person-avatar {
+    display: none;
+}
+
+.person-info {
+    width: 100%;
+}
+
+.person-role {
+    font-weight: 500;
+    font-size: 0.9em;
+    color: #007bff;
+    margin-bottom: 5px;
+}
+
+.person-name {
+    font-size: 1em;
+    color: #333;
+    margin: 0;
+}
+
+/* Simplified Process Grid - Convert to List */
+.process-grid {
+    display: block;
+    margin-top: 30px;
+}
+
+.process-card {
+    background: white;
+    border: 1px solid #e9ecef;
+    border-radius: 0;
+    padding: 25px 0;
+    transition: none;
+    margin-bottom: 15px;
+    border-left: none;
+    border-right: none;
+    border-top: none;
+}
+
+.process-card:hover {
+    transform: none;
+    box-shadow: none;
+    background: #f8f9fa;
+}
+
+.process-header {
+    display: none;
+}
+
+.process-card h4 {
+    margin: 0 0 10px 0;
+    font-size: 1.2em;
+    font-weight: 400;
+}
+
+.process-card h4 a {
+    color: #007bff;
+    text-decoration: none;
+}
+
+.process-card h4 a:hover {
+    text-decoration: underline;
+}
+
+.process-card p {
+    margin: 10px 0;
+    font-size: 1em;
+    color: #666;
+    line-height: 1.6;
+}
+
+.view-options {
+    margin-top: 15px;
+}
+
+.view-link {
+    background: transparent;
+    color: #007bff;
+    text-decoration: none;
+    padding: 5px 0;
+    border: none;
+    border-radius: 0;
+    font-size: 0.9em;
+    margin-right: 20px;
+    display: inline;
+    transition: none;
+}
+
+.view-link:hover {
+    background: transparent;
+    color: #0056b3;
+    text-decoration: underline;
+}
+
+/* Simplified View Toggles */
+.view-toggles {
+    display: flex;
+    gap: 0;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+    border-bottom: 1px solid #e9ecef;
+    padding-bottom: 0;
+}
+
+.view-btn {
+    background: transparent;
+    color: #666;
+    border: none;
+    padding: 15px 20px;
+    border-radius: 0;
+    cursor: pointer;
+    transition: color 0.2s;
+    font-size: 0.95em;
+    border-bottom: 2px solid transparent;
+}
+
+.view-btn.active,
+.view-btn:hover {
+    background: transparent;
+    color: #007bff;
+    border-bottom-color: #007bff;
+}
+
+/* IO Structure Simplified */
+.io-structure {
+    display: block;
+    margin-top: 20px;
+    padding: 0;
+    background: transparent;
+    border-radius: 0;
+}
+
+.input, .output {
+    padding: 15px 0;
+    border-radius: 0;
+    margin-bottom: 15px;
+}
+
+.input {
+    background: transparent;
+    border-left: 3px solid #007bff;
+    padding-left: 15px;
+}
+
+.output {
+    background: transparent;
+    border-left: 3px solid #28a745;
+    padding-left: 15px;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+    header {
+        padding: 30px 20px;
+    }
+    
+    main {
+        padding: 30px 20px;
+    }
+    
+    section {
+        padding: 30px 20px;
+        margin-bottom: 20px;
+    }
+    
+    .title-section h1 {
+        font-size: 1.8em;
+    }
+    
+    .department h3 {
+        padding: 15px;
+    }
+    
+    .dept-content {
+        padding: 20px 15px;
+    }
+}
+
+/* Remove all shadows and effects */
+* {
+    box-shadow: none !important;
+}
+
+/* Links only colored */
+a {
+    color: #007bff;
+    text-decoration: none;
+}
+
+a:hover {
+    color: #0056b3;
+    text-decoration: underline;
+}

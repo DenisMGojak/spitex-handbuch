@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spitex-Handbuch: Mitarbeitereintritt</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10.6.1/dist/mermaid.min.js"></script>
+    <script>
+        mermaid.initialize({ 
+            startOnLoad: true,
+            theme: 'default',
+            flowchart: {
+                useMaxWidth: true,
+                htmlLabels: true
+            },
+            sequence: {
+                diagramMarginX: 50,
+                diagramMarginY: 10,
+                actorMargin: 50,
+                width: 150,
+                height: 65,
+                boxMargin: 10,
+                boxTextMargin: 5,
+                noteMargin: 10,
+                messageMargin: 35,
+                mirrorActors: true,
+                bottomMarginAdj: 1,
+                useMaxWidth: true,
+                rightAngles: false,
+                showSequenceNumbers: false
+            }
+        });
+    </script>
+</head>
+<body>
+    <div class="dashboard">
+        <!-- Inline Header for Process Pages -->
+        <div class="process-inline-header">
+            <div class="logo-section">
+                <img src="Bemeda Slice 4.bmp" alt="Spitex Bemeda Logo" class="logo">
+            </div>
+            <div class="search-section">
+                <input type="text" placeholder="Suche im Handbuch..." id="search" class="main-search">
+            </div>
+            <div class="navigation-menu">
+                <div class="view-toggles">
+                    <button class="view-btn" onclick="window.location.href='index.html'"><i class="fas fa-building"></i> Abteilungen</button>
+                    <button class="view-btn active"><i class="fas fa-cogs"></i> Prozesse</button>
+                    <button class="view-btn" onclick="window.location.href='index.html'"><i class="fas fa-table"></i> Tabelle</button>
+                    <button class="view-btn" onclick="window.location.href='index.html'"><i class="fas fa-sitemap"></i> Hierarchie</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="filters">
+            <select id="deptFilter">
+                <option value="all">Alle Abteilungen</option>
+                <option value="verwaltungsrat">Verwaltungsrat</option>
+                <option value="administration">Administration</option>
+                <option value="hr">HR (Personal)</option>
+                <option value="pflege">Pflege</option>
+                <option value="finanzen">Finanzen</option>
+                <option value="marketing">Marketing</option>
+            </select>
+            <select id="statusFilter">
+                <option value="all">Alle Status</option>
+                <option value="active">Aktiv</option>
+                <option value="planning">Planung</option>
+                <option value="review">Prüfung</option>
+            </select>
+            <select id="processFilter">
+                <option value="all">Alle Prozesse</option>
+                <option value="hygiene">Hygiene und Infektionsprävention</option>
+                <option value="eintritt">Mitarbeitereintritt</option>
+                <option value="stunden-kuerzung">Stundenkürzung durch KK</option>
+                <option value="pflegeplanung">Pflegeplanung</option>
+                <option value="kontrollbesuch">Kontrollbesuch</option>
+                <option value="neue-klienten">Neue Klienten</option>
+            </select>
+            <select id="viewFilter">
+                <option value="all">Alle Ansichten</option>
+                <option value="strategisch">Strategische Sicht</option>
+                <option value="administration">Administrative Sicht</option>
+                <option value="hr">HR-Sicht</option>
+                <option value="pflege">Pflege-Sicht</option>
+            </select>
+        </div>
+    </div>
+    <main>
+        <section id="process-header">
+            <h2>Prozess: Mitarbeitereintritt (Personalplanung und -einsatz)</h2>
+            <p>Datum: 15. August 2025 | Version: 1.0 | Verantwortlich: Gesamtverantwortliche Leitung</p>
+            <p>Gültigkeitsbereich: Alle Standorte und Mitarbeiter der Spitex Bemeda im Kanton Zürich.</p>
+            <p>Zweck: Sichere und effiziente Einstellung neuer Mitarbeiter, Einhaltung rechtlicher Vorgaben und Sammlung notwendiger Unterlagen.</p>
+            
+            <!-- View Selection -->
+            <div class="view-selection">
+                <h3>Ansicht wählen:</h3>
+                <div class="view-buttons">
+                    <button class="view-btn active" data-view="all">Gesamtprozess</button>
+                    <button class="view-btn" data-view="strategisch">Strategische Sicht</button>
+                    <button class="view-btn" data-view="administration">Administrative Sicht</button>
+                    <button class="view-btn" data-view="hr">HR-Sicht</button>
+                    <button class="view-btn" data-view="pflege">Pflege-Sicht</button>
+                    <button class="view-btn" data-view="finanzen">Finanz-Sicht</button>
+                    <button class="view-btn" data-view="marketing">Marketing-Sicht</button>
+                    <button class="view-btn" data-view="lernende">Lernenden-Sicht</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gesamtprozess View -->
+        <section id="view-all" class="process-view active">
+            <h3>Gesamtprozess-Diagramm</h3>
+            <div class="mermaid">
+sequenceDiagram
+    participant Strategisch
+    participant Administration
+    participant HR
+    participant Pflege
+    participant Finanzen
+    participant Marketing
+    participant Lernende
+
+    Strategisch->>HR: Personalbedarf ermitteln und Stellen ausschreiben
+    Marketing->>HR: Unterstützung bei Akquisition von Bewerbern
+    HR->>HR: Bewerbungen prüfen, Interviews führen
+    alt Bewerber geeignet
+        HR->>Administration: Arbeitsvertrag vorbereiten
+        Administration->>HR: Unterlagen anfordern (Ausweis, Bankdaten, etc.)
+        HR->>Finanzen: Lohn, Versicherungen und Bankdaten einrichten
+        HR->>Pflege: Einarbeitung in Pflegeprozesse planen
+        alt Auszubildender
+            HR->>Lernende: Ausbildungsplan erstellen und Schulung organisieren
+        end
+        Administration->>Strategisch: Eintritt bestätigen und evaluieren
+    else Bewerber ungeeignet
+        HR->>HR: Absage erteilen
+    end
+    HR->>Administration: Alle Unterlagen archivieren und Compliance prüfen
+            </div>
+            
+            <h3>Teilprozesse mit Checklisten</h3>
+            <h4>Teilprozess: Unterlagen für Mitarbeiter einholen</h4>
+            <div class="mermaid">
+sequenceDiagram
+    participant HR
+    participant Administration
+    HR->>Administration: Checkliste Mitarbeiter ausfüllen
+    Administration->>HR: Krankenkassenkarte, Bankdaten, Ausweis anfordern
+    HR->>HR: Unterlagen archivieren
+            </div>
+            <ul>
+                <li>Checkliste Mitarbeiter/in: Personalstammdaten komplett ausgefüllt.</li>
+                <li>Krankenkasse Karte Mitarbeiter/in: Kopie einholen.</li>
+                <li>Bank Daten Mitarbeiter/in: IBAN, Bankname.</li>
+                <li>Ausweis: Kopie des Ausweises oder Passes.</li>
+            </ul>
+            <a href="checkliste_mitarbeiter_unterlagen.pdf" download>Download Checkliste Mitarbeiter-Unterlagen (PDF)</a>
+            
+            <h4>Teilprozess: Unterlagen für Klient einholen</h4>
+            <div class="mermaid">
+sequenceDiagram
+    participant Pflege
+    participant Administration
+    Pflege->>Administration: Checkliste Klient ausfüllen
+    Administration->>Pflege: Relevante Klientenunterlagen anfordern (falls HR-relevant)
+    Administration->>Administration: Unterlagen archivieren
+            </div>
+            <ul>
+                <li>Checkliste Klient/in: Klientenbezogene Unterlagen wie Krankenkassenkarte, Ausweis.</li>
+            </ul>
+            <a href="checkliste_klient_unterlagen.pdf" download>Download Checkliste Klient-Unterlagen (PDF)</a>
+        </section>
+
+        <!-- Strategische Sicht -->
+        <section id="view-strategisch" class="process-view">
+            <h3>Strategische Sicht: Mitarbeitereintritt</h3>
+            <div class="dept-focus">
+                <h4>Input:</h4>
+                <ul>
+                    <li>Personalbedarfsanalysen und Wachstumspläne</li>
+                    <li>Budgetvorgaben für Personalkosten</li>
+                    <li>Qualifikationsanforderungen für Spitex-Bereich</li>
+                </ul>
+                
+                <h4>Aufgaben und Verantwortlichkeiten:</h4>
+                <div class="mermaid">
+flowchart TD
+                    A[Personalbedarf strategisch planen] --> B[Stellenausschreibung genehmigen]
+                    B --> C[Eintritt evaluieren und bestätigen]
+                    C --> D[Personalstrategie anpassen]
+                </div>
+                <ul>
+                    <li>Personalbedarf ermitteln und strategische Personalplanung</li>
+                    <li>Stellen ausschreiben und Anforderungsprofile definieren</li>
+                    <li>Eintritte bestätigen und gegen strategische Ziele evaluieren</li>
+                    <li>Personalstrategie basierend auf Eintritten anpassen</li>
+                </ul>
+
+                <h4>Output:</h4>
+                <ul>
+                    <li>Genehmigte Stellenausschreibungen</li>
+                    <li>Strategische Personalplanung</li>
+                    <li>Evaluierte und bestätigte Eintritte</li>
+                    <li>Angepasste Personalstrategie</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Administrative Sicht -->
+        <section id="view-administration" class="process-view">
+            <h3>Administrative Sicht: Mitarbeitereintritt</h3>
+            <div class="dept-focus">
+                <h4>Input:</h4>
+                <ul>
+                    <li>Arbeitsverträge von HR</li>
+                    <li>Unterlagensammlungsaufträge</li>
+                    <li>Archivierungsanfragen</li>
+                </ul>
+                
+                <h4>Aufgaben und Verantwortlichkeiten:</h4>
+                <div class="mermaid">
+flowchart TD
+                    A[Arbeitsvertrag vorbereiten] --> B[Unterlagen anfordern]
+                    B --> C[Dokumentation archivieren]
+                    C --> D[Compliance prüfen]
+                </div>
+                <ul>
+                    <li>Arbeitsverträge vorbereiten und rechtlich prüfen</li>
+                    <li>Alle notwendigen Unterlagen vom neuen Mitarbeiter anfordern</li>
+                    <li>Dokumentation ordnungsgemäß archivieren</li>
+                    <li>Compliance-Prüfung durchführen und dokumentieren</li>
+                </ul>
+
+                <h4>Output:</h4>
+                <ul>
+                    <li>Rechtskonforme Arbeitsverträge</li>
+                    <li>Vollständige Mitarbeiterakten</li>
+                    <li>Ordnungsgemäße Archivierung</li>
+                    <li>Compliance-Bestätigung</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- HR-Sicht -->
+        <section id="view-hr" class="process-view">
+            <h3>HR-Sicht: Mitarbeitereintritt</h3>
+            <div class="dept-focus">
+                <h4>Input:</h4>
+                <ul>
+                    <li>Personalbedarf von Strategischer Leitung</li>
+                    <li>Bewerbungen und Bewerberpool</li>
+                    <li>Unterstützung von Marketing bei Rekrutierung</li>
+                </ul>
+                
+                <h4>Aufgaben und Verantwortlichkeiten:</h4>
+                <div class="mermaid">
+flowchart TD
+                    A[Bewerbungen prüfen] --> B[Interviews durchführen]
+                    B --> C[Auswahl treffen]
+                    C --> D{Geeignet?}
+                    D -->|Ja| E[Einarbeitung planen]
+                    D -->|Nein| F[Absage erteilen]
+                    E --> G[Finanzdaten einrichten]
+                </div>
+                <ul>
+                    <li>Bewerbungen sichten und vorselektieren</li>
+                    <li>Interviews und Auswahlgespräche führen</li>
+                    <li>Geeignete Kandidaten auswählen oder Absagen erteilen</li>
+                    <li>Lohn-, Versicherungs- und Bankdaten an Finanzen weiterleiten</li>
+                    <li>Einarbeitung in Pflegeprozesse mit Pflege-Team koordinieren</li>
+                    <li>Bei Auszubildenden: Ausbildungsplan mit Lernenden-Betreuung erstellen</li>
+                </ul>
+
+                <h4>Output:</h4>
+                <ul>
+                    <li>Qualifizierte neue Mitarbeiter</li>
+                    <li>Strukturierte Einarbeitungspläne</li>
+                    <li>Vollständige Personalakten</li>
+                    <li>Koordinierte Ausbildungspläne für Lernende</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Pflege-Sicht -->
+        <section id="view-pflege" class="process-view">
+            <h3>Pflege-Sicht: Mitarbeitereintritt</h3>
+            <div class="dept-focus">
+                <h4>Input:</h4>
+                <ul>
+                    <li>Einarbeitungsanfragen von HR</li>
+                    <li>Qualifikationsnachweise neuer Mitarbeiter</li>
+                    <li>Ausbildungspläne für Lernende</li>
+                </ul>
+                
+                <h4>Aufgaben und Verantwortlichkeiten:</h4>
+                <div class="mermaid">
+flowchart TD
+                    A[Einarbeitung planen] --> B[Pflegeprozesse erklären]
+                    B --> C[Praktische Anleitung geben]
+                    C --> D[Kompetenz bewerten]
+                </div>
+                <ul>
+                    <li>Einarbeitung in spezifische Pflegeprozesse planen</li>
+                    <li>Neue Mitarbeiter in Patientenversorgung einführen</li>
+                    <li>Praktische Anleitung und Mentoring durchführen</li>
+                    <li>Fachliche Kompetenz bewerten und dokumentieren</li>
+                    <li>Bei Bedarf Nachschulungen organisieren</li>
+                </ul>
+
+                <h4>Output:</h4>
+                <ul>
+                    <li>Fachlich kompetente neue Pflegekräfte</li>
+                    <li>Strukturierte Einarbeitungsdokumentation</li>
+                    <li>Bewertete Pflegekompetenz</li>
+                    <li>Integrierte Teammitglieder</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Finanz-Sicht -->
+        <section id="view-finanzen" class="process-view">
+            <h3>Finanz-Sicht: Mitarbeitereintritt</h3>
+            <div class="dept-focus">
+                <h4>Input:</h4>
+                <ul>
+                    <li>Lohn- und Versicherungsdaten von HR</li>
+                    <li>Bankdaten neuer Mitarbeiter</li>
+                    <li>Kostenstellen-Zuordnungen</li>
+                </ul>
+                
+                <h4>Aufgaben und Verantwortlichkeiten:</h4>
+                <div class="mermaid">
+flowchart TD
+                    A[Lohndaten einrichten] --> B[Versicherungen anmelden]
+                    B --> C[Bankdaten erfassen]
+                    C --> D[Kostenstellen zuweisen]
+                </div>
+                <ul>
+                    <li>Lohnbuchhaltung für neue Mitarbeiter einrichten</li>
+                    <li>Versicherungen anmelden (AHV, Pensionskasse, Kinderzulagen)</li>
+                    <li>Bankdaten für Lohnzahlungen erfassen und validieren</li>
+                    <li>Kostenstellen zuweisen und budgetieren</li>
+                    <li>Quellensteuer-Anmeldung bei Bedarf</li>
+                </ul>
+
+                <h4>Output:</h4>
+                <ul>
+                    <li>Eingerichtete Lohnbuchhaltung</li>
+                    <li>Angemeldete Versicherungen</li>
+                    <li>Korrekte Lohnzahlungsmodalitäten</li>
+                    <li>Budgetierte Personalkosten</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Marketing-Sicht -->
+        <section id="view-marketing" class="process-view">
+            <h3>Marketing-Sicht: Mitarbeitereintritt</h3>
+            <div class="dept-focus">
+                <h4>Input:</h4>
+                <ul>
+                    <li>Recruitinganfragen von HR</li>
+                    <li>Stellenausschreibungen</li>
+                    <li>Arbeitgebermarke-Richtlinien</li>
+                </ul>
+                
+                <h4>Aufgaben und Verantwortlichkeiten:</h4>
+                <div class="mermaid">
+flowchart TD
+                    A[Rekrutierungsunterstützung] --> B[Stellenausschreibung verbreiten]
+                    B --> C[Bewerberpool aufbauen]
+                    C --> D[Arbeitgebermarke stärken]
+                </div>
+                <ul>
+                    <li>Unterstützung bei der Akquisition von Bewerbern</li>
+                    <li>Stellenausschreibungen über geeignete Kanäle verbreiten</li>
+                    <li>Aufbau eines qualifizierten Bewerberpools</li>
+                    <li>Arbeitgebermarke in der Spitex-Branche stärken</li>
+                    <li>Positive Arbeitgeberkommunikation entwickeln</li>
+                </ul>
+
+                <h4>Output:</h4>
+                <ul>
+                    <li>Qualifizierte Bewerberpools</li>
+                    <li>Effektive Stellenausschreibungen</li>
+                    <li>Gestärkte Arbeitgebermarke</li>
+                    <li>Erhöhte Bewerberattraktivität</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Lernenden-Sicht -->
+        <section id="view-lernende" class="process-view">
+            <h3>Lernenden-Sicht: Mitarbeitereintritt</h3>
+            <div class="dept-focus">
+                <h4>Input:</h4>
+                <ul>
+                    <li>Ausbildungsaufträge von HR</li>
+                    <li>Schulungsanfragen für neue Auszubildende</li>
+                    <li>Ausbildungspläne und Curricula</li>
+                </ul>
+                
+                <h4>Aufgaben und Verantwortlichkeiten:</h4>
+                <div class="mermaid">
+flowchart TD
+                    A[Ausbildungsplan erstellen] --> B[Schulungen organisieren]
+                    B --> C[Mentoring koordinieren]
+                    C --> D[Fortschritt bewerten]
+                </div>
+                <ul>
+                    <li>Individuellen Ausbildungsplan für Auszubildende erstellen</li>
+                    <li>Schulungen und Weiterbildungen organisieren</li>
+                    <li>Mentoring und fachliche Betreuung koordinieren</li>
+                    <li>Lernfortschritt bewerten und dokumentieren</li>
+                    <li>Prüfungsvorbereitungen und Zertifizierungen planen</li>
+                </ul>
+
+                <h4>Output:</h4>
+                <ul>
+                    <li>Strukturierte Ausbildungspläne</li>
+                    <li>Organisierte Schulungsprogramme</li>
+                    <li>Qualifizierte KV-Nachwuchskräfte in Administration</li>
+                    <li>Lernberichte und Zertifikate</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="requirements">
+            <h3>Spezifische Anforderungen</h3>
+            <p>Basierend auf schweizerischen Vorgaben (z.B. AHV, BVG) und Spitex-Standards. Verantwortung: Gesamtverantwortliche Leitung mit HR-Team. Einhaltung von Datenschutz (DSG) und Arbeitsrecht.</p>
+            <button onclick="window.print()">Drucken</button>
+        </section>
+    </main>
+    </div>
+    <footer>
+        <p>&copy; 2025 Spitex Bemeda</p>
+    </footer>
+    <script src="js/script.js"></script>
+    <script>
+        // Process view switching functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const viewButtons = document.querySelectorAll('.view-btn');
+            const processViews = document.querySelectorAll('.process-view');
+            
+            viewButtons.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const targetView = btn.dataset.view;
+                    
+                    // Update active button
+                    viewButtons.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    
+                    // Show/hide views
+                    processViews.forEach(view => {
+                        if (view.id === `view-${targetView}`) {
+                            view.classList.add('active');
+                        } else {
+                            view.classList.remove('active');
+                        }
+                    });
+                });
+            });
+        });
+    </script>
+    <!-- Global Search Functionality -->
+    <script src="js/global-search.js"></script>
+</body>
+</html>

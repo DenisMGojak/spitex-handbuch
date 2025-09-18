@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spitex-Handbuch - Startseite</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/index3-styles.css">
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <div class="logo-section">
+                <img src="Bemeda Slice 4.bmp" alt="Spitex Bemeda Logo" class="logo">
+            </div>
+            <div class="search-section">
+                <input type="text" placeholder="Suche im Handbuch..." id="search" class="main-search">
+            </div>
+        </div>
+    </header>
+    
+    <!-- Navigation Menu Block -->
+    <div class="navigation-menu">
+        <div class="view-toggles">
+            <button class="view-btn active" data-view="departments"><i class="fas fa-building"></i> Abteilungen</button>
+            <button class="view-btn" data-view="processes"><i class="fas fa-cogs"></i> Prozesse</button>
+            <button class="view-btn" data-view="table"><i class="fas fa-table"></i> Tabelle</button>
+            <button class="view-btn" data-view="hierarchy"><i class="fas fa-sitemap"></i> Hierarchie</button>
+        </div>
+    </div>
+    
+    <main>
+        <section id="organization">
+            <h2>Organisationsstruktur</h2>
+            <p>Klicken Sie auf eine Abteilung, um die relevanten Prozesse und Funktionen anzuzeigen:</p>
+            
+            <div class="org-structure">
+                <div class="department" data-dept="verwaltungsrat">
+                    <h3><span class="toggle">▶</span> <i class="fas fa-users-cog dept-icon"></i> Verwaltungsrat</h3>
+                    <div class="dept-content">
+                        <p class="dept-description"><strong>Funktion:</strong> Strategische Entscheidungen und langfristige Planung für alle Standorte</p>
+                        <div class="standort-columns">
+                            <div class="standort-column">
+                                <h4>Luzern</h4>
+                                <div class="person-card executive">
+                                    <div class="person-role">VR Präsident</div>
+                                    <div class="person-name">Dr. Max Muster</div>
+                                </div>
+                                <div class="person-card executive">
+                                    <div class="person-role">VR Vizepräsidentin</div>
+                                    <div class="person-name">Dr. Anna Beispiel</div>
+                                </div>
+                            </div>
+                            
+                            <div class="standort-column">
+                                <h4>Zürich</h4>
+                                <div class="person-card executive">
+                                    <div class="person-role">VR Mitglied</div>
+                                    <div class="person-name">lic. Peter Schmidt</div>
+                                </div>
+                            </div>
+                            
+                            <div class="standort-column">
+                                <h4>Aadorf</h4>
+                                <div class="person-card executive">
+                                    <div class="person-role">VR Mitglied</div>
+                                    <div class="person-name">Maria Müller</div>
+                                </div>
+                                <div class="person-card executive">
+                                    <div class="person-role">VR Mitglied</div>
+                                    <div class="person-name">Thomas Weber</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="io-section">
+                            <h4 style="margin-bottom: 15px; color: var(--dark);">Input/Output</h4>
+                            <div class="io-grid">
+                                <div class="io-item io-input">
+                                    <div class="io-label">Input</div>
+                                    <div class="io-content">Marktanalysen, Qualitätskennzahlen, Mitarbeiterfeedback</div>
+                                </div>
+                                <div class="io-item io-output">
+                                    <div class="io-label">Output</div>
+                                    <div class="io-content">Strategische Ziele, Budgetvorgaben, Qualitätsstandards</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="department" data-dept="administration">
+                    <h3><span class="toggle">▶</span> <i class="fas fa-clipboard-list dept-icon"></i> Administration</h3>
+                    <div class="dept-content">
+                        <p class="dept-description"><strong>Funktion:</strong> Verwaltung, Koordination und operative Abläufe</p>
+                        <div class="standort-columns">
+                            <div class="standort-column">
+                                <h4>Zürich</h4>
+                                <div class="person-card lead">
+                                    <div class="person-role">Administration Lead</div>
+                                    <div class="person-name">Sarah Johnson</div>
+                                </div>
+                            </div>
+                            
+                            <div class="standort-column">
+                                <h4>Luzern</h4>
+                                <div class="person-card trainer multi-position">
+                                    <div class="person-role">Berufsbildnerin</div>
+                                    <div class="person-name">Andrea Keller</div>
+                                    <div class="position-split">20% Admin | 80% HR</div>
+                                </div>
+                                <div class="lernende-group">
+                                    <div class="person-card lernende">
+                                        <div class="person-role">Lernende</div>
+                                        <div class="person-name">Lisa Meyer</div>
+                                    </div>
+                                    <div class="person-card lernende">
+                                        <div class="person-role">Lernende</div>
+                                        <div class="person-name">Marco Bauer</div>
+                                    </div>
+                                    <div class="person-card lernende">
+                                        <div class="person-role">Lernende</div>
+                                        <div class="person-name">Nina Steiner</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="io-section">
+                            <h4 style="margin-bottom: 15px; color: var(--dark);">Input/Output</h4>
+                            <div class="io-grid">
+                                <div class="io-item io-input">
+                                    <div class="io-label">Input</div>
+                                    <div class="io-content">Strategievorgaben, Meldungen, Dokumentationsanfragen</div>
+                                </div>
+                                <div class="io-item io-output">
+                                    <div class="io-label">Output</div>
+                                    <div class="io-content">Koordinierte Abläufe, Dokumentation, Compliance-Reports</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="department" data-dept="hr">
+                    <h3><span class="toggle">▶</span> <i class="fas fa-user-friends dept-icon"></i> HR (Personal)</h3>
+                    <div class="dept-content">
+                        <p class="dept-description"><strong>Funktion:</strong> Personalwesen, Mitarbeiterbetreuung und Entwicklung</p>
+                        <div class="standort-columns">
+                            <div class="standort-column">
+                                <h4>Luzern</h4>
+                                <div class="person-card lead">
+                                    <div class="person-role">HR Lead</div>
+                                    <div class="person-name">Michael Zimmerman</div>
+                                </div>
+                                <div class="person-card trainer multi-position">
+                                    <div class="person-role">Berufsbildnerin</div>
+                                    <div class="person-name">Andrea Keller</div>
+                                    <div class="position-split">80% HR | 20% Admin</div>
+                                </div>
+                                <div class="person-card employee">
+                                    <div class="person-role">HR Mitarbeiter</div>
+                                    <div class="person-name">Julia Fischer</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="io-section">
+                            <h4 style="margin-bottom: 15px; color: var(--dark);">Input/Output</h4>
+                            <div class="io-grid">
+                                <div class="io-item io-input">
+                                    <div class="io-label">Input</div>
+                                    <div class="io-content">Personalbedarf, Bewerbungen, Schulungsanfragen</div>
+                                </div>
+                                <div class="io-item io-output">
+                                    <div class="io-label">Output</div>
+                                    <div class="io-content">Qualifizierte Mitarbeiter, Schulungspläne, Personalakten</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="department" data-dept="pflege">
+                    <h3><span class="toggle">▶</span> <i class="fas fa-heartbeat dept-icon"></i> Pflege</h3>
+                    <div class="dept-content">
+                        <p class="dept-description"><strong>Funktion:</strong> Direkte Patientenbetreuung und medizinische Versorgung</p>
+                        <p class="dept-description"><strong>Abdeckung:</strong> 9 Kantone (ZH, SG, SZ, AG, BE, LZ, TG, SO, GL)</p>
+                        <div class="kanton-grid">
+                            <div class="kanton-team">
+                                <h4>ZH</h4>
+                                <div class="person-card lead">
+                                    <div class="person-role">PDL</div>
+                                    <div class="person-name">Dr. Lisa Meier</div>
+                                </div>
+                                <div class="person-card deputy">
+                                    <div class="person-role">Stv. PDL</div>
+                                    <div class="person-name">Hans Müller</div>
+                                </div>
+                            </div>
+                            
+                            <div class="kanton-team">
+                                <h4>SG</h4>
+                                <div class="person-card lead">
+                                    <div class="person-role">PDL</div>
+                                    <div class="person-name">Maria Weber</div>
+                                </div>
+                                <div class="person-card deputy">
+                                    <div class="person-role">Stv. PDL</div>
+                                    <div class="person-name">Peter Huber</div>
+                                </div>
+                            </div>
+                            
+                            <div class="kanton-team">
+                                <h4>SZ</h4>
+                                <div class="person-card lead">
+                                    <div class="person-role">PDL</div>
+                                    <div class="person-name">Anna Keller</div>
+                                </div>
+                                <div class="person-card deputy">
+                                    <div class="person-role">Stv. PDL</div>
+                                    <div class="person-name">Thomas Graf</div>
+                                </div>
+                            </div>
+                            
+                            <div class="kanton-team">
+                                <h4>AG</h4>
+                                <div class="person-card lead">
+                                    <div class="person-role">PDL</div>
+                                    <div class="person-name">Sandra Bauer</div>
+                                </div>
+                                <div class="person-card deputy">
+                                    <div class="person-role">Stv. PDL</div>
+                                    <div class="person-name">Michael Steiner</div>
+                                </div>
+                            </div>
+                            
+                            <div class="kanton-team">
+                                <h4>BE</h4>
+                                <div class="person-card lead">
+                                    <div class="person-role">PDL</div>
+                                    <div class="person-name">Julia Fischer</div>
+                                </div>
+                                <div class="person-card deputy">
+                                    <div class="person-role">Stv. PDL</div>
+                                    <div class="person-name">David Zimmermann</div>
+                                </div>
+                            </div>
+                            
+                            <div class="kanton-team">
+                                <h4>LZ</h4>
+                                <div class="person-card lead">
+                                    <div class="person-role">PDL</div>
+                                    <div class="person-name">Nicole Wagner</div>
+                                </div>
+                                <div class="person-card deputy">
+                                    <div class="person-role">Stv. PDL</div>
+                                    <div class="person-name">Marco Lehmann</div>
+                                </div>
+                            </div>
+                            
+                            <div class="kanton-team">
+                                <h4>TG</h4>
+                                <div class="person-card lead">
+                                    <div class="person-role">PDL</div>
+                                    <div class="person-name">Claudia Hofmann</div>
+                                </div>
+                                <div class="person-card deputy">
+                                    <div class="person-role">Stv. PDL</div>
+                                    <div class="person-name">Stefan Brunner</div>
+                                </div>
+                            </div>
+                            
+                            <div class="kanton-team">
+                                <h4>SO</h4>
+                                <div class="person-card lead">
+                                    <div class="person-role">PDL</div>
+                                    <div class="person-name">Sabine Richter</div>
+                                </div>
+                                <div class="person-card deputy">
+                                    <div class="person-role">Stv. PDL</div>
+                                    <div class="person-name">Andreas Schmid</div>
+                                </div>
+                            </div>
+                            
+                            <div class="kanton-team">
+                                <h4>GL</h4>
+                                <div class="person-card lead">
+                                    <div class="person-role">PDL</div>
+                                    <div class="person-name">Eva Moser</div>
+                                </div>
+                                <div class="person-card deputy">
+                                    <div class="person-role">Stv. PDL</div>
+                                    <div class="person-name">Ralf Bieri</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="standort-columns">
+                            <div class="standort-column">
+                                <h4>Zürich</h4>
+                                <div class="person-card employee">
+                                    <div class="person-role">Dipl. Pflegefachperson</div>
+                                    <div class="person-name">Sarah Müller</div>
+                                </div>
+                                <div class="person-card employee">
+                                    <div class="person-role">Dipl. Pflegefachperson</div>
+                                    <div class="person-name">Michael Schneider</div>
+                                </div>
+                                <div class="person-card employee">
+                                    <div class="person-role">Dipl. Pflegefachperson</div>
+                                    <div class="person-name">Anna Brunner</div>
+                                </div>
+                                <div class="person-card employee">
+                                    <div class="person-role">Dipl. Pflegefachperson</div>
+                                    <div class="person-name">Thomas Weber</div>
+                                </div>
+                                <div class="person-card employee">
+                                    <div class="person-role">Dipl. Pflegefachperson</div>
+                                    <div class="person-name">Julia Zimmermann</div>
+                                </div>
+                            </div>
+                            
+                            <div class="standort-column">
+                                <h4>Luzern</h4>
+                                <div class="person-card employee">
+                                    <div class="person-role">Dipl. Pflegefachperson</div>
+                                    <div class="person-name">Peter Meier</div>
+                                </div>
+                                <div class="person-card employee">
+                                    <div class="person-role">Dipl. Pflegefachperson</div>
+                                    <div class="person-name">Claudia Fischer</div>
+                                </div>
+                                <div class="person-card employee">
+                                    <div class="person-role">Dipl. Pflegefachperson</div>
+                                    <div class="person-name">Marco Huber</div>
+                                </div>
+                                <div class="person-card employee">
+                                    <div class="person-role">Dipl. Pflegefachperson</div>
+                                    <div class="person-name">Nina Keller</div>
+                                </div>
+                                <div class="person-card employee">
+                                    <div class="person-role">Dipl. Pflegefachperson</div>
+                                    <div class="person-name">Daniel Steiner</div>
+                                </div>
+                            </div>
+                            
+                            <div class="standort-column">
+                                <h4>Aadorf</h4>
+                                <div class="person-card employee">
+                                    <div class="person-role">Dipl. Pflegefachperson</div>
+                                    <div class="person-name">Lisa Wagner</div>
+                                </div>
+                                <div class="person-card employee">
+                                    <div class="person-role">Dipl. Pflegefachperson</div>
+                                    <div class="person-name">Stefan Bauer</div>
+                                </div>
+                                <div class="person-card employee">
+                                    <div class="person-role">Dipl. Pflegefachperson</div>
+                                    <div class="person-name">Carmen Richter</div>
+                                </div>
+                                <div class="person-card employee">
+                                    <div class="person-role">Dipl. Pflegefachperson</div>
+                                    <div class="person-name">Ralf Hofmann</div>
+                                </div>
+                                <div class="person-card employee">
+                                    <div class="person-role">Dipl. Pflegefachperson</div>
+                                    <div class="person-name">Eva Lehmann</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="io-section">
+                            <h4 style="margin-bottom: 15px; color: var(--dark);">Input/Output</h4>
+                            <div class="io-grid">
+                                <div class="io-item io-input">
+                                    <div class="io-label">Input</div>
+                                    <div class="io-content">Pflegeanweisungen, Hygienestandards, Patientendaten</div>
+                                </div>
+                                <div class="io-item io-output">
+                                    <div class="io-label">Output</div>
+                                    <div class="io-content">Qualitätspflege, Dokumentation, Hygienemaßnahmen</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="department" data-dept="finanzen">
+                    <h3><span class="toggle">▶</span> <i class="fas fa-calculator dept-icon"></i> Finanzen</h3>
+                    <div class="dept-content">
+                        <p class="dept-description"><strong>Funktion:</strong> Buchhaltung, Finanzmanagement und Controlling</p>
+                        <div class="standort-columns">
+                            <div class="standort-column">
+                                <h4>Aadorf</h4>
+                                <div class="person-card lead">
+                                    <div class="person-role">Finanzen Lead</div>
+                                    <div class="person-name">Robert Meier</div>
+                                </div>
+                                <div class="person-card employee">
+                                    <div class="person-role">Finanzmitarbeiter</div>
+                                    <div class="person-name">Susanne Keller</div>
+                                </div>
+                                <div class="person-card employee">
+                                    <div class="person-role">Finanzmitarbeiter</div>
+                                    <div class="person-name">Daniel Huber</div>
+                                </div>
+                                <div class="person-card employee">
+                                    <div class="person-role">Finanzmitarbeiter</div>
+                                    <div class="person-name">Carmen Steiner</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="io-section">
+                            <h4 style="margin-bottom: 15px; color: var(--dark);">Input/Output</h4>
+                            <div class="io-grid">
+                                <div class="io-item io-input">
+                                    <div class="io-label">Input</div>
+                                    <div class="io-content">Budgetvorgaben, Kostenstellen, Lohndaten</div>
+                                </div>
+                                <div class="io-item io-output">
+                                    <div class="io-label">Output</div>
+                                    <div class="io-content">Kostenanalysen, Lohnabrechnungen, Budgetberichte</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="department" data-dept="marketing">
+                    <h3><span class="toggle">▶</span> <i class="fas fa-bullhorn dept-icon"></i> Marketing & Akquisition</h3>
+                    <div class="dept-content">
+                        <p class="dept-description"><strong>Funktion:</strong> Kundengewinnung und -bindung</p>
+                        <div class="standort-columns">
+                            <div class="standort-column">
+                                <h4>Remote</h4>
+                                <div class="person-card lead">
+                                    <div class="person-role">Marketing Lead</div>
+                                    <div class="person-name">Laura Weber</div>
+                                </div>
+                                <div class="person-card employee">
+                                    <div class="person-role">Marketing Mitarbeiter</div>
+                                    <div class="person-name">Tim Bauer</div>
+                                </div>
+                                <div class="person-card employee">
+                                    <div class="person-role">Marketing Mitarbeiter</div>
+                                    <div class="person-name">Nina Hofmann</div>
+                                </div>
+                                <div class="person-card employee">
+                                    <div class="person-role">Marketing Mitarbeiter</div>
+                                    <div class="person-name">Alex Zimmermann</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="io-section">
+                            <h4 style="margin-bottom: 15px; color: var(--dark);">Input/Output</h4>
+                            <div class="io-grid">
+                                <div class="io-item io-input">
+                                    <div class="io-label">Input</div>
+                                    <div class="io-content">Qualitätsstandards, Kundenanfragen, Marktdaten</div>
+                                </div>
+                                <div class="io-item io-output">
+                                    <div class="io-label">Output</div>
+                                    <div class="io-content">Marketingmaterial, Kundenkommunikation, Bewerberpool</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="process-matrix">
+            <h2>Prozess-Matrix</h2>
+            <div class="view-toggles">
+                <button class="view-btn active" data-view="all">Alle Prozesse</button>
+                <button class="view-btn" data-view="gesamtprozess">Gesamtprozess</button>
+                <button class="view-btn" data-view="department">Abteilungssicht</button>
+                <button class="view-btn" data-view="function">Funktionssicht</button>
+                <button class="view-btn" data-view="site">Prozessliste</button>
+            </div>
+
+            <div class="process-grid" id="process-grid">
+                <div class="process-card" data-status="approved" data-departments="verwaltungsrat,administration,hr,pflege">
+                    <div class="process-header">
+                        <span class="process-number">P-001</span>
+                        <span class="status-badge approved">✓ Genehmigt</span>
+                    </div>
+                    <h4 class="process-title"><a href="hygiene.html">Hygiene und Infektionsprävention</a></h4>
+                    <p class="process-description">Hygienische Standards zur Infektionsprävention in der Patientenbetreuung.</p>
+                    <div class="process-departments">
+                        <span class="dept-badge">Verwaltungsrat</span>
+                        <span class="dept-badge">Administration</span>
+                        <span class="dept-badge">HR</span>
+                        <span class="dept-badge">Pflege</span>
+                    </div>
+                </div>
+                
+                <div class="process-card" data-status="approved" data-departments="verwaltungsrat,administration,hr,pflege,finanzen,marketing">
+                    <div class="process-header">
+                        <span class="process-number">P-002</span>
+                        <span class="status-badge approved">✓ Genehmigt</span>
+                    </div>
+                    <h4 class="process-title"><a href="eintritt.html">Mitarbeitereintritt</a></h4>
+                    <p class="process-description">Einstellung neuer Mitarbeiter mit rechtlicher Compliance.</p>
+                    <div class="process-departments">
+                        <span class="dept-badge">Alle Abteilungen</span>
+                    </div>
+                </div>
+                
+                <div class="process-card" data-status="approved" data-departments="verwaltungsrat,administration,hr,pflege,finanzen,marketing">
+                    <div class="process-header">
+                        <span class="process-number">P-006</span>
+                        <span class="status-badge approved">✓ Genehmigt</span>
+                    </div>
+                    <h4 class="process-title"><a href="stunden-kuerzung.html">Stundenkürzung durch KK</a></h4>
+                    <p class="process-description">Handhabung von Pflegestunden-Kürzungen durch Krankenkassen.</p>
+                    <div class="process-departments">
+                        <span class="dept-badge">Alle Abteilungen</span>
+                    </div>
+                </div>
+                
+                <div class="process-card" data-status="approved" data-departments="verwaltungsrat,administration,hr,pflege,finanzen,marketing">
+                    <div class="process-header">
+                        <span class="process-number">P-007</span>
+                        <span class="status-badge approved">✓ Genehmigt</span>
+                    </div>
+                    <h4 class="process-title"><a href="pflegeplanung.html">Pflegeplanung</a></h4>
+                    <p class="process-description">Systematische Pflegeplanung durch Assessment und Maßnahmenplanung.</p>
+                    <div class="process-departments">
+                        <span class="dept-badge">Alle Abteilungen</span>
+                    </div>
+                </div>
+                
+                <!-- Neue Matrix-Struktur Prozesse -->
+                <div class="process-card" data-status="approved" data-departments="administration,pflege">
+                    <div class="process-header">
+                        <span class="process-number">P-008</span>
+                        <span class="status-badge approved">✓ Genehmigt</span>
+                    </div>
+                    <h4 class="process-title"><a href="ablauf-verordnung.html">Ablauf Verordnung</a></h4>
+                    <p class="process-description">Spitex-Verordnung von Bestätigung bis Umsetzung mit interRAI HC.</p>
+                    <div class="process-departments">
+                        <span class="dept-badge">Administration</span>
+                        <span class="dept-badge">Pflege</span>
+                    </div>
+                </div>
+
+                <div class="process-card" data-status="approved" data-departments="administration,pflege">
+                    <div class="process-header">
+                        <span class="process-number">P-009</span>
+                        <span class="status-badge approved">✓ Genehmigt</span>
+                    </div>
+                    <h4 class="process-title"><a href="klienten-verua.html">Klienten im Verua erfassen</a></h4>
+                    <p class="process-description">Erfassung neuer Klienten mit Stammdaten und Hausarzt-Details.</p>
+                    <div class="process-departments">
+                        <span class="dept-badge">Administration</span>
+                        <span class="dept-badge">Pflege</span>
+                    </div>
+                </div>
+
+                <div class="process-card" data-status="approved" data-departments="pflege">
+                    <div class="process-header">
+                        <span class="process-number">P-010</span>
+                        <span class="status-badge approved">✓ Genehmigt</span>
+                    </div>
+                    <h4 class="process-title"><a href="inter-raihc.html">Inter RaiHC Schweiz</a></h4>
+                    <p class="process-description">Bedarfsabklärung mit interRAI HC von Formular bis Evaluation.</p>
+                    <div class="process-departments">
+                        <span class="dept-badge">Pflege</span>
+                    </div>
+                </div>
+
+                <div class="process-card" data-status="approved" data-departments="administration">
+                    <div class="process-header">
+                        <span class="process-number">P-011</span>
+                        <span class="status-badge approved">✓ Genehmigt</span>
+                    </div>
+                    <h4 class="process-title"><a href="neue-klienten.html">Neue Klienten Erfassung</a></h4>
+                    <p class="process-description">Erfassung neuer Klienten von Click Up bis Verua.</p>
+                    <div class="process-departments">
+                        <span class="dept-badge">Administration</span>
+                    </div>
+                </div>
+
+                <div class="process-card" data-status="approved" data-departments="hr">
+                    <div class="process-header">
+                        <span class="process-number">P-012</span>
+                        <span class="status-badge approved">✓ Genehmigt</span>
+                    </div>
+                    <h4 class="process-title"><a href="kontrollbesuch.html">Kontrollbesuch vor Ort</a></h4>
+                    <p class="process-description">Kontrollbesuche für SRK-Kurse und Pflegehelfer-Zertifikate.</p>
+                    <div class="process-departments">
+                        <span class="dept-badge">HR</span>
+                    </div>
+                </div>
+
+                <div class="process-card" data-status="approved" data-departments="hr">
+                    <div class="process-header">
+                        <span class="process-number">P-013</span>
+                        <span class="status-badge approved">✓ Genehmigt</span>
+                    </div>
+                    <h4 class="process-title"><a href="unterlagen-eintritt.html">Unterlagen nach Eintritt an HR</a></h4>
+                    <p class="process-description">Sammlung wichtiger Unterlagen nach Mitarbeiter-/Klienteneintritt.</p>
+                    <div class="process-departments">
+                        <span class="dept-badge">HR</span>
+                    </div>
+                </div>
+
+                <!-- Draft Process Cards -->
+                <div class="process-card" data-status="draft" data-departments="administration,pflege">
+                    <div class="process-header">
+                        <span class="process-number">P-003</span>
+                        <span class="status-badge draft">⚠ Entwurf</span>
+                    </div>
+                    <h4 class="process-title">Patientenaufnahme</h4>
+                    <p class="process-description">Prozess von Kontaktaufnahme bis Pflegeplanung.</p>
+                    <div class="process-departments">
+                        <span class="dept-badge">Administration</span>
+                        <span class="dept-badge">Pflege</span>
+                    </div>
+                </div>
+                
+                <div class="process-card" data-status="review" data-departments="pflege,finanzen">
+                    <div class="process-header">
+                        <span class="process-number">P-004</span>
+                        <span class="status-badge review">⏳ Prüfung</span>
+                    </div>
+                    <h4 class="process-title">Medikamentenmanagement</h4>
+                    <p class="process-description">Sichere Handhabung, Lagerung und Verabreichung von Medikamenten.</p>
+                    <div class="process-departments">
+                        <span class="dept-badge">Pflege</span>
+                        <span class="dept-badge">Finanzen</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Site View - Process List -->
+            <div id="site-view" class="site-view" style="display: none;">
+                <h3>Alle Prozesse - Listenansicht</h3>
+                <div class="process-list-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Nr.</th>
+                                <th>Prozessname</th>
+                                <th>Status</th>
+                                <th>Verantwortlich</th>
+                                <th>Beteiligte Abteilungen</th>
+                                <th>Letzte Aktualisierung</th>
+                                <th>Aktionen</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="process-row approved">
+                                <td>P-001</td>
+                                <td><a href="hygiene.html">Hygiene und Infektionsprävention</a></td>
+                                <td><span class="status-badge approved">✓ Genehmigt</span></td>
+                                <td>Gesamtverantwortliche Leitung</td>
+                                <td>Strategisch, Administration, HR, Pflege</td>
+                                <td>17. Juli 2025</td>
+                                <td>
+                                    <a href="hygiene.html" class="action-btn">Öffnen</a>
+                                    <a href="hygiene-edit.html" class="action-btn">Bearbeiten</a>
+                                </td>
+                            </tr>
+                            <tr class="process-row approved">
+                                <td>P-002</td>
+                                <td><a href="eintritt.html">Mitarbeitereintritt</a></td>
+                                <td><span class="status-badge approved">✓ Genehmigt</span></td>
+                                <td>Gesamtverantwortliche Leitung</td>
+                                <td>Strategisch, Administration, HR, Pflege, Finanzen, Marketing</td>
+                                <td>15. August 2025</td>
+                                <td>
+                                    <a href="eintritt.html" class="action-btn">Öffnen</a>
+                                    <a href="eintritt-edit.html" class="action-btn">Bearbeiten</a>
+                                </td>
+                            </tr>
+                            <tr class="process-row approved">
+                                <td>P-006</td>
+                                <td><a href="stunden-kuerzung.html">Stundenkürzung durch KK</a></td>
+                                <td><span class="status-badge approved">✓ Genehmigt</span></td>
+                                <td>Gesamtverantwortliche Leitung</td>
+                                <td>Strategisch, Administration, HR, Pflege, Finanzen, Marketing</td>
+                                <td>15. August 2025</td>
+                                <td>
+                                    <a href="stunden-kuerzung.html" class="action-btn">Öffnen</a>
+                                    <a href="stunden-kuerzung-edit.html" class="action-btn">Bearbeiten</a>
+                                </td>
+                            </tr>
+                            <tr class="process-row approved">
+                                <td>P-007</td>
+                                <td><a href="pflegeplanung.html">Pflegeplanung</a></td>
+                                <td><span class="status-badge approved">✓ Genehmigt</span></td>
+                                <td>Gesamtverantwortliche Leitung</td>
+                                <td>Strategisch, Administration, HR, Pflege, Finanzen, Marketing, Lernende</td>
+                                <td>15. August 2025</td>
+                                <td>
+                                    <a href="pflegeplanung.html" class="action-btn">Öffnen</a>
+                                    <a href="pflegeplanung-edit.html" class="action-btn">Bearbeiten</a>
+                                </td>
+                            </tr>
+                            <tr class="process-row draft">
+                                <td>P-003</td>
+                                <td><a href="patientenaufnahme.html">Patientenaufnahme</a></td>
+                                <td><span class="status-badge draft">⚠ Entwurf</span></td>
+                                <td>Administration Assistant</td>
+                                <td>Administration, Pflege</td>
+                                <td>In Entwicklung</td>
+                                <td>
+                                    <a href="patientenaufnahme.html" class="action-btn disabled">Öffnen</a>
+                                    <a href="patientenaufnahme-edit.html" class="action-btn">Bearbeiten</a>
+                                </td>
+                            </tr>
+                            <tr class="process-row review">
+                                <td>P-004</td>
+                                <td><a href="medikamentenmanagement.html">Medikamentenmanagement</a></td>
+                                <td><span class="status-badge review">⏳ Prüfung</span></td>
+                                <td>Pharma Spezialist</td>
+                                <td>Pflege, Finanzen</td>
+                                <td>Wartet auf Genehmigung</td>
+                                <td>
+                                    <a href="medikamentenmanagement.html" class="action-btn disabled">Öffnen</a>
+                                    <a href="medikamentenmanagement-edit.html" class="action-btn">Bearbeiten</a>
+                                </td>
+                            </tr>
+                            <tr class="process-row planned">
+                                <td>P-005</td>
+                                <td><a href="qualitaetssicherung.html">Qualitätssicherung</a></td>
+                                <td><span class="status-badge planned">📋 Geplant</span></td>
+                                <td>Qualitätsmanager</td>
+                                <td>Strategisch, Administration, Pflege</td>
+                                <td>Q1 2026</td>
+                                <td>
+                                    <a href="qualitaetssicherung.html" class="action-btn disabled">Öffnen</a>
+                                    <a href="qualitaetssicherung-edit.html" class="action-btn">Bearbeiten</a>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section id="handbook-usage">
+            <h2>Nutzung des Handbuchs</h2>
+            <p>Jeder Prozess ist strukturiert aufgebaut mit mehreren Ansichten:</p>
+            <div class="usage-grid">
+                <div class="usage-card">
+                    <h4>📊 Prozessdiagramm</h4>
+                    <p>Visualisierung der Arbeitsabläufe mit interaktiven Mermaid-Diagrammen</p>
+                </div>
+                <div class="usage-card">
+                    <h4>✅ Checklisten</h4>
+                    <p>Praktische Arbeitsanweisungen für den Alltag mit Input/Output-Strukturen</p>
+                </div>
+                <div class="usage-card">
+                    <h4>🏢 Abteilungssicht</h4>
+                    <p>Fokus auf spezifische Aufgaben und Verantwortlichkeiten pro Abteilung</p>
+                </div>
+                <div class="usage-card">
+                    <h4>⚙️ Funktionssicht</h4>
+                    <p>Übersicht über funktionale Abhängigkeiten und Schnittstellen</p>
+                </div>
+                <div class="usage-card">
+                    <h4>🔍 Suchfunktion</h4>
+                    <p>Schnelles Auffinden relevanter Informationen across alle Prozesse</p>
+                </div>
+                <div class="usage-card">
+                    <h4>🖨️ Druckfunktion</h4>
+                    <p>Offline-Verfügbarkeit wichtiger Prozesse und Checklisten</p>
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <p>&copy; 2025 Spitex Bemeda - Digitales Handbuch Version 2.0</p>
+    </footer>
+    <script src="js/script.js"></script>
+    <script>
+        // Department Toggle Function - same as index1
+        document.querySelectorAll('.department h3').forEach(header => {
+            header.addEventListener('click', function() {
+                const department = this.parentElement;
+                const content = department.querySelector('.dept-content');
+                const toggle = this.querySelector('.toggle');
+                
+                if (content.style.display === 'none' || content.style.display === '') {
+                    content.style.display = 'block';
+                    toggle.textContent = '▼';
+                } else {
+                    content.style.display = 'none';
+                    toggle.textContent = '▶';
+                }
+            });
+        });
+
+        // Initialize all departments as collapsed
+        document.querySelectorAll('.dept-content').forEach(content => {
+            content.style.display = 'none';
+        });
+
+        // View Management for navigation buttons
+        document.querySelectorAll('.view-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const view = this.dataset.view;
+                
+                // Update active button
+                document.querySelectorAll('.view-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>

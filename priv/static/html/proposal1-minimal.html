@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vorschlag 1: Minimalistisches Design - Spitex-Handbuch</title>
+    <style>
+        /* Vorschlag 1: Minimalistisches Monochromatisches Design */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 60px;
+            border-radius: 0;
+            box-shadow: none;
+        }
+
+        header {
+            border-bottom: 1px solid #e9ecef;
+            padding-bottom: 40px;
+            margin-bottom: 60px;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 300;
+            color: #2c3e50;
+            margin-bottom: 15px;
+            letter-spacing: -0.02em;
+        }
+
+        h2 {
+            font-size: 1.5rem;
+            font-weight: 400;
+            color: #495057;
+            margin: 50px 0 25px 0;
+            border-bottom: 1px solid #dee2e6;
+            padding-bottom: 15px;
+        }
+
+        h3 {
+            font-size: 1.2rem;
+            font-weight: 500;
+            color: #6c757d;
+            margin: 30px 0 15px 0;
+            cursor: pointer;
+            padding: 15px 0;
+            border-bottom: 1px solid #f1f3f4;
+        }
+
+        h3:hover {
+            color: #007bff;
+        }
+
+        p {
+            margin-bottom: 20px;
+            color: #6c757d;
+            font-size: 1rem;
+            line-height: 1.7;
+        }
+
+        .search-section {
+            margin-bottom: 40px;
+        }
+
+        .main-search {
+            width: 100%;
+            padding: 15px 20px;
+            border: 1px solid #dee2e6;
+            border-radius: 0;
+            font-size: 1rem;
+            background: #fff;
+            box-shadow: none;
+        }
+
+        .main-search:focus {
+            outline: none;
+            border-color: #007bff;
+            background: #fff;
+        }
+
+        /* Organisationsstruktur als einfache Akkordeons */
+        .org-structure {
+            margin: 40px 0;
+        }
+
+        .department {
+            margin-bottom: 40px;
+            border-bottom: 1px solid #f1f3f4;
+        }
+
+        .dept-content {
+            display: none;
+            padding: 30px 0;
+            color: #6c757d;
+        }
+
+        .dept-content.active {
+            display: block;
+        }
+
+        .person-list {
+            margin: 20px 0;
+        }
+
+        .person-item {
+            padding: 15px 0;
+            border-bottom: 1px solid #f8f9fa;
+            color: #495057;
+        }
+
+        .person-role {
+            font-weight: 500;
+            color: #343a40;
+        }
+
+        .person-name {
+            color: #6c757d;
+            margin-top: 5px;
+        }
+
+        /* Prozess-Matrix als vertikale Liste */
+        .process-list {
+            margin: 40px 0;
+        }
+
+        .process-item {
+            padding: 30px 0;
+            border-bottom: 1px solid #f1f3f4;
+        }
+
+        .process-number {
+            font-family: 'SF Mono', Monaco, monospace;
+            font-size: 0.9rem;
+            color: #6c757d;
+            background: #f8f9fa;
+            padding: 4px 8px;
+            border-radius: 3px;
+        }
+
+        .process-title {
+            font-size: 1.2rem;
+            font-weight: 500;
+            color: #343a40;
+            margin: 15px 0 10px 0;
+        }
+
+        .process-title a {
+            color: #007bff;
+            text-decoration: none;
+        }
+
+        .process-title a:hover {
+            text-decoration: underline;
+        }
+
+        .process-description {
+            color: #6c757d;
+            margin-bottom: 15px;
+        }
+
+        .status-badge {
+            font-size: 0.85rem;
+            padding: 4px 12px;
+            border-radius: 3px;
+            background: #e3f2fd;
+            color: #1976d2;
+        }
+
+        .view-options {
+            margin-top: 15px;
+        }
+
+        .view-link {
+            color: #007bff;
+            text-decoration: none;
+            margin-right: 20px;
+            font-size: 0.9rem;
+        }
+
+        .view-link:hover {
+            text-decoration: underline;
+        }
+
+        /* Toggle-Buttons vereinfacht */
+        .view-toggles {
+            margin: 30px 0;
+            border-bottom: 1px solid #dee2e6;
+        }
+
+        .view-btn {
+            background: none;
+            border: none;
+            padding: 15px 0;
+            margin-right: 30px;
+            color: #6c757d;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+
+        .view-btn.active {
+            color: #007bff;
+            border-bottom: 2px solid #007bff;
+        }
+
+        .view-btn:hover {
+            color: #007bff;
+        }
+
+        /* Usage Grid vereinfacht */
+        .usage-grid {
+            margin: 40px 0;
+        }
+
+        .usage-item {
+            padding: 25px 0;
+            border-bottom: 1px solid #f8f9fa;
+        }
+
+        .usage-title {
+            font-weight: 500;
+            color: #343a40;
+            margin-bottom: 10px;
+        }
+
+        footer {
+            margin-top: 80px;
+            padding-top: 40px;
+            border-top: 1px solid #e9ecef;
+            text-align: center;
+            color: #6c757d;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            body {
+                padding: 15px;
+            }
+            
+            .container {
+                padding: 30px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Organisations Handbuch</h1>
+            <p>Spitex Bemeda - Minimalistisches Design</p>
+            <div class="search-section">
+                <input type="text" placeholder="Suche im Handbuch..." class="main-search">
+            </div>
+        </header>
+
+        <main>
+            <section>
+                <h2>Organisationsstruktur</h2>
+                <p>Klicken Sie auf eine Abteilung, um Details anzuzeigen:</p>
+                
+                <div class="org-structure">
+                    <div class="department">
+                        <h3 onclick="toggleDept(this)">Verwaltungsrat</h3>
+                        <div class="dept-content">
+                            <p><strong>Funktion:</strong> Strategische Entscheidungen und langfristige Planung</p>
+                            <div class="person-list">
+                                <div class="person-item">
+                                    <div class="person-role">VR Präsident (Luzern)</div>
+                                    <div class="person-name">Dr. Max Muster</div>
+                                </div>
+                                <div class="person-item">
+                                    <div class="person-role">VR Vizepräsidentin (Luzern)</div>
+                                    <div class="person-name">Dr. Anna Beispiel</div>
+                                </div>
+                                <div class="person-item">
+                                    <div class="person-role">VR Mitglied (Zürich)</div>
+                                    <div class="person-name">lic. Peter Schmidt</div>
+                                </div>
+                                <div class="person-item">
+                                    <div class="person-role">VR Mitglied (Aadorf)</div>
+                                    <div class="person-name">Maria Müller</div>
+                                </div>
+                                <div class="person-item">
+                                    <div class="person-role">VR Mitglied (Aadorf)</div>
+                                    <div class="person-name">Thomas Weber</div>
+                                </div>
+                            </div>
+                            <p><strong>Input:</strong> Marktanalysen, Qualitätskennzahlen, Mitarbeiterfeedback</p>
+                            <p><strong>Output:</strong> Strategische Ziele, Budgetvorgaben, Qualitätsstandards</p>
+                        </div>
+                    </div>
+
+                    <div class="department">
+                        <h3 onclick="toggleDept(this)">Administration</h3>
+                        <div class="dept-content">
+                            <p><strong>Funktion:</strong> Verwaltung, Koordination und operative Abläufe</p>
+                            <div class="person-list">
+                                <div class="person-item">
+                                    <div class="person-role">Administration Lead (Zürich)</div>
+                                    <div class="person-name">Sarah Johnson</div>
+                                </div>
+                                <div class="person-item">
+                                    <div class="person-role">Berufsbildnerin (Luzern)</div>
+                                    <div class="person-name">Andrea Keller</div>
+                                </div>
+                                <div class="person-item">
+                                    <div class="person-role">Lernende (Luzern)</div>
+                                    <div class="person-name">Lisa Meyer, Marco Bauer, Nina Steiner</div>
+                                </div>
+                            </div>
+                            <p><strong>Input:</strong> Strategievorgaben, Meldungen, Dokumentationsanfragen</p>
+                            <p><strong>Output:</strong> Koordinierte Abläufe, Dokumentation, Compliance-Reports</p>
+                        </div>
+                    </div>
+
+                    <div class="department">
+                        <h3 onclick="toggleDept(this)">HR (Personal)</h3>
+                        <div class="dept-content">
+                            <p><strong>Funktion:</strong> Personalwesen, Mitarbeiterbetreuung und Entwicklung</p>
+                            <div class="person-list">
+                                <div class="person-item">
+                                    <div class="person-role">HR Lead (Luzern)</div>
+                                    <div class="person-name">Michael Zimmerman</div>
+                                </div>
+                                <div class="person-item">
+                                    <div class="person-role">HR Mitarbeiter (Luzern)</div>
+                                    <div class="person-name">Julia Fischer</div>
+                                </div>
+                            </div>
+                            <p><strong>Input:</strong> Personalbedarf, Bewerbungen, Schulungsanfragen</p>
+                            <p><strong>Output:</strong> Qualifizierte Mitarbeiter, Schulungspläne, Personalakten</p>
+                        </div>
+                    </div>
+
+                    <div class="department">
+                        <h3 onclick="toggleDept(this)">Pflege</h3>
+                        <div class="dept-content">
+                            <p><strong>Funktion:</strong> Direkte Patientenbetreuung und medizinische Versorgung</p>
+                            <p><strong>Abdeckung:</strong> 9 Kantone (ZH, SG, SZ, AG, BE, LZ, TG, SO, GL)</p>
+                            <div class="person-list">
+                                <div class="person-item">
+                                    <div class="person-role">PDL Teams</div>
+                                    <div class="person-name">Je 1 PDL und 1 Stv. PDL pro Kanton</div>
+                                </div>
+                                <div class="person-item">
+                                    <div class="person-role">Pflegefachpersonen</div>
+                                    <div class="person-name">Je 5 Dipl. Pflegefachpersonen pro Kanton</div>
+                                </div>
+                            </div>
+                            <p><strong>Input:</strong> Pflegeanweisungen, Hygienestandards, Patientendaten</p>
+                            <p><strong>Output:</strong> Qualitätspflege, Dokumentation, Hygienemaßnahmen</p>
+                        </div>
+                    </div>
+
+                    <div class="department">
+                        <h3 onclick="toggleDept(this)">Finanzen</h3>
+                        <div class="dept-content">
+                            <p><strong>Funktion:</strong> Buchhaltung, Finanzmanagement und Controlling</p>
+                            <div class="person-list">
+                                <div class="person-item">
+                                    <div class="person-role">Finanzen Lead (Aadorf)</div>
+                                    <div class="person-name">Robert Meier</div>
+                                </div>
+                                <div class="person-item">
+                                    <div class="person-role">Finanzmitarbeiter (Aadorf)</div>
+                                    <div class="person-name">Susanne Keller, Daniel Huber, Carmen Steiner</div>
+                                </div>
+                            </div>
+                            <p><strong>Input:</strong> Budgetvorgaben, Kostenstellen, Lohndaten</p>
+                            <p><strong>Output:</strong> Kostenanalysen, Lohnabrechnungen, Budgetberichte</p>
+                        </div>
+                    </div>
+
+                    <div class="department">
+                        <h3 onclick="toggleDept(this)">Marketing & Akquisition</h3>
+                        <div class="dept-content">
+                            <p><strong>Funktion:</strong> Kundengewinnung und -bindung</p>
+                            <div class="person-list">
+                                <div class="person-item">
+                                    <div class="person-role">Marketing Lead</div>
+                                    <div class="person-name">Laura Weber</div>
+                                </div>
+                                <div class="person-item">
+                                    <div class="person-role">Marketing Mitarbeiter</div>
+                                    <div class="person-name">Tim Bauer, Nina Hofmann, Alex Zimmermann</div>
+                                </div>
+                            </div>
+                            <p><strong>Input:</strong> Qualitätsstandards, Kundenanfragen, Marktdaten</p>
+                            <p><strong>Output:</strong> Marketingmaterial, Kundenkommunikation, Bewerberpool</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <h2>Prozess-Matrix</h2>
+                <div class="view-toggles">
+                    <button class="view-btn active">Alle Prozesse</button>
+                    <button class="view-btn">Gesamtprozess</button>
+                    <button class="view-btn">Abteilungssicht</button>
+                    <button class="view-btn">Funktionssicht</button>
+                </div>
+
+                <div class="process-list">
+                    <div class="process-item">
+                        <span class="process-number">P-001</span>
+                        <div class="process-title"><a href="hygiene.html">Hygiene und Infektionsprävention</a></div>
+                        <div class="process-description">Hygienische Standards zur Infektionsprävention in der Patientenbetreuung.</div>
+                        <span class="status-badge">✓ Genehmigt</span>
+                        <div class="view-options">
+                            <a href="hygiene.html?view=gesamtprozess" class="view-link">Gesamtprozess</a>
+                            <a href="hygiene.html?view=department" class="view-link">Abteilungssicht</a>
+                        </div>
+                    </div>
+
+                    <div class="process-item">
+                        <span class="process-number">P-002</span>
+                        <div class="process-title"><a href="eintritt.html">Mitarbeitereintritt</a></div>
+                        <div class="process-description">Einstellung neuer Mitarbeiter mit rechtlicher Compliance.</div>
+                        <span class="status-badge">✓ Genehmigt</span>
+                        <div class="view-options">
+                            <a href="eintritt.html?view=gesamtprozess" class="view-link">Gesamtprozess</a>
+                            <a href="eintritt.html?view=department" class="view-link">Abteilungssicht</a>
+                        </div>
+                    </div>
+
+                    <div class="process-item">
+                        <span class="process-number">P-006</span>
+                        <div class="process-title"><a href="stunden-kuerzung.html">Stundenkürzung durch KK</a></div>
+                        <div class="process-description">Handhabung von Pflegestunden-Kürzungen durch Krankenkassen.</div>
+                        <span class="status-badge">✓ Genehmigt</span>
+                        <div class="view-options">
+                            <a href="stunden-kuerzung.html?view=gesamtprozess" class="view-link">Gesamtprozess</a>
+                            <a href="stunden-kuerzung.html?view=department" class="view-link">Abteilungssicht</a>
+                        </div>
+                    </div>
+
+                    <div class="process-item">
+                        <span class="process-number">P-007</span>
+                        <div class="process-title"><a href="pflegeplanung.html">Pflegeplanung</a></div>
+                        <div class="process-description">Systematische Pflegeplanung durch Assessment und Maßnahmenplanung.</div>
+                        <span class="status-badge">✓ Genehmigt</span>
+                        <div class="view-options">
+                            <a href="pflegeplanung.html?view=gesamtprozess" class="view-link">Gesamtprozess</a>
+                            <a href="pflegeplanung.html?view=department" class="view-link">Abteilungssicht</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <h2>Nutzung des Handbuchs</h2>
+                <div class="usage-grid">
+                    <div class="usage-item">
+                        <div class="usage-title">Prozessdiagramm</div>
+                        <p>Visualisierung der Arbeitsabläufe mit interaktiven Mermaid-Diagrammen</p>
+                    </div>
+                    <div class="usage-item">
+                        <div class="usage-title">Checklisten</div>
+                        <p>Praktische Arbeitsanweisungen für den Alltag mit Input/Output-Strukturen</p>
+                    </div>
+                    <div class="usage-item">
+                        <div class="usage-title">Abteilungssicht</div>
+                        <p>Fokus auf spezifische Aufgaben und Verantwortlichkeiten pro Abteilung</p>
+                    </div>
+                    <div class="usage-item">
+                        <div class="usage-title">Suchfunktion</div>
+                        <p>Schnelles Auffinden relevanter Informationen across alle Prozesse</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2025 Spitex Bemeda - Minimalistisches Design Demo</p>
+        </footer>
+    </div>
+
+    <script>
+        function toggleDept(element) {
+            const content = element.nextElementSibling;
+            const isActive = content.classList.contains('active');
+            
+            // Close all departments
+            document.querySelectorAll('.dept-content').forEach(dept => {
+                dept.classList.remove('active');
+            });
+            
+            // Open clicked department if it wasn't active
+            if (!isActive) {
+                content.classList.add('active');
+            }
+        }
+
+        // View toggle functionality
+        document.querySelectorAll('.view-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.view-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+
+        // Search functionality
+        document.querySelector('.main-search').addEventListener('input', function(e) {
+            const searchTerm = e.target.value.toLowerCase();
+            document.querySelectorAll('.process-item').forEach(item => {
+                const text = item.textContent.toLowerCase();
+                item.style.display = text.includes(searchTerm) ? 'block' : 'none';
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spitex-Handbuch: Migrationssensitive Palliative Care</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10.6.1/dist/mermaid.min.js"></script>
+    <script>
+        mermaid.initialize({ 
+            startOnLoad: true,
+            theme: 'default',
+            flowchart: {
+                useMaxWidth: true,
+                htmlLabels: true
+            },
+            sequence: {
+                diagramMarginX: 50,
+                diagramMarginY: 10,
+                actorMargin: 50,
+                width: 150,
+                height: 65,
+                boxMargin: 10,
+                boxTextMargin: 5,
+                noteMargin: 10,
+                messageMargin: 35,
+                mirrorActors: true,
+                bottomMarginAdj: 1,
+                useMaxWidth: true,
+                rightAngles: false,
+                showSequenceNumbers: false
+            }
+        });
+    </script>
+</head>
+<body>
+    <div class="dashboard">
+        <!-- Inline Header for Process Pages -->
+        <div class="process-inline-header">
+            <div class="logo-section">
+                <img src="Bemeda Slice 4.bmp" alt="Spitex Bemeda Logo" class="logo">
+            </div>
+            <div class="search-section">
+                <input type="text" placeholder="Suche im Handbuch..." id="search" class="main-search">
+            </div>
+            <div class="navigation-menu">
+                <div class="view-toggles">
+                    <button class="view-btn" onclick="window.location.href='index.html'"><i class="fas fa-building"></i> Abteilungen</button>
+                    <button class="view-btn active"><i class="fas fa-cogs"></i> Prozesse</button>
+                    <button class="view-btn" onclick="window.location.href='index.html'"><i class="fas fa-table"></i> Tabelle</button>
+                    <button class="view-btn" onclick="window.location.href='index.html'"><i class="fas fa-sitemap"></i> Hierarchie</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="filters">
+            <select id="deptFilter">
+                <option value="all">Alle Abteilungen</option>
+                <option value="verwaltungsrat">Verwaltungsrat</option>
+                <option value="administration">Administration</option>
+                <option value="hr">HR (Personal)</option>
+                <option value="pflege">Pflege</option>
+                <option value="finanzen">Finanzen</option>
+                <option value="marketing">Marketing</option>
+            </select>
+            <select id="statusFilter">
+                <option value="all">Alle Status</option>
+                <option value="active">Aktiv</option>
+                <option value="planning">Planung</option>
+                <option value="review">Prüfung</option>
+            </select>
+            <select id="processFilter">
+                <option value="all">Alle Prozesse</option>
+                <option value="migrationssensitive-palliative-care">Migrationssensitive Palliative Care</option>
+                <option value="hygiene">Hygiene und Infektionsprävention</option>
+                <option value="eintritt">Mitarbeitereintritt</option>
+                <option value="stunden-kuerzung">Stundenkürzung durch KK</option>
+                <option value="pflegeplanung">Pflegeplanung</option>
+            </select>
+            <select id="viewFilter">
+                <option value="all">Alle Ansichten</option>
+                <option value="strategisch">Strategische Sicht</option>
+                <option value="administration">Administrative Sicht</option>
+                <option value="hr">HR-Sicht</option>
+                <option value="pflege">Pflege-Sicht</option>
+            </select>
+        </div>
+
+        <main>
+        <section id="process-header">
+            <div class="process-header-info">
+                <div class="process-title-section">
+                    <span class="process-number">P-013</span>
+                    <h2>Prozess: Migrationssensitive Palliative Care (Matrix-Struktur)</h2>
+                    <span class="approval-status approved">✓ Genehmigt</span>
+                </div>
+                <div class="process-metadata">
+                    <div class="metadata-row">
+                        <p><strong>Datum:</strong> 16. August 2025 | <strong>Version:</strong> 1.0</p>
+                        <p><strong>Verantwortlich:</strong> <a href="benutzer-profil.html?user=pflege">Pflegeleitung</a></p>
+                    </div>
+                    <div class="metadata-row">
+                        <p><strong>Erstellt von:</strong> <a href="benutzer-profil.html?user=admin">System Administrator</a></p>
+                        <p><strong>Genehmigt von:</strong> <a href="benutzer-profil.html?user=leitung">Gesamtverantwortliche Leitung</a></p>
+                    </div>
+                    <div class="metadata-row">
+                        <p><strong>Gültigkeitsbereich:</strong> Alle Standorte der Spitex Bemeda im Kanton Zürich.</p>
+                        <p><strong>Zweck:</strong> Kultursensible palliative Betreuung für Patienten mit Migrationshintergrund basierend auf dem SENS-Modell.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- View Selection -->
+            <div class="view-selection">
+                <h3>Ansicht wählen:</h3>
+                <div class="view-buttons">
+                    <button class="view-btn active" data-view="all">Gesamtprozess</button>
+                    <button class="view-btn" data-view="strategisch">Strategische Sicht</button>
+                    <button class="view-btn" data-view="administration">Administrative Sicht</button>
+                    <button class="view-btn" data-view="hr">HR-Sicht</button>
+                    <button class="view-btn" data-view="pflege">Pflege-Sicht</button>
+                    <button class="view-btn" data-view="finanzen">Finanz-Sicht</button>
+                    <button class="view-btn" data-view="marketing">Marketing-Sicht</button>
+                    <button class="view-btn" data-view="lernende">Lernenden-Sicht</button>
+                    <button class="view-btn" data-view="function">Funktionssicht</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gesamtprozess View -->
+        <section id="view-all" class="process-view active">
+            <h3>Gesamtprozess-Diagramm</h3>
+            <div class="mermaid">
+sequenceDiagram
+    participant Strategisch
+    participant Administration
+    participant HR
+    participant Pflege
+    participant Finanzen
+    participant Marketing
+    participant Lernende
+
+    Strategisch->>Administration: Sende Diversitätsrichtlinien
+    Administration->>Pflege: Fordere Checklisten-Durchführung
+    Pflege->>Administration: Sende ausgefüllte Checklisten
+    Administration->>Finanzen: Fordere Kostenanalyse
+    Finanzen->>Administration: Bestätige Budget
+    Pflege->>HR: Fordere Schulung zu Ritualen
+    HR->>Lernende: Organisiere KV-Ausbildung in Administration
+    Marketing->>Pflege: Sende mehrsprachiges Feedback
+            </div>
+            
+            <h3>Teilprozesse mit Checklisten</h3>
+            
+            <h4>Teilprozess: Symptome und Beschwerden</h4>
+            <div class="mermaid">
+sequenceDiagram
+    participant Pflege
+    participant Administration
+    participant Dolmetscher
+    Pflege->>Dolmetscher: Anfrage für Übersetzung
+    Dolmetscher->>Pflege: Bestätigung Verfügbarkeit
+    Pflege->>Administration: Transkulturelle Anamnese durchführen
+    Administration->>Pflege: Dokumentation in Verua
+            </div>
+            <ul>
+                <li>Anamnese: Transkulturelle Anamnese durchführen</li>
+                <li>Subjektives Erleben: Wie geht es Ihnen? Schmerzen? Ängste?</li>
+                <li>Schmerzbehandlung unter Berücksichtigung kultureller Aspekte</li>
+                <li>Pflege: Geschlecht der Pflegeperson, kulturelle Gewohnheiten</li>
+                <li>Spiritualität: Gemeinde, Rituale, religiöse Bedürfnisse</li>
+                <li>Essen: Kulturspezifische Ernährungsgewohnheiten</li>
+            </ul>
+            <a href="checkliste_symptome_migration.pdf" download>Download Checkliste Symptome und Beschwerden (PDF)</a>
+            
+            <h4>Teilprozess: Entscheidungsfindung</h4>
+            <div class="mermaid">
+sequenceDiagram
+    participant Pflege
+    participant Familie
+    participant Administration
+    Pflege->>Familie: Kollektive Entscheidungsfindung
+    Familie->>Pflege: Konsens über Behandlung
+    Pflege->>Administration: Dokumentation der Entscheidungen
+    Administration->>Pflege: Bestätigung und Freigabe
+            </div>
+            <ul>
+                <li>Wünsche für Lebenszeit: Wichtigkeiten bei Pflege erfassen</li>
+                <li>Entscheidungen: Wie informieren? Kollektive Prozesse beachten</li>
+                <li>Patientenverfügung: Besteht eine? Kulturelle Aspekte berücksichtigen</li>
+                <li>Sterbeprozess: Berührungen, Bettung nach religiösen Vorgaben</li>
+                <li>Totenwaschung: Religiöse und kulturelle Wünsche</li>
+                <li>Rückführung: Pläne für Heimatland-Bestattung</li>
+            </ul>
+            <a href="checkliste_entscheidungsfindung_migration.pdf" download>Download Checkliste Entscheidungsfindung (PDF)</a>
+            
+            <h4>Teilprozess: Netzwerkorganisation</h4>
+            <div class="mermaid">
+sequenceDiagram
+    participant Pflege
+    participant Administration
+    participant Sozialarbeit
+    Pflege->>Administration: Netzwerk-Assessment
+    Administration->>Sozialarbeit: Unterstützungsbedarf klären
+    Sozialarbeit->>Familie: Entlastungsangebote
+    Familie->>Pflege: Feedback und Anpassung
+            </div>
+            <ul>
+                <li>Beziehungsnetz in Migration und Herkunftsland erfassen</li>
+                <li>Wünsche für Pflegeort: Zu Hause oder Spital?</li>
+                <li>Unterstützung: Familie? Spitex? Community?</li>
+                <li>Belastungen: Finanziell, administrativ, emotional</li>
+                <li>Einreise Verwandter: Visa-Unterstützung organisieren</li>
+            </ul>
+            <a href="checkliste_netzwerk_migration.pdf" download>Download Checkliste Netzwerkorganisation (PDF)</a>
+            
+            <h4>Teilprozess: Support der Angehörigen</h4>
+            <div class="mermaid">
+sequenceDiagram
+    participant HR
+    participant Pflege
+    participant Angehörige
+    HR->>Pflege: Kulturelle Schulung
+    Pflege->>Angehörige: Entlastungsangebote
+    Angehörige->>Pflege: Ritualwünsche
+    Pflege->>HR: Feedback für weitere Schulungen
+            </div>
+            <ul>
+                <li>Kollektive Anteilnahme und Rituale integrieren</li>
+                <li>Support: Beratung und Entlastung in Muttersprache</li>
+                <li>Über den Tod hinaus: Trauerfeierlichkeiten unterstützen</li>
+                <li>Kulturelle Expressivität respektieren und Raum geben</li>
+            </ul>
+            <a href="checkliste_support_angehoerige.pdf" download>Download Checkliste Support Angehörige (PDF)</a>
+        </section>
+
+        <!-- Strategische Sicht -->
+        <section id="view-strategisch" class="process-view">
+            <h3>Strategische Sicht: Migrationssensitive Palliative Care</h3>
+            <div class="dept-focus">
+                <h4>Input:</h4>
+                <ul>
+                    <li>Marktanalysen zu Migrationsbedürfnissen in der Region</li>
+                    <li>Qualitätskennzahlen aus kultursensiblen Pflegeprozessen</li>
+                    <li>Feedback von Migrantenorganisationen</li>
+                </ul>
+                
+                <h4>Aufgaben und Verantwortlichkeiten:</h4>
+                <div class="mermaid">
+flowchart TD
+    A[Diversitätsstandards definieren] --> B[Budgetplanung für Dolmetscher]
+    B --> C[Qualitätsziele zu Inklusion setzen]
+    C --> D[Evaluation und Anpassung]
+                </div>
+                <ul>
+                    <li>Überwachung der kultursensiblen Palliative Care im Kontext strategischer Diversitätsziele</li>
+                    <li>Integration von Checklisten in Gesamtstrategie</li>
+                    <li>Budgetierung für Dolmetscher und kulturelle Schulungen</li>
+                    <li>Evaluierung der Diversitätsziele und Anpassung</li>
+                </ul>
+
+                <h4>Output:</h4>
+                <ul>
+                    <li>Strategische Ziele zu Inklusion und Diversität</li>
+                    <li>Budgetvorgaben für kultursensible Maßnahmen</li>
+                    <li>Qualitätsstandards für migrationssensitive Care</li>
+                    <li>Evaluationsberichte zu Diversitätserfolgen</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Administrative Sicht -->
+        <section id="view-administration" class="process-view">
+            <h3>Administrative Sicht: Migrationssensitive Palliative Care</h3>
+            <div class="dept-focus">
+                <h4>Input:</h4>
+                <ul>
+                    <li>Strategievorgaben zu SENS-Modell und Diversität</li>
+                    <li>Dokumentationsanfragen für Dolmetscheinsätze</li>
+                    <li>Checklisten-Durchführungen aus Pflege</li>
+                </ul>
+                
+                <h4>Aufgaben und Verantwortlichkeiten:</h4>
+                <div class="mermaid">
+flowchart TD
+    A[Dolmetscher koordinieren] --> B[Checklisten dokumentieren]
+    B --> C[Verua-Einträge pflegen]
+    C --> D[Compliance sicherstellen]
+                </div>
+                <ul>
+                    <li>Koordination von Dolmetschern für Checklisten-Durchführung</li>
+                    <li>Dokumentation von Abklärungen im Verua-System</li>
+                    <li>Verwaltung kulturspezifischer Ressourcen</li>
+                    <li>Compliance-Reports zu SENS-Umsetzung erstellen</li>
+                    <li>Schnittstelle zwischen Pflege und externen Dolmetscherdiensten</li>
+                </ul>
+
+                <h4>Output:</h4>
+                <ul>
+                    <li>Koordinierte Abläufe mit Dolmetschereinsätzen</li>
+                    <li>Vollständige Dokumentation in Verua</li>
+                    <li>Compliance-Reports zu Diversitätsstandards</li>
+                    <li>Ressourcenplanung für kulturelle Bedürfnisse</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- HR-Sicht -->
+        <section id="view-hr" class="process-view">
+            <h3>HR-Sicht: Migrationssensitive Palliative Care</h3>
+            <div class="dept-focus">
+                <h4>Input:</h4>
+                <ul>
+                    <li>Personalbedarf für kulturelle Schulungen</li>
+                    <li>Schulungsanfragen zu SENS-Modell</li>
+                    <li>Feedback zu Ritualen und kulturellen Bedürfnissen</li>
+                </ul>
+                
+                <h4>Aufgaben und Verantwortlichkeiten:</h4>
+                <div class="mermaid">
+flowchart TD
+    A[Kulturelle Kompetenzen schulen] --> B[Personal mit Sprachkenntnissen rekrutieren]
+    B --> C[Einsatzpläne anpassen]
+    C --> D[Zertifikate verwalten]
+                </div>
+                <ul>
+                    <li>Schulung zu migrationssensitiven Checklisten und SENS-Modell</li>
+                    <li>Rekrutierung von Personal mit relevanten Sprachkenntnissen</li>
+                    <li>Einsatzpläne an Diversitätsbedürfnisse anpassen</li>
+                    <li>Verwaltung von Zertifikaten für kulturelle Kompetenz</li>
+                    <li>Entwicklung von Schulungsmaterialien zu religiösen Ritualen</li>
+                </ul>
+
+                <h4>Output:</h4>
+                <ul>
+                    <li>Schulungspläne zu kultureller Sensibilität</li>
+                    <li>Qualifizierte, kultursensible Mitarbeiter</li>
+                    <li>Personalakten mit Sprachkompetenzen</li>
+                    <li>Angepasste Einsatzpläne</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Pflege-Sicht -->
+        <section id="view-pflege" class="process-view">
+            <h3>Pflege-Sicht: Migrationssensitive Palliative Care</h3>
+            <div class="dept-focus">
+                <h4>Input:</h4>
+                <ul>
+                    <li>Pflegeanweisungen zu SENS-Modell</li>
+                    <li>Patientendaten aus transkultureller Anamnese</li>
+                    <li>Dolmetscherunterstützung von Administration</li>
+                </ul>
+                
+                <h4>Aufgaben und Verantwortlichkeiten:</h4>
+                <div class="mermaid">
+flowchart TD
+                    A[Transkulturelle Anamnese] --> B[Checklisten durchführen]
+                    B --> C[Symptome kulturgerecht behandeln]
+                    C --> D[Netzwerk evaluieren]
+                    D --> E[Support organisieren]
+                </div>
+                <ul>
+                    <li>Durchführung von Checklisten für Symptome und Entscheidungen</li>
+                    <li>Evaluierung von Netzwerk und Support-Bedürfnissen</li>
+                    <li>Integration religiöser und kultureller Rituale in Pflege</li>
+                    <li>Dokumentation kulturspezifischer Bedürfnisse</li>
+                    <li>Zusammenarbeit mit Dolmetschern und Familie</li>
+                </ul>
+
+                <h4>Output:</h4>
+                <ul>
+                    <li>Dokumentation von kulturellen Bedürfnissen</li>
+                    <li>Individualisierte, kultursensible Pflegepläne</li>
+                    <li>Erfolgreiche Integration von Ritualen</li>
+                    <li>Feedback zu Schulungsbedarf</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Weitere Sichten (Finanzen, Marketing, Lernende) -->
+        <section id="view-finanzen" class="process-view">
+            <h3>Finanz-Sicht: Migrationssensitive Palliative Care</h3>
+            <div class="dept-focus">
+                <h4>Input:</h4>
+                <ul>
+                    <li>Budgetvorgaben für Support-Maßnahmen</li>
+                    <li>Kostenstellen aus Checklisten-Durchführung</li>
+                    <li>Anfragen für Rückführungskosten</li>
+                </ul>
+                
+                <h4>Aufgaben und Verantwortlichkeiten:</h4>
+                <ul>
+                    <li>Kostenanalyse für Dolmetscher und Übersetzungsdienste</li>
+                    <li>Budgetierung von Rückführungen ins Heimatland</li>
+                    <li>Finanzplanung für kulturelle Support-Maßnahmen</li>
+                    <li>Kostenoptimierung bei gleichbleibender Qualität</li>
+                </ul>
+
+                <h4>Output:</h4>
+                <ul>
+                    <li>Kostenanalysen zu Diversitätsmaßnahmen</li>
+                    <li>Budgetberichte für Support-Leistungen</li>
+                    <li>Finanzierungskonzepte für Spezialleistungen</li>
+                    <li>Wirtschaftlichkeitsberechnungen</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="view-marketing" class="process-view">
+            <h3>Marketing-Sicht: Migrationssensitive Palliative Care</h3>
+            <div class="dept-focus">
+                <h4>Input:</h4>
+                <ul>
+                    <li>Qualitätsstandards zu Diversität</li>
+                    <li>Kundenanfragen zu kulturellen Ritualen</li>
+                    <li>Erfolgsgeschichten aus der Praxis</li>
+                </ul>
+                
+                <h4>Aufgaben und Verantwortlichkeiten:</h4>
+                <ul>
+                    <li>Erstellung mehrsprachiger Informationsmaterialien</li>
+                    <li>Kommunikation kultursensiblen Angebots</li>
+                    <li>Aufbau von Partnerschaften mit Migrantenorganisationen</li>
+                    <li>Integration von Feedback in Akquisitionsstrategien</li>
+                </ul>
+
+                <h4>Output:</h4>
+                <ul>
+                    <li>Mehrsprachige Marketingmaterialien</li>
+                    <li>Kundenkommunikation in Migrationssprachen</li>
+                    <li>Partnerschaften mit Communities</li>
+                    <li>Erweiterte Zielgruppenerreichung</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="view-lernende" class="process-view">
+            <h3>Lernenden-Sicht: Migrationssensitive Palliative Care</h3>
+            <div class="dept-focus">
+                <h4>Input:</h4>
+                <ul>
+                    <li>Ausbildungspläne zu SENS-Modell und Diversität</li>
+                    <li>Schulungsinhalte zu Migration aus Administration</li>
+                    <li>Praktische Übungen mit Verua-System</li>
+                </ul>
+                
+                <h4>Aufgaben und Verantwortlichkeiten:</h4>
+                <ul>
+                    <li>Erlernen administrativer Checklisten-Abklärung (z.B. Verua-Dokumentation)</li>
+                    <li>Ausbildung in SENS-Modell im Migrationskontext</li>
+                    <li>Fokus auf administrative Prozesse wie Dokumentation und Koordination</li>
+                    <li>Praktische Übungen zur Dolmetscher-Koordination</li>
+                    <li>Dokumentation des Lernfortschritts zu administrativer Diversität</li>
+                </ul>
+
+                <h4>Output:</h4>
+                <ul>
+                    <li>Lernberichte zu administrativen KV-Prozessen</li>
+                    <li>Qualifizierte KV-Nachwuchskräfte mit Diversitätskompetenz</li>
+                    <li>Zertifikate zu kultureller Sensibilität</li>
+                    <li>Praktische Erfahrung in Verua-Dokumentation</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Funktionssicht -->
+        <section id="view-function" class="process-view">
+            <h3>Funktionssicht: Migrationssensitive Palliative Care</h3>
+            <div class="dept-focus">
+                <h4>Funktionale Übersicht:</h4>
+                <div class="mermaid">
+graph TD
+                    A[Input: Patientendaten/Migrationsgeschichte] --> B[Funktionsbereich: Assessment]
+                    A --> C[Funktionsbereich: Koordination]
+                    A --> D[Funktionsbereich: Support]
+                    
+                    B --> B1[Transkulturelle Anamnese]
+                    B --> B2[SENS-Checklisten]
+                    B --> B3[Netzwerk-Evaluation]
+                    
+                    C --> C1[Dolmetscher-Organisation]
+                    C --> C2[Rituale koordinieren]
+                    C --> C3[Familie einbeziehen]
+                    
+                    D --> D1[Kulturelle Schulung]
+                    D --> D2[Entlastungsangebote]
+                    D --> D3[Trauerbegleitung]
+                    
+                    B1 --> E[Output: Individualisierter Pflegeplan]
+                    B2 --> E
+                    B3 --> E
+                    C1 --> F[Output: Support-Maßnahmen]
+                    C2 --> F
+                    C3 --> F
+                    D1 --> G[Output: Dokumentation in Verua]
+                    D2 --> G
+                    D3 --> G
+                </div>
+                
+                <h4>Funktionale Abhängigkeiten:</h4>
+                <ul>
+                    <li><strong>Eingangsfunktionen:</strong>
+                        <ul>
+                            <li><a href="patientendaten-system.html">Patientendaten mit Migrationsgeschichte</a> von <a href="erstaufnahme-system.html">Erstaufnahme</a></li>
+                            <li><a href="dolmetscher-system.html">Dolmetscherdienste</a> von <a href="externe-partner.html">Externen Partnern</a></li>
+                            <li><a href="kulturelle-anforderungen.html">Kulturelle Anforderungen</a> von <a href="angehoerige-system.html">Angehörigen</a></li>
+                        </ul>
+                    </li>
+                    <li><strong>Kernfunktionen:</strong>
+                        <ul>
+                            <li><a href="sens-assessment.html">SENS-Assessment mit kultureller Sensibilität</a></li>
+                            <li><a href="dolmetscher-koordination.html">Dolmetscher-Koordination</a></li>
+                            <li><a href="rituale-integration.html">Integration religiöser Rituale</a></li>
+                        </ul>
+                    </li>
+                    <li><strong>Ausgangsfunktionen:</strong>
+                        <ul>
+                            <li><a href="kultursensible-pflegeplaene.html">Kultursensible Pflegepläne</a> an <a href="pflegeimplementation.html">Pflegeimplementation</a></li>
+                            <li><a href="support-massnahmen.html">Support-Maßnahmen</a> an <a href="angehoerigen-betreuung.html">Angehörigenbetreuung</a></li>
+                            <li><a href="diversitaets-dokumentation.html">Diversitätsdokumentation</a> an <a href="qualitaetsmanagement.html">Qualitätsmanagement</a></li>
+                        </ul>
+                    </li>
+                </ul>
+
+                <h4>Schnittstellen und Datenflüsse:</h4>
+                <ul>
+                    <li><strong>Bidirektionale Schnittstellen:</strong>
+                        <ul>
+                            <li><a href="verua-system-schnittstelle.html">Verua-System</a> ↔ Kultursensible Dokumentation</li>
+                            <li><a href="dolmetscher-schnittstelle.html">Dolmetscherdienste</a> ↔ Kommunikationsprozesse</li>
+                        </ul>
+                    </li>
+                    <li><strong>Unidirektionale Datenflüsse:</strong>
+                        <ul>
+                            <li><a href="kulturelle-bedürfnisse-feed.html">Kulturelle Bedürfnisse</a> → SENS-Checklisten</li>
+                            <li><a href="rituale-anforderungen-feed.html">Rituale-Anforderungen</a> → Pflegeplanung</li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="requirements">
+            <h3>Spezifische Anforderungen</h3>
+            <p>Basierend auf SENS-Modell (Symptommanagement, Entscheidungsfindung, Netzwerk, Support), migesexpert.ch Guidelines, und kultursensibler Pflege-Standards. Verantwortung: Pflegeleitung mit Diversitätsbeauftragten.</p>
+            <button onclick="window.print()">Drucken</button>
+        </section>
+    </main>
+    </div>
+    <footer>
+        <p>&copy; 2025 Spitex Bemeda</p>
+    </footer>
+    <script src="js/script.js"></script>
+    <script>
+        // Process view switching functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const viewButtons = document.querySelectorAll('.view-btn');
+            const processViews = document.querySelectorAll('.process-view');
+            
+            viewButtons.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const targetView = btn.dataset.view;
+                    
+                    // Update active button
+                    viewButtons.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    
+                    // Show/hide views
+                    processViews.forEach(view => {
+                        if (view.id === `view-${targetView}`) {
+                            view.classList.add('active');
+                        } else {
+                            view.classList.remove('active');
+                        }
+                    });
+                });
+            });
+        });
+    </script>
+    <!-- Global Search Functionality -->
+    <script src="js/global-search.js"></script>
+</body>
+</html>

@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spitex-Handbuch: Pflegeplanung</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10.6.1/dist/mermaid.min.js"></script>
+    <script>
+        mermaid.initialize({ 
+            startOnLoad: true,
+            theme: 'default',
+            flowchart: {
+                useMaxWidth: true,
+                htmlLabels: true
+            },
+            sequence: {
+                diagramMarginX: 50,
+                diagramMarginY: 10,
+                actorMargin: 50,
+                width: 150,
+                height: 65,
+                boxMargin: 10,
+                boxTextMargin: 5,
+                noteMargin: 10,
+                messageMargin: 35,
+                mirrorActors: true,
+                bottomMarginAdj: 1,
+                useMaxWidth: true,
+                rightAngles: false,
+                showSequenceNumbers: false
+            }
+        });
+    </script>
+</head>
+<body>
+    <div class="dashboard">
+        <!-- Inline Header for Process Pages -->
+        <div class="process-inline-header">
+            <div class="logo-section">
+                <img src="Bemeda Slice 4.bmp" alt="Spitex Bemeda Logo" class="logo">
+            </div>
+            <div class="search-section">
+                <input type="text" placeholder="Suche im Handbuch..." id="search" class="main-search">
+            </div>
+            <div class="navigation-menu">
+                <div class="view-toggles">
+                    <button class="view-btn" onclick="window.location.href='index.html'"><i class="fas fa-building"></i> Abteilungen</button>
+                    <button class="view-btn active"><i class="fas fa-cogs"></i> Prozesse</button>
+                    <button class="view-btn" onclick="window.location.href='index.html'"><i class="fas fa-table"></i> Tabelle</button>
+                    <button class="view-btn" onclick="window.location.href='index.html'"><i class="fas fa-sitemap"></i> Hierarchie</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="filters">
+            <select id="deptFilter">
+                <option value="all">Alle Abteilungen</option>
+                <option value="verwaltungsrat">Verwaltungsrat</option>
+                <option value="administration">Administration</option>
+                <option value="hr">HR (Personal)</option>
+                <option value="pflege">Pflege</option>
+                <option value="finanzen">Finanzen</option>
+                <option value="marketing">Marketing</option>
+            </select>
+            <select id="statusFilter">
+                <option value="all">Alle Status</option>
+                <option value="active">Aktiv</option>
+                <option value="planning">Planung</option>
+                <option value="review">Prüfung</option>
+            </select>
+            <select id="processFilter">
+                <option value="all">Alle Prozesse</option>
+                <option value="hygiene">Hygiene und Infektionsprävention</option>
+                <option value="eintritt">Mitarbeitereintritt</option>
+                <option value="stunden-kuerzung">Stundenkürzung durch KK</option>
+                <option value="pflegeplanung">Pflegeplanung</option>
+                <option value="kontrollbesuch">Kontrollbesuch</option>
+                <option value="neue-klienten">Neue Klienten</option>
+            </select>
+            <select id="viewFilter">
+                <option value="all">Alle Ansichten</option>
+                <option value="strategisch">Strategische Sicht</option>
+                <option value="administration">Administrative Sicht</option>
+                <option value="hr">HR-Sicht</option>
+                <option value="pflege">Pflege-Sicht</option>
+            </select>
+        </div>
+    </div>
+    <main>
+        <section id="process-header">
+            <div class="process-header-info">
+                <div class="process-title-section">
+                    <span class="process-number">P-007</span>
+                    <h2>Prozess: Pflegeplanung (Matrix-Struktur)</h2>
+                    <span class="approval-status approved">✓ Genehmigt</span>
+                </div>
+                <div class="process-metadata">
+                    <div class="metadata-row">
+                        <p><strong>Datum:</strong> 15. August 2025 | <strong>Version:</strong> 1.0</p>
+                        <p><strong>Verantwortlich:</strong> <a href="benutzer-profil.html?user=leitung">Gesamtverantwortliche Leitung</a></p>
+                    </div>
+                    <div class="metadata-row">
+                        <p><strong>Erstellt von:</strong> <a href="benutzer-profil.html?user=pdl">Pflegedienstleitung</a></p>
+                        <p><strong>Genehmigt von:</strong> <a href="benutzer-profil.html?user=leitung">Gesamtverantwortliche Leitung</a></p>
+                    </div>
+                    <div class="metadata-row">
+                        <p><strong>Gültigkeitsbereich:</strong> Alle Standorte und Pflegekräfte der Spitex Bemeda im Kanton Zürich.</p>
+                        <p><strong>Zweck:</strong> Individualisierte Pflegepläne basierend auf Assessment, Ressourcen, Zielen, Maßnahmen und Evaluation (alle 6 Monate). Integration von interRAI-Daten und Einhaltung von KLV-Standards.</p>
+                    </div>
+                    <div class="metadata-row">
+                        <p><strong>Wartezeiten:</strong> 1-2 Tage für initiale Planung | <strong>Abhängigkeiten:</strong> SVO/Verordnung, interRAI-Abklärung</p>
+                        <p><strong>Standards:</strong> KLV-konform, interRAI-integriert | <strong>Evaluation:</strong> Alle 6 Monate</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- View Selection -->
+            <div class="view-selection">
+                <h3>Ansicht wählen:</h3>
+                <div class="view-buttons">
+                    <button class="view-btn active" data-view="all">Gesamtprozess</button>
+                    <button class="view-btn" data-view="workflow">Detaillierter Workflow</button>
+                    <button class="view-btn" data-view="strategisch">Strategische Sicht</button>
+                    <button class="view-btn" data-view="administration">Administrative Sicht</button>
+                    <button class="view-btn" data-view="hr">HR-Sicht</button>
+                    <button class="view-btn" data-view="pflege">Pflege-Sicht</button>
+                    <button class="view-btn" data-view="finanzen">Finanz-Sicht</button>
+                    <button class="view-btn" data-view="marketing">Marketing-Sicht</button>
+                    <button class="view-btn" data-view="lernende">Lernenden-Sicht</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gesamtprozess View -->
+        <section id="view-all" class="process-view active">
+            <h3>Gesamtprozess-Diagramm</h3>
+            <div class="mermaid">
+sequenceDiagram
+    participant Strategisch
+    participant Administration
+    participant HR
+    participant Pflege
+    participant Finanzen
+    participant Marketing
+    participant Lernende
+
+    Note over Strategisch,Lernende: Input/Output-Mapping zwischen Abteilungen
+    
+    Strategisch->>Administration: Strategische Qualitätsvorgaben (⏱️ quartalsweise)
+    Administration->>Pflege: Dokumentationsanfragen (⏱️ täglich)
+    
+    Note over Pflege: Warten auf SVO/Verordnung (bis 1 Woche)
+    Note over Pflege: Warten auf interRAI-Daten (1-4 Tage)
+    
+    Pflege->>Pflege: Assessment + interRAI-Integration (⏱️ 1-2 Std)
+    Pflege->>Pflege: KLV-konforme Pflegediagnosen (⏱️ 30 Min)
+    Pflege->>Pflege: SMART-Ziele definieren (⏱️ 20 Min)
+    Pflege->>Pflege: Evidenzbasierte Maßnahmen (⏱️ 45 Min)
+    
+    Pflege->>Administration: Aktualisierte Pläne + Patientendaten (⏱️ 15 Min)
+    Administration->>Finanzen: Dokumentierte Pläne für Rechnungsprüfung (⏱️ 30 Min)
+    Finanzen->>Strategisch: Kostenanalysen von Plänen (⏱️ 1-2 Tage)
+    
+    HR->>Pflege: Schulungspläne zu Pflegeprozessen (⏱️ wöchentlich)
+    Pflege->>HR: Qualifizierte Pflegekräfte-Feedback (⏱️ monatlich)
+    
+    Marketing->>Pflege: Kundenfeedback zu Plänen (⏱️ wöchentlich)
+    Pflege->>Marketing: Qualitätsdaten für Akquisition (⏱️ monatlich)
+    
+    Lernende->>HR: Lernberichte zu administrativen KV-Prozessen(⏱️ quartalsweise)
+    HR->>Lernende: Zertifizierungsplanung (⏱️ halbjährlich)
+    
+    Note over Pflege: Evaluation alle 6 Monate (KLV-Standard)
+    Pflege->>Administration: Evaluationsbericht (⏱️ halbjährlich)
+    Administration->>Strategisch: Qualitätsevaluationen (⏱️ halbjährlich)
+    
+    Note over Administration,Finanzen: Blockiert nachgelagerte Prozesse
+    Note over Finanzen: Implementation + Rechnungsstellung warten
+            </div>
+            
+            <h3>Swimlane-Diagramm: Abteilungsübergreifende Pflegeplanung</h3>
+            <div class="mermaid">
+flowchart TD
+    subgraph "Strategisch"
+        S1[Überwache Qualitätsstandards]
+    end
+    subgraph "Administration"
+        A1[Dokumentiere Pläne in Verua] --> A2[Koordiniere Evaluationen]
+    end
+    subgraph "HR"
+        H1[Schule zu Pflegeprozessen]
+    end
+    subgraph "Pflege"
+        P1[Erstelle Plan basierend auf Assessment] --> P2[Evaluiere alle 6 Monate]
+    end
+    subgraph "Finanzen"
+        F1[Analysiere Kosten von Maßnahmen]
+    end
+    subgraph "Marketing & Akquisition"
+        M1[Kommuniziere Pläne an Kunden]
+    end
+    subgraph "Lernende"
+        L1[Erlerne Planungsschritte]
+    end
+    S1 --> A1
+    A2 --> P1
+    P2 --> H1
+    A2 --> F1
+    M1 --> P2
+    L1 --> H1
+            </div>
+
+            <h3>Input/Output-Fluss der Pflegeplanung</h3>
+            <div class="mermaid">
+graph LR
+    Input1[Patientendaten/Assessment] --> Process[Pflegeplanung]
+    Input2[interRAI-Daten] --> Process
+    Input3[SVO/Verordnung] --> Process
+    Process --> Output1[Erstellter Plan mit Zielen/Maßnahmen]
+    Process --> Output2[Evaluation alle 6 Monate]
+    Process --> Output3[Dokumentation in Verua]
+    Process --> Output4[KLV-konforme Standards]
+            </div>
+            
+            <h3>Matrix-Struktur der Pflegeplanung</h3>
+            <div class="mermaid">
+graph TD
+    A[Pflegeauftrag] --> B[Assessment Matrix]
+    B --> B1[Körperliche Situation]
+    B --> B2[Psychosoziale Situation]
+    B --> B3[Umgebungsfaktoren]
+    B --> B4[Ressourcen/Defizite]
+    
+    B1 --> C[Pflegediagnosen Matrix]
+    B2 --> C
+    B3 --> C
+    B4 --> C
+    
+    C --> C1[Primärdiagnosen]
+    C --> C2[Sekundärdiagnosen]
+    C --> C3[Risikodiagnosen]
+    
+    C1 --> D[Pflegeziele Matrix]
+    C2 --> D
+    C3 --> D
+    
+    D --> D1[Kurzzeitziele 1-4 Wochen]
+    D --> D2[Mittelfristziele 1-3 Monate]
+    D --> D3[Langzeitziele >3 Monate]
+    
+    D1 --> E[Pflegemaßnahmen Matrix]
+    D2 --> E
+    D3 --> E
+    
+    E --> E1[Grundpflege]
+    E --> E2[Behandlungspflege]
+    E --> E3[Beratung/Anleitung]
+    E --> E4[Koordination]
+    
+    E1 --> F[Evaluation Matrix]
+    E2 --> F
+    E3 --> F
+    E4 --> F
+    
+    F --> F1[Zielerreichung]
+    F --> F2[Planmodifikation]
+    F --> F3[Neuplanung bei Bedarf]
+    
+    F1 --> G[Dokumentation]
+    F2 --> G
+    F3 --> G
+            </div>
+        </section>
+
+        <!-- Detaillierter Workflow View -->
+        <section id="view-workflow" class="process-view">
+            <h3>Detaillierter Workflow: Pflegeplanung</h3>
+            
+            <div class="timing-overview">
+                <h4>⏱️ Zeitübersicht und funktionale Abhängigkeiten</h4>
+                <p><strong>Typische Wartezeiten:</strong> 1-2 Tage für initiale Planung | <strong>Evaluation:</strong> Alle 6 Monate</p>
+                <p><strong>Externe Abhängigkeiten:</strong> SVO/Verordnung (bis 1 Woche) | interRAI-Abklärung (1-4 Tage)</p>
+                <p><strong>Kritischer Pfad:</strong> SVO → interRAI → Assessment → KLV-Diagnosen → Verua-Dokumentation</p>
+                <p><strong>Blockierte Prozesse:</strong> Implementation (Pflege), Rechnungsstellung (Finanzen)</p>
+                <p><strong>Compliance:</strong> KLV-Standards, interRAI-Integration, Verua-Systemupdates</p>
+            </div>
+
+            <h4>Phase 1: Assessment und Datenerhebung (⏱️ 1-2 Std)</h4>
+            <div class="workflow-steps">
+                <div class="step-card">
+                    <h5>Schritt 1: Erstassessment durchführen (⏱️ 60-90 Min)</h5>
+                    <p><strong>Verantwortlich:</strong> Diplomierte Pflegefachkraft</p>
+                    <p><strong>Abhängigkeiten:</strong> Pflegeauftrag von Administration, Patientenverfügbarkeit</p>
+                    <p><strong>Deliverables:</strong> Vollständiges Assessment-Protokoll mit Matrix-Struktur</p>
+                    <ul>
+                        <li>Anamnese und Pflegeanamnese erheben</li>
+                        <li>Körperliche/psychische Situation bewerten</li>
+                        <li>Umgebungsanalyse durchführen</li>
+                        <li>Ressourcen und Defizite identifizieren</li>
+                    </ul>
+                </div>
+                
+                <div class="step-card">
+                    <h5>Schritt 2: Datenvalidierung (⏱️ 15 Min)</h5>
+                    <p><strong>Verantwortlich:</strong> Diplomierte Pflegefachkraft</p>
+                    <p><strong>Abhängigkeiten:</strong> Vollständiges Assessment</p>
+                    <p><strong>Deliverables:</strong> Validierte Assessment-Matrix</p>
+                    <ul>
+                        <li>Assessment-Daten auf Vollständigkeit prüfen</li>
+                        <li>Informationen mit Patient/Angehörigen validieren</li>
+                        <li>Ergänzende Informationen bei Bedarf einholen</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h4>Phase 2: Pflegediagnosen und Zieldefinition (⏱️ 50 Min)</h4>
+            <div class="workflow-steps">
+                <div class="step-card">
+                    <h5>Schritt 3: Pflegediagnosen erstellen (⏱️ 30 Min)</h5>
+                    <p><strong>Verantwortlich:</strong> Diplomierte Pflegefachkraft</p>
+                    <p><strong>Abhängigkeiten:</strong> Validierte Assessment-Daten</p>
+                    <p><strong>Deliverables:</strong> Priorisierte Pflegediagnosen-Matrix</p>
+                    <ul>
+                        <li>Primäre Pflegediagnosen formulieren</li>
+                        <li>Sekundäre Diagnosen identifizieren</li>
+                        <li>Risikodiagnosen erfassen</li>
+                        <li>Diagnosen nach Priorität ordnen</li>
+                    </ul>
+                </div>
+                
+                <div class="step-card">
+                    <h5>Schritt 4: Pflegeziele definieren (⏱️ 20 Min)</h5>
+                    <p><strong>Verantwortlich:</strong> Diplomierte Pflegefachkraft</p>
+                    <p><strong>Abhängigkeiten:</strong> Abgeschlossene Pflegediagnosen</p>
+                    <p><strong>Deliverables:</strong> SMART-formulierte Pflegeziele-Matrix</p>
+                    <ul>
+                        <li>Kurzzeitziele (1-4 Wochen) definieren</li>
+                        <li>Mittelfristige Ziele (1-3 Monate) planen</li>
+                        <li>Langzeitziele (>3 Monate) festlegen</li>
+                        <li>Ziele mit Patient abstimmen</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h4>Phase 3: Maßnahmenplanung und Ressourcenzuteilung (⏱️ 45 Min)</h4>
+            <div class="workflow-steps">
+                <div class="step-card">
+                    <h5>Schritt 5: Pflegemaßnahmen planen (⏱️ 35 Min)</h5>
+                    <p><strong>Verantwortlich:</strong> Diplomierte Pflegefachkraft</p>
+                    <p><strong>Abhängigkeiten:</strong> Definierte Pflegeziele</p>
+                    <p><strong>Deliverables:</strong> Detaillierter Maßnahmenplan mit Zeitzuteilung</p>
+                    <ul>
+                        <li>Grundpflegemaßnahmen festlegen</li>
+                        <li>Behandlungspflegemaßnahmen planen</li>
+                        <li>Beratungs-/Anleitungsbedarfe identifizieren</li>
+                        <li>Koordinationsaufwände kalkulieren</li>
+                    </ul>
+                </div>
+                
+                <div class="step-card">
+                    <h5>Schritt 6: Ressourcenplanung (⏱️ 10 Min)</h5>
+                    <p><strong>Verantwortlich:</strong> Diplomierte Pflegefachkraft mit HR</p>
+                    <p><strong>Abhängigkeiten:</strong> Vollständiger Maßnahmenplan</p>
+                    <p><strong>Deliverables:</strong> Ressourcenplan mit Personaleinsatz</p>
+                    <ul>
+                        <li>Qualifikationsanforderungen definieren</li>
+                        <li>Zeitbedarfe kalkulieren</li>
+                        <li>Spezialistenbedarf identifizieren</li>
+                        <li>Einsatzplanung abstimmen</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h4>Phase 4: Freigabe und Umsetzung (⏱️ 2-3 Tage)</h4>
+            <div class="workflow-steps">
+                <div class="step-card">
+                    <h5>Schritt 7: Dokumentation und Kostenvoranschlag (⏱️ 45 Min)</h5>
+                    <p><strong>Verantwortlich:</strong> Administration mit Finanzen</p>
+                    <p><strong>Abhängigkeiten:</strong> Vollständiger Pflegeplan</p>
+                    <p><strong>Deliverables:</strong> Dokumentierter Plan, Kostenvoranschlag</p>
+                    <ul>
+                        <li>Pflegeplan vollständig dokumentieren</li>
+                        <li>Kostenvoranschlag erstellen</li>
+                        <li>Versicherungsabklärungen durchführen</li>
+                        <li>Freigabeprozess initiieren</li>
+                    </ul>
+                </div>
+                
+                <div class="step-card">
+                    <h5>Schritt 8: Freigabe und Umsetzungsstart (⏱️ 1-2 Tage)</h5>
+                    <p><strong>Verantwortlich:</strong> Administration, Pflegeteam</p>
+                    <p><strong>Abhängigkeiten:</strong> Kostenfreigabe, Personalverfügbarkeit</p>
+                    <p><strong>Deliverables:</strong> Freigegebener Plan, Umsetzungsstart</p>
+                    <ul>
+                        <li>Finanzielle Freigabe abwarten</li>
+                        <li>Personal koordinieren und einweisen</li>
+                        <li>Umsetzung starten</li>
+                        <li>Monitoring-System aktivieren</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h4>Phase 5: Kontinuierliche Evaluation (⏱️ laufend)</h4>
+            <div class="workflow-steps">
+                <div class="step-card">
+                    <h5>Schritt 9: Regelmäßige Evaluation (⏱️ wöchentlich 30 Min)</h5>
+                    <p><strong>Verantwortlich:</strong> Diplomierte Pflegefachkraft</p>
+                    <p><strong>Abhängigkeiten:</strong> Laufende Pflegeumsetzung</p>
+                    <p><strong>Deliverables:</strong> Evaluationsbericht, Anpassungsempfehlungen</p>
+                    <ul>
+                        <li>Zielerreichung bewerten</li>
+                        <li>Maßnahmeneffektivität prüfen</li>
+                        <li>Patientenzufriedenheit erheben</li>
+                        <li>Anpassungsbedarfe identifizieren</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Fehlerbehandlung -->
+            <h4>🚨 Fehlerbehandlung und Eskalation</h4>
+            <div class="workflow-steps">
+                <div class="step-card error-handling">
+                    <h5>Fehlerszenario 1: Unvollständige Assessment-Daten</h5>
+                    <p><strong>Lösung:</strong> Nacherhebung binnen 24h, temporäre Grundversorgung</p>
+                    <p><strong>Verantwortlich:</strong> Diplomierte Pflegefachkraft</p>
+                    <p><strong>Eskalation:</strong> Bei wiederholten Problemen → Pflegedienstleitung</p>
+                </div>
+                
+                <div class="step-card error-handling">
+                    <h5>Fehlerszenario 2: Kostenfreigabe verzögert</h5>
+                    <p><strong>Lösung:</strong> Notfallpflegeplan aktivieren, Eskalation nach 48h</p>
+                    <p><strong>Verantwortlich:</strong> Administration</p>
+                    <p><strong>Eskalation:</strong> Nach 2 Tagen → Gesamtverantwortliche Leitung</p>
+                </div>
+                
+                <div class="step-card error-handling">
+                    <h5>Fehlerszenario 3: Personalmangel für Spezialpflege</h5>
+                    <p><strong>Lösung:</strong> Externe Kooperationen aktivieren, Schulung interner Kräfte</p>
+                    <p><strong>Verantwortlich:</strong> HR mit Pflegedienstleitung</p>
+                    <p><strong>Eskalation:</strong> Sofort bei kritischen Fällen → Gesamtverantwortliche Leitung</p>
+                </div>
+            </div>
+
+            <!-- Abhängigkeiten -->
+            <h4>🔗 Prozess-Abhängigkeiten</h4>
+            <div class="dependencies-info">
+                <div class="dependency-card waiting">
+                    <h4>⏳ Wartende Abhängigkeiten (Eingangsprozesse)</h4>
+                    <ul>
+                        <li><a href="patientenaufnahme.html">Patientenaufnahme-Prozess</a> → Assessment-Grunddaten</li>
+                        <li><a href="arztverordnungen.html">Ärztliche Verordnungen</a> → Behandlungsplan</li>
+                        <li><a href="versicherungsabklaerung.html">Versicherungsabklärung</a> → Leistungsumfang</li>
+                        <li><a href="einsatzplanung.html">Personalplanung</a> → Verfügbare Ressourcen</li>
+                    </ul>
+                </div>
+                
+                <div class="dependency-card blocking">
+                    <h4>🚫 Blockierende Abhängigkeiten (Ausgangsprozesse)</h4>
+                    <ul>
+                        <li>Pflegeplan → <a href="einsatzplanung.html">Einsatzplanung startet</a></li>
+                        <li>Maßnahmenplan → <a href="leistungserfassung.html">Leistungserfassung konfiguriert</a></li>
+                        <li>Ressourcenplan → <a href="personalzuteilung.html">Personalzuteilung erfolgt</a></li>
+                        <li>Kostenvoranschlag → <a href="rechnungsstellung.html">Abrechnungsgrundlage</a></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Strategische Sicht -->
+        <section id="view-strategisch" class="process-view">
+            <h3>Strategische Sicht: Pflegeplanung</h3>
+            <div class="dept-focus">
+                <h4>Input-Checkliste:</h4>
+                <ul>
+                    <li>✅ Marktanalysen zu Pflegebedarf (Quelle: Marketing)</li>
+                    <li>✅ Qualitätskennzahlen aus Plänen (Quelle: Pflege)</li>
+                    <li>✅ Evaluationsberichte (Quelle: Administration)</li>
+                    <li>✅ Kostenanalysen von Plänen (Quelle: Finanzen)</li>
+                </ul>
+                
+                <h4>Prozess-Checkliste:</h4>
+                <ul>
+                    <li>✅ Schritt 1: Überwache Einhaltung von KLV-Standards</li>
+                    <li>✅ Schritt 2: Evaluiere Auswirkungen auf strategische Ziele</li>
+                    <li>✅ Schritt 3: Definiere Qualitätsvorgaben für Pflegepläne</li>
+                    <li>✅ Schritt 4: Koordiniere 6-Monats-Evaluationszyklen</li>
+                </ul>
+
+                <h4>Output-Checkliste:</h4>
+                <ul>
+                    <li>✅ Lieferung 1: Strategische Qualitätsvorgaben → Administration</li>
+                    <li>✅ Lieferung 2: Budgetvorgaben → Finanzen</li>
+                    <li>✅ Lieferung 3: KLV-Compliance-Standards → Pflege</li>
+                    <li>✅ Lieferung 4: Zertifikate → Lernende</li>
+                </ul>
+                
+                <h4>Abhängigkeiten:</h4>
+                <div class="dependencies-info">
+                    <div class="dependency-card waiting">
+                        <h4>⏳ Warten auf:</h4>
+                        <ul>
+                            <li>Evaluationsdaten (Pflege) - halbjährlich</li>
+                            <li>Kostenanalysen (Finanzen) - quartalsweise</li>
+                        </ul>
+                    </div>
+                    <div class="dependency-card blocking">
+                        <h4>🚫 Blockiert:</h4>
+                        <ul>
+                            <li>Budgetplanung (Finanzen)</li>
+                            <li>Qualitätszertifizierung (Lernende)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Administrative Sicht -->
+        <section id="view-administration" class="process-view">
+            <h3>Administrative Sicht: Pflegeplanung</h3>
+            <div class="dept-focus">
+                <h4>Input-Checkliste:</h4>
+                <ul>
+                    <li>✅ Strategievorgaben (Quelle: Strategisch)</li>
+                    <li>✅ Dokumentationsanfragen (Quelle: Pflege)</li>
+                    <li>✅ Aktualisierte Pläne + Patientendaten (Quelle: Pflege)</li>
+                    <li>✅ SVO/Verordnungen (externe Quelle)</li>
+                </ul>
+                
+                <h4>Prozess-Checkliste:</h4>
+                <ul>
+                    <li>✅ Schritt 1: Dokumentiere Pläne in Verua-System</li>
+                    <li>✅ Schritt 2: Koordiniere 6-Monats-Evaluationen</li>
+                    <li>✅ Schritt 3: Sicherstellung KLV-Compliance</li>
+                    <li>✅ Schritt 4: interRAI-Datenintegration überwachen</li>
+                </ul>
+
+                <h4>Output-Checkliste:</h4>
+                <ul>
+                    <li>✅ Lieferung 1: Koordinierte Abläufe → Pflege</li>
+                    <li>✅ Lieferung 2: Dokumentierte Pläne für Rechnungsprüfung → Finanzen</li>
+                    <li>✅ Lieferung 3: Evaluationsberichte → Strategisch</li>
+                    <li>✅ Lieferung 4: Compliance-Reports → Strategisch</li>
+                </ul>
+                
+                <h4>Abhängigkeiten:</h4>
+                <div class="dependencies-info">
+                    <div class="dependency-card waiting">
+                        <h4>⏳ Warten auf:</h4>
+                        <ul>
+                            <li>Planentwurf (Pflege) - täglich</li>
+                            <li>interRAI-Daten (extern) - 1-4 Tage</li>
+                        </ul>
+                    </div>
+                    <div class="dependency-card blocking">
+                        <h4>🚫 Blockiert:</h4>
+                        <ul>
+                            <li>Verua-Systemupdates (intern)</li>
+                            <li>Rechnungsstellung (Finanzen)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- HR-Sicht -->
+        <section id="view-hr" class="process-view">
+            <h3>HR-Sicht: Pflegeplanung</h3>
+            <div class="dept-focus">
+                <h4>Input-Checkliste:</h4>
+                <ul>
+                    <li>✅ Personalbedarf für Planung (Quelle: Pflege)</li>
+                    <li>✅ Schulungsanfragen (Quelle: Lernende)</li>
+                    <li>✅ Qualifikationsanforderungen (Quelle: Administration)</li>
+                    <li>✅ Spezialistenbedarf (Quelle: Pflege)</li>
+                </ul>
+                
+                <h4>Prozess-Checkliste:</h4>
+                <ul>
+                    <li>✅ Schritt 1: Schule zu Assessment und Zielen</li>
+                    <li>✅ Schritt 2: Passe Einsatzpläne für Pflegeplanung an</li>
+                    <li>✅ Schritt 3: Koordiniere KLV-Schulungen</li>
+                    <li>✅ Schritt 4: Überwache interRAI-Kompetenzen</li>
+                </ul>
+
+                <h4>Output-Checkliste:</h4>
+                <ul>
+                    <li>✅ Lieferung 1: Schulungspläne zu Pflegeprozessen → Pflege</li>
+                    <li>✅ Lieferung 2: Schulungspläne → Lernende</li>
+                    <li>✅ Lieferung 3: Personalakten → Administration</li>
+                    <li>✅ Lieferung 4: Zertifizierungsplanung → Lernende</li>
+                </ul>
+                
+                <h4>Abhängigkeiten:</h4>
+                <div class="dependencies-info">
+                    <div class="dependency-card waiting">
+                        <h4>⏳ Warten auf:</h4>
+                        <ul>
+                            <li>Pflegefeedback (Pflege) - monatlich</li>
+                            <li>Lernberichte (Lernende) - quartalsweise</li>
+                        </ul>
+                    </div>
+                    <div class="dependency-card blocking">
+                        <h4>🚫 Blockiert:</h4>
+                        <ul>
+                            <li>Ausbildung (Lernende)</li>
+                            <li>Spezialisteneinsatz (Pflege)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pflege-Sicht -->
+        <section id="view-pflege" class="process-view">
+            <h3>Pflege-Sicht: Pflegeplanung</h3>
+            <div class="dept-focus">
+                <h4>Input-Checkliste:</h4>
+                <ul>
+                    <li>✅ Pflegeanweisungen und Patientendaten (Quelle: Administration)</li>
+                    <li>✅ KLV-Hygienestandards (Quelle: Strategisch)</li>
+                    <li>✅ Schulungspläne zu Pflegeprozessen (Quelle: HR)</li>
+                    <li>✅ Kundenfeedback zu Plänen (Quelle: Marketing)</li>
+                </ul>
+                
+                <h4>Prozess-Checkliste:</h4>
+                <ul>
+                    <li>✅ Schritt 1: Beschreibe Situation, Ressourcen, Ziele, Maßnahmen (interRAI-basiert)</li>
+                    <li>✅ Schritt 2: Evaluiere alle 6 Monate (z.B. Beweglichkeit, Schmerzen)</li>
+                    <li>✅ Schritt 3: KLV-konforme Pflegediagnosen erstellen</li>
+                    <li>✅ Schritt 4: Dokumentation in Verua-System</li>
+                </ul>
+
+                <h4>Output-Checkliste:</h4>
+                <ul>
+                    <li>✅ Lieferung 1: Aktualisierte Pläne + Patientendaten → Administration</li>
+                    <li>✅ Lieferung 2: Qualifizierte Pflegekräfte-Feedback → HR</li>
+                    <li>✅ Lieferung 3: Qualitätsdaten für Akquisition → Marketing</li>
+                    <li>✅ Lieferung 4: Schulungsinhalte zu Zielen/Maßnahmen → Lernende</li>
+                </ul>
+                
+                <h4>Abhängigkeiten:</h4>
+                <div class="dependencies-info">
+                    <div class="dependency-card waiting">
+                        <h4>⏳ Warten auf:</h4>
+                        <ul>
+                            <li>SVO/Verordnung (extern) - bis 1 Woche</li>
+                            <li>interRAI-Daten (extern) - 1-4 Tage</li>
+                        </ul>
+                    </div>
+                    <div class="dependency-card blocking">
+                        <h4>🚫 Blockiert:</h4>
+                        <ul>
+                            <li>Implementation (intern)</li>
+                            <li>Evaluationszyklus (halbjährlich)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Finanz-Sicht -->
+        <section id="view-finanzen" class="process-view">
+            <h3>Finanz-Sicht: Pflegeplanung</h3>
+            <div class="dept-focus">
+                <h4>Input-Checkliste:</h4>
+                <ul>
+                    <li>✅ Budgetvorgaben (Quelle: Strategisch)</li>
+                    <li>✅ Kostenstellen aus Plänen (Quelle: Administration)</li>
+                    <li>✅ Dokumentierte Pläne für Rechnungsprüfung (Quelle: Administration)</li>
+                    <li>✅ KLV-Tarife und Leistungskataloge (externe Quelle)</li>
+                </ul>
+                
+                <h4>Prozess-Checkliste:</h4>
+                <ul>
+                    <li>✅ Schritt 1: Analysiere Kosten von Maßnahmen (KLV-konform)</li>
+                    <li>✅ Schritt 2: Passe Budget an 6-Monats-Evolutionen an</li>
+                    <li>✅ Schritt 3: Überwache interRAI-basierte Kostenschritte</li>
+                    <li>✅ Schritt 4: Koordiniere Verua-Abrechnungen</li>
+                </ul>
+
+                <h4>Output-Checkliste:</h4>
+                <ul>
+                    <li>✅ Lieferung 1: Kostenanalysen von Plänen → Strategisch</li>
+                    <li>✅ Lieferung 2: Ressourcenbudgets → Administration</li>
+                    <li>✅ Lieferung 3: Budgetberichte → Administration</li>
+                    <li>✅ Lieferung 4: KLV-konforme Abrechnungsgrundlagen → extern</li>
+                </ul>
+                
+                <h4>Abhängigkeiten:</h4>
+                <div class="dependencies-info">
+                    <div class="dependency-card waiting">
+                        <h4>⏳ Warten auf:</h4>
+                        <ul>
+                            <li>Planaktualisierungen (Pflege) - halbjährlich</li>
+                            <li>Budgetvorgaben (Strategisch) - jährlich</li>
+                        </ul>
+                    </div>
+                    <div class="dependency-card blocking">
+                        <h4>🚫 Blockiert:</h4>
+                        <ul>
+                            <li>Rechnungsstellung (intern)</li>
+                            <li>KLV-Abrechnungen (extern)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Marketing-Sicht -->
+        <section id="view-marketing" class="process-view">
+            <h3>Marketing-Sicht: Pflegeplanung</h3>
+            <div class="dept-focus">
+                <h4>Input-Checkliste:</h4>
+                <ul>
+                    <li>✅ Qualitätsstandards (Quelle: Strategisch)</li>
+                    <li>✅ Kundenanfragen zu Plänen (Quelle: Pflege)</li>
+                    <li>✅ KLV-Zertifikate und interRAI-Qualifikationen (Quelle: Administration)</li>
+                    <li>✅ Pflegequalitäts-Indikatoren (Quelle: Pflege)</li>
+                </ul>
+                
+                <h4>Prozess-Checkliste:</h4>
+                <ul>
+                    <li>✅ Schritt 1: Kommuniziere systematische Pflegepläne an Angehörige</li>
+                    <li>✅ Schritt 2: Integriere KLV-Compliance in Akquisition</li>
+                    <li>✅ Schritt 3: Positioniere interRAI-Kompetenz im Markt</li>
+                    <li>✅ Schritt 4: Dokumentiere Pflegeplanungs-Erfolgsgeschichten</li>
+                </ul>
+
+                <h4>Output-Checkliste:</h4>
+                <ul>
+                    <li>✅ Lieferung 1: Kundenfeedback zu Plänen → Pflege</li>
+                    <li>✅ Lieferung 2: Marktanalysen zu Pflegebedarf → Strategisch</li>
+                    <li>✅ Lieferung 3: Akquisitionsmaterialien → Pflege</li>
+                    <li>✅ Lieferung 4: Bewerberpool → HR</li>
+                </ul>
+                
+                <h4>Abhängigkeiten:</h4>
+                <div class="dependencies-info">
+                    <div class="dependency-card waiting">
+                        <h4>⏳ Warten auf:</h4>
+                        <ul>
+                            <li>Fertige Pläne (Pflege) - laufend</li>
+                            <li>KLV-Zertifizierungen (Administration) - jährlich</li>
+                        </ul>
+                    </div>
+                    <div class="dependency-card blocking">
+                        <h4>🚫 Blockiert:</h4>
+                        <ul>
+                            <li>Kundenakquisition (intern)</li>
+                            <li>Marktpositionierung (extern)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Lernenden-Sicht -->
+        <section id="view-lernende" class="process-view">
+            <h3>Lernenden-Sicht: Pflegeplanung</h3>
+            <div class="dept-focus">
+                <h4>Input-Checkliste:</h4>
+                <ul>
+                    <li>✅ Ausbildungspläne (Quelle: HR)</li>
+                    <li>✅ Schulungsinhalte zu Zielen/Maßnahmen (Quelle: Administration)</li>
+                    <li>✅ Schulungspläne (Quelle: HR)</li>
+                    <li>✅ KLV-Standards und interRAI-Lernmaterial (Quelle: Administration)</li>
+                </ul>
+                
+                <h4>Prozess-Checkliste:</h4>
+                <ul>
+                    <li>✅ Schritt 1: Erlerne administrative Abläufe zu Assessment und 6-Monats-Evaluation</li>
+                    <li>✅ Schritt 2: Dokumentiere Lernfortschritt zu administrativen KV-Kompetenzen in Pflegeplanung</li>
+                    <li>✅ Schritt 3: Praktiziere KLV-konforme Dokumentation</li>
+                    <li>✅ Schritt 4: Übe interRAI-Datenintegration</li>
+                </ul>
+
+                <h4>Output-Checkliste:</h4>
+                <ul>
+                    <li>✅ Lieferung 1: Lernberichte zu administrativen KV-Prozessen(z.B. Verua-Dokumentation)(HR) - quartalsweise</li>
+                            <li>Zertifizierungsplanung (HR) - halbjährlich</li>
+                        </ul>
+                    </div>
+                    <div class="dependency-card blocking">
+                        <h4>🚫 Blockiert:</h4>
+                        <ul>
+                            <li>KLV-Zertifizierung (intern)</li>
+                            <li>Qualifizierte Personalbereitstellung (HR)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="checklisten">
+            <h3>📋 Detaillierte Checklisten nach Abteilungen</h3>
+            
+            <h4>🏛️ Strategisch - Pflegeplanung</h4>
+            <div class="dept-focus">
+                <div class="input">
+                    <strong>Input-Checkliste:</strong>
+                    <ul>
+                        <li>✅ Marktanalysen zu Pflegebedarf (Quelle: Marketing)</li>
+                        <li>✅ Qualitätskennzahlen aus Plänen (Quelle: Pflege)</li>
+                        <li>✅ Evaluationsberichte (Quelle: Administration)</li>
+                        <li>✅ Kostenanalysen (Quelle: Finanzen)</li>
+                    </ul>
+                </div>
+                <div class="output">
+                    <strong>Output-Checkliste:</strong>
+                    <ul>
+                        <li>✅ Strategische Ziele → Administration</li>
+                        <li>✅ Budgetvorgaben → Finanzen</li>
+                        <li>✅ KLV-Standards → Pflege</li>
+                        <li>✅ Zertifikate → Lernende</li>
+                    </ul>
+                </div>
+                <p><strong>Abhängigkeiten:</strong> ⏳ Warten auf Evaluationsdaten (Pflege) | 🚫 Blockiert: Budgetplanung (Finanzen)</p>
+            </div>
+            <a href="checkliste_strategisch_pflegeplanung.pdf" download>Download Checklist Strategisch (PDF)</a>
+            
+            <h4>🏢 Administration - Pflegeplanung</h4>
+            <div class="dept-focus">
+                <div class="input">
+                    <strong>Input-Checkliste:</strong>
+                    <ul>
+                        <li>✅ Strategievorgaben (Quelle: Strategisch)</li>
+                        <li>✅ Dokumentationsanfragen (Quelle: Pflege)</li>
+                        <li>✅ Aktualisierte Pläne (Quelle: Pflege)</li>
+                        <li>✅ SVO/Verordnungen (extern)</li>
+                    </ul>
+                </div>
+                <div class="output">
+                    <strong>Output-Checkliste:</strong>
+                    <ul>
+                        <li>✅ Koordinierte Abläufe → Pflege</li>
+                        <li>✅ Dokumentierte Pläne → Finanzen</li>
+                        <li>✅ Evaluationsberichte → Strategisch</li>
+                        <li>✅ Compliance-Reports → Strategisch</li>
+                    </ul>
+                </div>
+                <p><strong>Abhängigkeiten:</strong> ⏳ Warten auf Planentwurf (Pflege) | 🚫 Blockiert: Verua-Updates</p>
+            </div>
+            <a href="checkliste_administration_pflegeplanung.pdf" download>Download Checklist Administration (PDF)</a>
+            
+            <h4>👥 HR - Pflegeplanung</h4>
+            <div class="dept-focus">
+                <div class="input">
+                    <strong>Input-Checkliste:</strong>
+                    <ul>
+                        <li>✅ Personalbedarf (Quelle: Pflege)</li>
+                        <li>✅ Schulungsanfragen (Quelle: Lernende)</li>
+                        <li>✅ Qualifikationsanforderungen (Administration)</li>
+                        <li>✅ Spezialistenbedarf (Quelle: Pflege)</li>
+                    </ul>
+                </div>
+                <div class="output">
+                    <strong>Output-Checkliste:</strong>
+                    <ul>
+                        <li>✅ Schulungspläne → Pflege & Lernende</li>
+                        <li>✅ Personalakten → Administration</li>
+                        <li>✅ Zertifizierungsplanung → Lernende</li>
+                        <li>✅ Qualifizierte Kräfte → Pflege</li>
+                    </ul>
+                </div>
+                <p><strong>Abhängigkeiten:</strong> ⏳ Warten auf Pflegefeedback | 🚫 Blockiert: Ausbildung (Lernende)</p>
+            </div>
+            <a href="checkliste_hr_pflegeplanung.pdf" download>Download Checklist HR (PDF)</a>
+            
+            <h4>🏥 Pflege - Pflegeplanung</h4>
+            <div class="dept-focus">
+                <div class="input">
+                    <strong>Input-Checkliste:</strong>
+                    <ul>
+                        <li>✅ Pflegeanweisungen + Patientendaten (Administration)</li>
+                        <li>✅ KLV-Hygienestandards (Strategisch)</li>
+                        <li>✅ Schulungspläne (HR)</li>
+                        <li>✅ Kundenfeedback (Marketing)</li>
+                    </ul>
+                </div>
+                <div class="output">
+                    <strong>Output-Checkliste:</strong>
+                    <ul>
+                        <li>✅ Aktualisierte Pläne → Administration</li>
+                        <li>✅ Qualitätsdaten → Marketing</li>
+                        <li>✅ Pflegekräfte-Feedback → HR</li>
+                        <li>✅ Schulungsinhalte → Lernende</li>
+                    </ul>
+                </div>
+                <p><strong>Abhängigkeiten:</strong> ⏳ Warten auf SVO/Verordnung (extern) + interRAI-Daten | 🚫 Blockiert: Implementation</p>
+            </div>
+            <a href="checkliste_pflege_pflegeplanung.pdf" download>Download Checklist Pflege (PDF)</a>
+            
+            <h4>💰 Finanzen - Pflegeplanung</h4>
+            <div class="dept-focus">
+                <div class="input">
+                    <strong>Input-Checkliste:</strong>
+                    <ul>
+                        <li>✅ Budgetvorgaben (Strategisch)</li>
+                        <li>✅ Kostenstellen (Administration)</li>
+                        <li>✅ Dokumentierte Pläne (Administration)</li>
+                        <li>✅ KLV-Tarife (extern)</li>
+                    </ul>
+                </div>
+                <div class="output">
+                    <strong>Output-Checkliste:</strong>
+                    <ul>
+                        <li>✅ Kostenanalysen → Strategisch</li>
+                        <li>✅ Ressourcenbudgets → Administration</li>
+                        <li>✅ Budgetberichte → Administration</li>
+                        <li>✅ KLV-Abrechnungen → extern</li>
+                    </ul>
+                </div>
+                <p><strong>Abhängigkeiten:</strong> ⏳ Warten auf Planaktualisierungen (Pflege) | 🚫 Blockiert: Rechnungsstellung</p>
+            </div>
+            <a href="checkliste_finanzen_pflegeplanung.pdf" download>Download Checklist Finanzen (PDF)</a>
+            
+            <h4>📈 Marketing & Akquisition - Pflegeplanung</h4>
+            <div class="dept-focus">
+                <div class="input">
+                    <strong>Input-Checkliste:</strong>
+                    <ul>
+                        <li>✅ Qualitätsstandards (Strategisch)</li>
+                        <li>✅ Kundenanfragen zu Plänen (Pflege)</li>
+                        <li>✅ KLV-Zertifikate (Administration)</li>
+                        <li>✅ Qualitätsindikatoren (Pflege)</li>
+                    </ul>
+                </div>
+                <div class="output">
+                    <strong>Output-Checkliste:</strong>
+                    <ul>
+                        <li>✅ Kundenfeedback → Pflege</li>
+                        <li>✅ Marktanalysen → Strategisch</li>
+                        <li>✅ Akquisitionsmaterial → Pflege</li>
+                        <li>✅ Bewerberpool → HR</li>
+                    </ul>
+                </div>
+                <p><strong>Abhängigkeiten:</strong> ⏳ Warten auf fertige Pläne (Pflege) | 🚫 Blockiert: Kundenakquisition</p>
+            </div>
+            <a href="checkliste_marketing_pflegeplanung.pdf" download>Download Checklist Marketing (PDF)</a>
+            
+            <h4>🎓 Lernende - Pflegeplanung</h4>
+            <div class="dept-focus">
+                <div class="input">
+                    <strong>Input-Checkliste:</strong>
+                    <ul>
+                        <li>✅ Ausbildungspläne (HR)</li>
+                        <li>✅ Schulungsinhalte (Pflege)</li>
+                        <li>✅ Schulungspläne (HR)</li>
+                        <li>✅ KLV-Lernmaterial (Administration)</li>
+                    </ul>
+                </div>
+                <div class="output">
+                    <strong>Output-Checkliste:</strong>
+                    <ul>
+                        <li>✅ Lernberichte → HR</li>
+                        <li>✅ Zertifikate → Strategisch</li>
+                        <li>✅ Praktische Erfahrungen → Pflege</li>
+                        <li>✅ Qualifizierte KV-Nachwuchskräfte in Administration → HR</li>
+                    </ul>
+                </div>
+                <p><strong>Abhängigkeiten:</strong> ⏳ Warten auf Schulungspläne (HR) | 🚫 Blockiert: KLV-Zertifizierung</p>
+            </div>
+            <a href="checkliste_lernende_pflegeplanung.pdf" download>Download Checklist Lernende (PDF)</a>
+        </section>
+
+        <section id="requirements">
+            <h3>Spezifische Anforderungen</h3>
+            <p>Basierend auf schweizerischen Pflegestandards, BAG-Richtlinien und professioneller Pflegeplanung. Verantwortung: Gesamtverantwortliche Leitung mit Pflegedienstleitung. Einhaltung von Datenschutz (DSG) und Pflegequalitäts-Standards.</p>
+            <p><strong>Nächste Aktualisierung:</strong> August 2026 | <strong>Qualitätsreview:</strong> Quartalsweise</p>
+            <button onclick="window.print()">Drucken</button>
+        </section>
+    </main>
+    </div>
+    <footer>
+        <p>&copy; 2025 Spitex Bemeda</p>
+    </footer>
+    <script src="js/script.js"></script>
+    <script>
+        // Process view switching functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const viewButtons = document.querySelectorAll('.view-btn');
+            const processViews = document.querySelectorAll('.process-view');
+            
+            viewButtons.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const targetView = btn.dataset.view;
+                    
+                    // Update active button
+                    viewButtons.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    
+                    // Show/hide views
+                    processViews.forEach(view => {
+                        if (view.id === `view-${targetView}`) {
+                            view.classList.add('active');
+                        } else {
+                            view.classList.remove('active');
+                        }
+                    });
+                });
+            });
+        });
+    </script>
+    <!-- Global Search Functionality -->
+    <script src="js/global-search.js"></script>
+</body>
+</html>

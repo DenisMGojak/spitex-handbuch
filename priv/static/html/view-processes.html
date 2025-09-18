@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spitex-Handbuch: Prozessübersicht</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="dashboard">
+        <!-- Inline Header -->
+        <div class="process-inline-header">
+            <div class="logo-section">
+                <img src="Bemeda Slice 4.bmp" alt="Spitex Bemeda Logo" class="logo">
+            </div>
+            <div class="search-section">
+                <input type="text" placeholder="Suche im Handbuch..." id="search" class="main-search">
+            </div>
+            <div class="navigation-menu">
+                <div class="view-toggles">
+                    <button class="view-btn" onclick="window.location.href='index.html'"><i class="fas fa-building"></i> Abteilungen</button>
+                    <button class="view-btn active"><i class="fas fa-cogs"></i> Prozesse</button>
+                    <button class="view-btn" onclick="window.location.href='view-table.html'"><i class="fas fa-table"></i> Tabelle</button>
+                    <button class="view-btn" onclick="window.location.href='view-hierarchy.html'"><i class="fas fa-sitemap"></i> Hierarchie</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="filters">
+            <select id="deptFilter">
+                <option value="all">Alle Abteilungen</option>
+                <option value="verwaltungsrat">Verwaltungsrat</option>
+                <option value="administration">Administration</option>
+                <option value="hr">HR (Personal)</option>
+                <option value="pflege">Pflege</option>
+                <option value="finanzen">Finanzen</option>
+                <option value="marketing">Marketing</option>
+            </select>
+            <select id="statusFilter">
+                <option value="all">Alle Status</option>
+                <option value="approved">Genehmigt</option>
+                <option value="draft">Entwurf</option>
+                <option value="review">Review</option>
+            </select>
+            <select id="processTypeFilter">
+                <option value="all">Alle Prozesstypen</option>
+                <option value="hauptprozess">Hauptprozesse</option>
+                <option value="teilprozess">Teilprozesse</option>
+                <option value="support">Support-Prozesse</option>
+            </select>
+            <select id="priorityFilter">
+                <option value="all">Alle Prioritäten</option>
+                <option value="hoch">Hoch</option>
+                <option value="mittel">Mittel</option>
+                <option value="niedrig">Niedrig</option>
+            </select>
+        </div>
+    </div>
+
+    <main>
+        <section id="process-overview">
+            <h2>Prozessübersicht</h2>
+            <p>Übersicht aller dokumentierten Prozesse nach Status und Abteilungen organisiert.</p>
+            
+            <div class="process-grid" id="processGrid">
+                <!-- Approved Processes -->
+                <div class="process-card" data-status="approved" data-departments="verwaltungsrat,administration,hr,pflege" data-type="hauptprozess">
+                    <div class="process-header">
+                        <span class="process-number">P-001</span>
+                        <span class="status-badge approved">✓ Genehmigt</span>
+                    </div>
+                    <h4 class="process-title"><a href="hygiene.html">Hygiene und Infektionsprävention</a></h4>
+                    <p class="process-description">Hygienische Standards zur Infektionsprävention in der Patientenbetreuung.</p>
+                    <div class="process-meta">
+                        <span class="process-type hauptprozess">Hauptprozess</span>
+                        <span class="process-priority hoch">Hoch</span>
+                    </div>
+                    <div class="process-departments">
+                        <span class="dept-badge">Verwaltungsrat</span>
+                        <span class="dept-badge">Administration</span>
+                        <span class="dept-badge">HR</span>
+                        <span class="dept-badge">Pflege</span>
+                    </div>
+                </div>
+
+                <div class="process-card" data-status="approved" data-departments="alle" data-type="hauptprozess">
+                    <div class="process-header">
+                        <span class="process-number">P-002</span>
+                        <span class="status-badge approved">✓ Genehmigt</span>
+                    </div>
+                    <h4 class="process-title"><a href="eintritt.html">Mitarbeitereintritt</a></h4>
+                    <p class="process-description">Standardisierter Prozess für die Einarbeitung neuer Mitarbeiter.</p>
+                    <div class="process-meta">
+                        <span class="process-type hauptprozess">Hauptprozess</span>
+                        <span class="process-priority hoch">Hoch</span>
+                    </div>
+                    <div class="process-departments">
+                        <span class="dept-badge">Alle Abteilungen</span>
+                    </div>
+                </div>
+
+                <div class="process-card" data-status="approved" data-departments="alle" data-type="hauptprozess">
+                    <div class="process-header">
+                        <span class="process-number">P-006</span>
+                        <span class="status-badge approved">✓ Genehmigt</span>
+                    </div>
+                    <h4 class="process-title"><a href="stunden-kuerzung.html">Stundenkürzung durch KK</a></h4>
+                    <p class="process-description">Vorgehen bei Stundenkürzungen durch die Krankenkasse.</p>
+                    <div class="process-meta">
+                        <span class="process-type hauptprozess">Hauptprozess</span>
+                        <span class="process-priority mittel">Mittel</span>
+                    </div>
+                    <div class="process-departments">
+                        <span class="dept-badge">Alle Abteilungen</span>
+                    </div>
+                </div>
+
+                <div class="process-card" data-status="approved" data-departments="alle" data-type="hauptprozess">
+                    <div class="process-header">
+                        <span class="process-number">P-007</span>
+                        <span class="status-badge approved">✓ Genehmigt</span>
+                    </div>
+                    <h4 class="process-title"><a href="pflegeplanung.html">Pflegeplanung</a></h4>
+                    <p class="process-description">Systematische Planung der Patientenbetreuung.</p>
+                    <div class="process-meta">
+                        <span class="process-type hauptprozess">Hauptprozess</span>
+                        <span class="process-priority hoch">Hoch</span>
+                    </div>
+                    <div class="process-departments">
+                        <span class="dept-badge">Alle Abteilungen</span>
+                    </div>
+                </div>
+
+                <div class="process-card" data-status="approved" data-departments="pflege,administration" data-type="teilprozess">
+                    <div class="process-header">
+                        <span class="process-number">P-008</span>
+                        <span class="status-badge approved">✓ Genehmigt</span>
+                    </div>
+                    <h4 class="process-title"><a href="neue-klienten.html">Neue Klienten Erfassung</a></h4>
+                    <p class="process-description">Erfassung und Verwaltung neuer Klientendaten.</p>
+                    <div class="process-meta">
+                        <span class="process-type teilprozess">Teilprozess</span>
+                        <span class="process-priority mittel">Mittel</span>
+                    </div>
+                    <div class="process-departments">
+                        <span class="dept-badge">Pflege</span>
+                        <span class="dept-badge">Administration</span>
+                    </div>
+                </div>
+
+                <div class="process-card" data-status="approved" data-departments="administration,hr,pflege" data-type="hauptprozess">
+                    <div class="process-header">
+                        <span class="process-number">P-009</span>
+                        <span class="status-badge approved">✓ Genehmigt</span>
+                    </div>
+                    <h4 class="process-title"><a href="klienten-verua.html">Klienten im Verua erfassen</a></h4>
+                    <p class="process-description">Strukturierte Erfassung von Klientendaten im Verua-System.</p>
+                    <div class="process-meta">
+                        <span class="process-type hauptprozess">Hauptprozess</span>
+                        <span class="process-priority hoch">Hoch</span>
+                    </div>
+                    <div class="process-departments">
+                        <span class="dept-badge">Administration</span>
+                        <span class="dept-badge">HR</span>
+                        <span class="dept-badge">Pflege</span>
+                    </div>
+                </div>
+
+                <div class="process-card" data-status="approved" data-departments="pflege,administration" data-type="teilprozess">
+                    <div class="process-header">
+                        <span class="process-number">P-010</span>
+                        <span class="status-badge approved">✓ Genehmigt</span>
+                    </div>
+                    <h4 class="process-title"><a href="inter-raihc.html">Inter RaiHC Schweiz</a></h4>
+                    <p class="process-description">Bedarfsabklärung mit interRAI HC von Formularausfüllung bis Evaluation.</p>
+                    <div class="process-meta">
+                        <span class="process-type teilprozess">Teilprozess</span>
+                        <span class="process-priority hoch">Hoch</span>
+                    </div>
+                    <div class="process-departments">
+                        <span class="dept-badge">Pflege</span>
+                        <span class="dept-badge">Administration</span>
+                    </div>
+                </div>
+
+                <div class="process-card" data-status="approved" data-departments="pflege,hr" data-type="support">
+                    <div class="process-header">
+                        <span class="process-number">P-011</span>
+                        <span class="status-badge approved">✓ Genehmigt</span>
+                    </div>
+                    <h4 class="process-title"><a href="kontrollbesuch.html">Kontrollbesuch vor Ort</a></h4>
+                    <p class="process-description">Kontrollbesuche vor Ort für SRK-Kurse und Pflegehelfer-Schulungen.</p>
+                    <div class="process-meta">
+                        <span class="process-type support">Support-Prozess</span>
+                        <span class="process-priority mittel">Mittel</span>
+                    </div>
+                    <div class="process-departments">
+                        <span class="dept-badge">Pflege</span>
+                        <span class="dept-badge">HR</span>
+                    </div>
+                </div>
+
+                <div class="process-card" data-status="approved" data-departments="hr,administration" data-type="support">
+                    <div class="process-header">
+                        <span class="process-number">P-012</span>
+                        <span class="status-badge approved">✓ Genehmigt</span>
+                    </div>
+                    <h4 class="process-title"><a href="unterlagen-eintritt.html">Unterlagen nach Eintritt an HR</a></h4>
+                    <p class="process-description">Sammlung und Verwaltung von Eintrittsunterlagen nach Mitarbeitereintritt.</p>
+                    <div class="process-meta">
+                        <span class="process-type support">Support-Prozess</span>
+                        <span class="process-priority mittel">Mittel</span>
+                    </div>
+                    <div class="process-departments">
+                        <span class="dept-badge">HR</span>
+                        <span class="dept-badge">Administration</span>
+                    </div>
+                </div>
+
+                <div class="process-card" data-status="approved" data-departments="alle" data-type="hauptprozess">
+                    <div class="process-header">
+                        <span class="process-number">P-013</span>
+                        <span class="status-badge approved">✓ Genehmigt</span>
+                    </div>
+                    <h4 class="process-title"><a href="migrationssensitive-palliative-care.html">Migrationssensitive Palliative Care</a></h4>
+                    <p class="process-description">Kultursensible palliative Betreuung basierend auf SENS-Modell mit Fokus auf Migrationshintergrund.</p>
+                    <div class="process-meta">
+                        <span class="process-type hauptprozess">Hauptprozess</span>
+                        <span class="process-priority hoch">Hoch</span>
+                    </div>
+                    <div class="process-departments">
+                        <span class="dept-badge">Alle Abteilungen</span>
+                    </div>
+                </div>
+
+                <!-- Draft Processes -->
+                <div class="process-card" data-status="draft" data-departments="administration,pflege" data-type="hauptprozess">
+                    <div class="process-header">
+                        <span class="process-number">P-003</span>
+                        <span class="status-badge draft">⏳ Entwurf</span>
+                    </div>
+                    <h4 class="process-title">Patientenaufnahme</h4>
+                    <p class="process-description">Standardisierter Aufnahmeprozess für neue Patienten.</p>
+                    <div class="process-meta">
+                        <span class="process-type hauptprozess">Hauptprozess</span>
+                        <span class="process-priority hoch">Hoch</span>
+                    </div>
+                    <div class="process-departments">
+                        <span class="dept-badge">Administration</span>
+                        <span class="dept-badge">Pflege</span>
+                    </div>
+                </div>
+
+                <!-- Review Processes -->
+                <div class="process-card" data-status="review" data-departments="pflege,finanzen" data-type="support">
+                    <div class="process-header">
+                        <span class="process-number">P-004</span>
+                        <span class="status-badge review">🔍 Review</span>
+                    </div>
+                    <h4 class="process-title">Medikamentenmanagement</h4>
+                    <p class="process-description">Sichere Handhabung und Verwaltung von Medikamenten.</p>
+                    <div class="process-meta">
+                        <span class="process-type support">Support-Prozess</span>
+                        <span class="process-priority hoch">Hoch</span>
+                    </div>
+                    <div class="process-departments">
+                        <span class="dept-badge">Pflege</span>
+                        <span class="dept-badge">Finanzen</span>
+                    </div>
+                </div>
+
+                <div class="process-card" data-status="review" data-departments="administration,hr" data-type="teilprozess">
+                    <div class="process-header">
+                        <span class="process-number">P-005</span>
+                        <span class="status-badge review">🔍 Review</span>
+                    </div>
+                    <h4 class="process-title">Qualitätskontrolle</h4>
+                    <p class="process-description">Regelmäßige Überprüfung und Bewertung der Dienstleistungsqualität.</p>
+                    <div class="process-meta">
+                        <span class="process-type teilprozess">Teilprozess</span>
+                        <span class="process-priority mittel">Mittel</span>
+                    </div>
+                    <div class="process-departments">
+                        <span class="dept-badge">Administration</span>
+                        <span class="dept-badge">HR</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="process-statistics">
+            <h3>Prozess-Statistiken</h3>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h4>Gesamt</h4>
+                    <span class="stat-number">13</span>
+                    <p>Prozesse</p>
+                </div>
+                <div class="stat-card approved">
+                    <h4>Genehmigt</h4>
+                    <span class="stat-number">10</span>
+                    <p>Prozesse</p>
+                </div>
+                <div class="stat-card draft">
+                    <h4>Entwurf</h4>
+                    <span class="stat-number">1</span>
+                    <p>Prozess</p>
+                </div>
+                <div class="stat-card review">
+                    <h4>Review</h4>
+                    <span class="stat-number">2</span>
+                    <p>Prozesse</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="js/script.js"></script>
+    <script>
+        // Filter functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const filters = {
+                dept: document.getElementById('deptFilter'),
+                status: document.getElementById('statusFilter'),
+                type: document.getElementById('processTypeFilter'),
+                priority: document.getElementById('priorityFilter')
+            };
+
+            function filterProcesses() {
+                const cards = document.querySelectorAll('.process-card');
+                
+                cards.forEach(card => {
+                    let showCard = true;
+                    
+                    // Department filter
+                    if (filters.dept.value !== 'all') {
+                        const departments = card.dataset.departments;
+                        if (!departments.includes(filters.dept.value) && departments !== 'alle') {
+                            showCard = false;
+                        }
+                    }
+                    
+                    // Status filter
+                    if (filters.status.value !== 'all') {
+                        if (card.dataset.status !== filters.status.value) {
+                            showCard = false;
+                        }
+                    }
+                    
+                    // Type filter
+                    if (filters.type.value !== 'all') {
+                        if (card.dataset.type !== filters.type.value) {
+                            showCard = false;
+                        }
+                    }
+                    
+                    card.style.display = showCard ? 'block' : 'none';
+                });
+            }
+
+            // Add event listeners
+            Object.values(filters).forEach(filter => {
+                filter.addEventListener('change', filterProcesses);
+            });
+        });
+    </script>
+</body>
+</html>

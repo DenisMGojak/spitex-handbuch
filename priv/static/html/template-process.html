@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spitex-Handbuch: [PROCESS NAME]</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10.6.1/dist/mermaid.min.js"></script>
+    <script>
+        mermaid.initialize({ 
+            startOnLoad: true,
+            theme: 'default',
+            flowchart: {
+                useMaxWidth: true,
+                htmlLabels: true
+            },
+            sequence: {
+                diagramMarginX: 50,
+                diagramMarginY: 10,
+                actorMargin: 50,
+                width: 150,
+                height: 65,
+                boxMargin: 10,
+                boxTextMargin: 5,
+                noteMargin: 10,
+                messageMargin: 35,
+                mirrorActors: true,
+                bottomMarginAdj: 1,
+                useMaxWidth: true,
+                rightAngles: false,
+                showSequenceNumbers: false
+            }
+        });
+    </script>
+</head>
+<body>
+    <div class="dashboard">
+        <!-- Inline Header for Process Pages -->
+        <div class="process-inline-header">
+            <div class="logo-section">
+                <img src="Bemeda Slice 4.bmp" alt="Spitex Bemeda Logo" class="logo">
+            </div>
+            <div class="search-section">
+                <input type="text" placeholder="Suche im Handbuch..." id="search" class="main-search">
+            </div>
+            <div class="navigation-menu">
+                <div class="view-toggles">
+                    <button class="view-btn" onclick="window.location.href='index.html'"><i class="fas fa-building"></i> Abteilungen</button>
+                    <button class="view-btn active"><i class="fas fa-cogs"></i> Prozesse</button>
+                    <button class="view-btn" onclick="window.location.href='index.html'"><i class="fas fa-table"></i> Tabelle</button>
+                    <button class="view-btn" onclick="window.location.href='index.html'"><i class="fas fa-sitemap"></i> Hierarchie</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="filters">
+            <select id="deptFilter">
+                <option value="all">Alle Abteilungen</option>
+                <option value="verwaltungsrat">Verwaltungsrat</option>
+                <option value="administration">Administration</option>
+                <option value="hr">HR (Personal)</option>
+                <option value="pflege">Pflege</option>
+                <option value="finanzen">Finanzen</option>
+                <option value="marketing">Marketing</option>
+            </select>
+            <select id="statusFilter">
+                <option value="all">Alle Status</option>
+                <option value="active">Aktiv</option>
+                <option value="planning">Planung</option>
+                <option value="review">Prüfung</option>
+            </select>
+            <select id="processFilter">
+                <option value="all">Alle Prozesse</option>
+                <option value="hygiene">Hygiene und Infektionsprävention</option>
+                <option value="eintritt">Mitarbeitereintritt</option>
+                <option value="stunden-kuerzung">Stundenkürzung durch KK</option>
+                <option value="pflegeplanung">Pflegeplanung</option>
+                <option value="kontrollbesuch">Kontrollbesuch</option>
+                <option value="neue-klienten">Neue Klienten</option>
+            </select>
+            <select id="viewFilter">
+                <option value="all">Alle Ansichten</option>
+                <option value="strategisch">Strategische Sicht</option>
+                <option value="administration">Administrative Sicht</option>
+                <option value="hr">HR-Sicht</option>
+                <option value="pflege">Pflege-Sicht</option>
+            </select>
+        </div>
+    </div>
+
+    <main>
+        <section id="process-header">
+            <div class="process-header-info">
+                <div class="process-title-section">
+                    <span class="process-number">[P-XXX]</span>
+                    <h2>Prozess: [PROCESS NAME]</h2>
+                    <span class="approval-status approved">✓ Genehmigt</span>
+                </div>
+                <div class="process-metadata">
+                    <div class="metadata-row">
+                        <p><strong>Datum:</strong> [DATE] | <strong>Version:</strong> [VERSION]</p>
+                        <p><strong>Verantwortlich:</strong> <a href="template-person.html">[RESPONSIBLE PERSON]</a></p>
+                    </div>
+                    <div class="metadata-row">
+                        <p><strong>Erstellt von:</strong> <a href="template-person.html">[CREATOR]</a></p>
+                        <p><strong>Zuletzt aktualisiert:</strong> [LAST UPDATED]</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="overview" class="content-section">
+            <h3>Gesamtsicht</h3>
+            <p>[PROCESS DESCRIPTION - Describe the overall purpose and scope of this process]</p>
+            
+            <div class="info-box">
+                <h4>Wartezeiten & Abhängigkeiten</h4>
+                <ul>
+                    <li><strong>Wartezeiten:</strong> [WAITING TIMES]</li>
+                    <li><strong>Abhängigkeiten:</strong> [DEPENDENCIES]</li>
+                    <li><strong>Blockierungen:</strong> [BLOCKING FACTORS]</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="flowchart" class="content-section">
+            <h3>Prozessablauf</h3>
+            <div class="mermaid">
+                flowchart TD
+                    A[Start] --> B[Schritt 1]
+                    B --> C[Schritt 2]
+                    C --> D[Schritt 3]
+                    D --> E[Ende]
+                    
+                    style A fill:#e1f5fe
+                    style E fill:#f3e5f5
+                    style B fill:#fff3e0
+                    style C fill:#fff3e0
+                    style D fill:#fff3e0
+            </div>
+        </section>
+
+        <section id="details" class="content-section">
+            <h3>Detaillierte Schritte</h3>
+            
+            <div class="step-item">
+                <h4>Schritt 1: [STEP NAME]</h4>
+                <p><strong>Verantwortlich:</strong> [RESPONSIBLE ROLE/PERSON]</p>
+                <p><strong>Beschreibung:</strong> [DETAILED DESCRIPTION]</p>
+                <p><strong>Benötigte Dokumente:</strong> [REQUIRED DOCUMENTS]</p>
+                <p><strong>Dauer:</strong> [ESTIMATED TIME]</p>
+            </div>
+
+            <div class="step-item">
+                <h4>Schritt 2: [STEP NAME]</h4>
+                <p><strong>Verantwortlich:</strong> [RESPONSIBLE ROLE/PERSON]</p>
+                <p><strong>Beschreibung:</strong> [DETAILED DESCRIPTION]</p>
+                <p><strong>Benötigte Dokumente:</strong> [REQUIRED DOCUMENTS]</p>
+                <p><strong>Dauer:</strong> [ESTIMATED TIME]</p>
+            </div>
+
+            <!-- Add more steps as needed -->
+        </section>
+
+        <section id="inputs-outputs" class="content-section">
+            <h3>Input/Output Matrix</h3>
+            <div class="io-grid">
+                <div class="io-item io-input">
+                    <div class="io-label">Input</div>
+                    <div class="io-content">[INPUT REQUIREMENTS]</div>
+                </div>
+                <div class="io-item io-output">
+                    <div class="io-label">Output</div>
+                    <div class="io-content">[OUTPUT DELIVERABLES]</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="documents" class="content-section">
+            <h3>Relevante Dokumente & Links</h3>
+            <ul>
+                <li><a href="#">[DOCUMENT/LINK 1]</a></li>
+                <li><a href="#">[DOCUMENT/LINK 2]</a></li>
+                <li><a href="#">[DOCUMENT/LINK 3]</a></li>
+            </ul>
+        </section>
+    </main>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

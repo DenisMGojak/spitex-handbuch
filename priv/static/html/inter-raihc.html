@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spitex-Handbuch Bemeda: Inter RaiHC Schweiz</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10.6.1/dist/mermaid.min.js"></script>
+    <script>
+        mermaid.initialize({ 
+            startOnLoad: true,
+            theme: 'default',
+            flowchart: {
+                useMaxWidth: true,
+                htmlLabels: true
+            },
+            sequence: {
+                diagramMarginX: 50,
+                diagramMarginY: 10,
+                actorMargin: 50,
+                width: 150,
+                height: 65,
+                boxMargin: 10,
+                boxTextMargin: 5,
+                noteMargin: 10,
+                messageMargin: 35,
+                mirrorActors: true,
+                bottomMarginAdj: 1,
+                useMaxWidth: true,
+                rightAngles: false,
+                showSequenceNumbers: false
+            }
+        });
+    </script>
+</head>
+<body>
+    <div class="dashboard">
+    <header class="header">
+        <h1><i class="fas fa-hospital"></i> Spitex Bemeda Handbuch</h1>
+        <div class="view-toggles">
+            <button class="view-btn" onclick="window.location.href='index.html'"><i class="fas fa-building"></i> Abteilungen</button>
+            <button class="view-btn active"><i class="fas fa-cogs"></i> Prozesse</button>
+            <button class="view-btn" onclick="window.location.href='index.html'"><i class="fas fa-table"></i> Tabelle</button>
+            <button class="view-btn" onclick="window.location.href='index.html'"><i class="fas fa-sitemap"></i> Hierarchie</button>
+            <a href="index2.html" class="view-btn" style="text-decoration: none;"><i class="fas fa-history"></i> Vorherige Version</a>
+        </div>
+    </header>
+
+    <div class="filters">
+        <select id="deptFilter">
+            <option value="all">Alle Abteilungen</option>
+            <option value="verwaltungsrat">Verwaltungsrat</option>
+            <option value="administration">Administration</option>
+            <option value="hr">HR (Personal)</option>
+            <option value="pflege">Pflege</option>
+            <option value="finanzen">Finanzen</option>
+            <option value="marketing">Marketing</option>
+        </select>
+        <select id="statusFilter">
+            <option value="all">Alle Status</option>
+            <option value="active">Aktiv</option>
+            <option value="planning">Planung</option>
+            <option value="review">Prüfung</option>
+            
+        </select>
+        <input type="text" id="searchInput" placeholder="Suche in Abteilungen und Prozessen...">
+    </div>
+
+    <main>
+        <section id="overview" class="content-section">
+            <h3>Gesamtsicht</h3>
+            <p>Dieser Prozess handhabt die Bedarfsabklärung mit interRAI HC, von Formularausfüllung bis Evaluation, inklusive Klienteninformation, Unterschriften und Dokumentation in Verua. Basierend auf interRAI-Standards (z. B. aus spitex-instrumente.ch).</p>
+            
+            <div class="info-box">
+                <h4>Wartezeiten & Abhängigkeiten</h4>
+                <ul>
+                    <li><strong>Wartezeiten:</strong> 1-4 Tage für erste Erhebung</li>
+                    <li><strong>Abhängigkeiten:</strong> Warten auf Eintritt oder SVO</li>
+                    <li><strong>Blockierungen:</strong> Evaluation blockiert Pflegeplanung</li>
+                </ul>
+            </div>
+
+            <h4>Input/Output-Mapping zwischen Abteilungen</h4>
+            <div class="mapping-grid">
+                <div class="mapping-item">
+                    <strong>Strategisch → Administration:</strong> Strategische Abklärungsrichtlinien (Input); Evaluationsberichte (Output)
+                </div>
+                <div class="mapping-item">
+                    <strong>Administration → Finanzen:</strong> Dokumentierte RAI-Daten für Rechnungsprüfung (Input); Budgetanpassungen (Output)
+                </div>
+                <div class="mapping-item">
+                    <strong>HR → Pflege:</strong> Schulungspläne zu interRAI (Input); Qualifizierte Pflegekräfte (Output)
+                </div>
+                <div class="mapping-item">
+                    <strong>Pflege → Administration:</strong> Ausgefüllte Formulare und Evaluationen (Input); Patientendaten (Output)
+                </div>
+                <div class="mapping-item">
+                    <strong>Finanzen → Strategisch:</strong> Kostenanalysen von Abklärungen (Input); Budgetberichte (Output)
+                </div>
+                <div class="mapping-item">
+                    <strong>Marketing & Akquisition → Pflege:</strong> Kundenfeedback zu Abklärungen (Input); Akquisitionsmaterialien (Output)
+                </div>
+                <div class="mapping-item">
+                    <strong>Lernende → HR:</strong> Lernberichte zu KV-Administration (Input); KV-Zertifikate (Output)
+                </div>
+            </div>
+
+            <h4>Funktionale Abhängigkeiten und Wartezeiten</h4>
+            <div class="dependencies-box">
+                <div class="wait-for">
+                    <h5>Warten auf:</h5>
+                    <ul>
+                        <li>Klienteninformation (1-4 Tage)</li>
+                        <li>Unterschrift (1 Tag)</li>
+                    </ul>
+                </div>
+                <div class="blocks">
+                    <h5>Blockiert:</h5>
+                    <ul>
+                        <li>Pflegeplanung</li>
+                        <li>Rechnungsstellung</li>
+                    </ul>
+                </div>
+                <div class="dependencies">
+                    <h5>Abhängigkeiten:</h5>
+                    <ul>
+                        <li>RAI muss vor Pflegeplanung abgeschlossen sein</li>
+                        <li>Scans in Verua blockieren Updates</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="departments" class="content-section">
+            <h3>Aufklappbare Organisationsstruktur</h3>
+            
+            <details class="department" data-dept="strategisch">
+                <summary>▶ Strategisch</summary>
+                <div class="dept-content">
+                    <p><strong>Funktion:</strong> Überwachung der interRAI-Abklärung im Kontext strategischer Ziele.</p>
+                    <div class="io-section">
+                        <div class="input-section">
+                            <h5>Input:</h5>
+                            <ul>
+                                <li>Marktanalysen</li>
+                                <li>Qualitätskennzahlen</li>
+                                <li>Mitarbeiterfeedback</li>
+                            </ul>
+                        </div>
+                        <div class="output-section">
+                            <h5>Output:</h5>
+                            <ul>
+                                <li>Strategische Ziele</li>
+                                <li>Budgetvorgaben</li>
+                                <li>Qualitätsstandards</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </details>
+
+            <details class="department" data-dept="administration">
+                <summary>▶ Administration</summary>
+                <div class="dept-content">
+                    <p><strong>Funktion:</strong> Koordination der Formularausfüllung und Dokumentation.</p>
+                    <div class="io-section">
+                        <div class="input-section">
+                            <h5>Input:</h5>
+                            <ul>
+                                <li>Strategievorgaben</li>
+                                <li>Meldungen</li>
+                                <li>Dokumentationsanfragen</li>
+                            </ul>
+                        </div>
+                        <div class="output-section">
+                            <h5>Output:</h5>
+                            <ul>
+                                <li>Koordinierte Abläufe</li>
+                                <li>Dokumentation</li>
+                                <li>Compliance-Reports</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </details>
+
+            <details class="department" data-dept="hr">
+                <summary>▶ HR</summary>
+                <div class="dept-content">
+                    <p><strong>Funktion:</strong> Schulung zu interRAI-Prozessen.</p>
+                    <div class="io-section">
+                        <div class="input-section">
+                            <h5>Input:</h5>
+                            <ul>
+                                <li>Personalbedarf</li>
+                                <li>Bewerbungen</li>
+                                <li>Schulungsanfragen</li>
+                            </ul>
+                        </div>
+                        <div class="output-section">
+                            <h5>Output:</h5>
+                            <ul>
+                                <li>Qualifizierte Mitarbeiter</li>
+                                <li>Schulungspläne</li>
+                                <li>Personalakten</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </details>
+
+            <details class="department" data-dept="pflege">
+                <summary>▶ Pflege</summary>
+                <div class="dept-content">
+                    <p><strong>Funktion:</strong> Durchführung der Abklärung und Evaluation.</p>
+                    <div class="io-section">
+                        <div class="input-section">
+                            <h5>Input:</h5>
+                            <ul>
+                                <li>Pflegeanweisungen</li>
+                                <li>Hygienestandards</li>
+                                <li>Patientendaten</li>
+                            </ul>
+                        </div>
+                        <div class="output-section">
+                            <h5>Output:</h5>
+                            <ul>
+                                <li>Qualitätspflege</li>
+                                <li>Dokumentation</li>
+                                <li>Hygienemaßnahmen</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </details>
+
+            <details class="department" data-dept="finanzen">
+                <summary>▶ Finanzen</summary>
+                <div class="dept-content">
+                    <p><strong>Funktion:</strong> Kostenanalyse für RAI-Abklärungen.</p>
+                    <div class="io-section">
+                        <div class="input-section">
+                            <h5>Input:</h5>
+                            <ul>
+                                <li>Budgetvorgaben</li>
+                                <li>Kostenstellen</li>
+                                <li>Lohndaten</li>
+                            </ul>
+                        </div>
+                        <div class="output-section">
+                            <h5>Output:</h5>
+                            <ul>
+                                <li>Kostenanalysen</li>
+                                <li>Lohnabrechnungen</li>
+                                <li>Budgetberichte</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </details>
+
+            <details class="department" data-dept="marketing">
+                <summary>▶ Marketing & Akquisition</summary>
+                <div class="dept-content">
+                    <p><strong>Funktion:</strong> Kommunikation der Abklärung an Klienten.</p>
+                    <div class="io-section">
+                        <div class="input-section">
+                            <h5>Input:</h5>
+                            <ul>
+                                <li>Qualitätsstandards</li>
+                                <li>Kundenanfragen</li>
+                                <li>Marktdaten</li>
+                            </ul>
+                        </div>
+                        <div class="output-section">
+                            <h5>Output:</h5>
+                            <ul>
+                                <li>Marketingmaterial</li>
+                                <li>Kundenkommunikation</li>
+                                <li>Bewerberpool</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </details>
+
+            <details class="department" data-dept="lernende">
+                <summary>▶ Lernende</summary>
+                <div class="dept-content">
+                    <p><strong>Funktion:</strong> KV-Ausbildung in administrativen Prozessen wie Dokumentation, Koordination und Compliance-Reports.</p>
+                    <div class="io-section">
+                        <div class="input-section">
+                            <h5>Input:</h5>
+                            <ul>
+                                <li>Ausbildungspläne</li>
+                                <li>Schulungsinhalte</li>
+                                <li>Bewertungskriterien</li>
+                            </ul>
+                        </div>
+                        <div class="output-section">
+                            <h5>Output:</h5>
+                            <ul>
+                                <li>Qualifizierte KV-Nachwuchskräfte in Administration</li>
+                                <li>Lernberichte</li>
+                                <li>Zertifikate</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </details>
+        </section>
+
+        <section id="diagrams" class="content-section">
+            <h3>Mermaid-Diagramme</h3>
+            
+            <div class="diagram-container">
+                <h4>Swimlane-Diagramm (Gesamtsicht)</h4>
+                <div class="mermaid">
+flowchart TD
+    subgraph "Strategisch"
+        S1[Überwache RAI-Standards]
+    end
+    subgraph "Administration"
+        A1[Ausfüllen Formular in Verua] --> A2[Koordiniere Unterschriften]
+    end
+    subgraph "HR"
+        H1[Schule zu interRAI]
+    end
+    subgraph "Pflege"
+        P1[Sammle Klienteninformation] --> P2[Evaluiere Assessment]
+    end
+    subgraph "Finanzen"
+        F1[Analysiere Kosten der Abklärung]
+    end
+    subgraph "Marketing & Akquisition"
+        M1[Kommuniziere Abklärungsprozesse]
+    end
+    subgraph "Lernende"
+        L1[Erlerne RAI-Ablauf]
+    end
+    S1 --> A1
+    A2 --> P1
+    P2 --> H1
+    A2 --> F1
+    M1 --> P2
+    L1 --> H1
+                </div>
+            </div>
+
+            <div class="diagram-container">
+                <h4>Sequence-Diagramm (Zeitlicher Ablauf)</h4>
+                <div class="mermaid">
+sequenceDiagram
+    participant Strategisch
+    participant Administration
+    participant HR
+    participant Pflege
+    participant Finanzen
+    participant Marketing
+    participant Lernende
+    Strategisch->>Administration: Sende Vorgaben zu RAI
+    Administration->>Pflege: Fordere Formularausfüllung
+    Pflege->>Administration: Sende ausgefüllte Daten
+    Administration->>Finanzen: Fordere Kostenanalyse
+    Finanzen->>Administration: Bestätige Budget
+    Pflege->>HR: Fordere Schulung
+    HR->>Lernende: Organisiere KV-Ausbildung in Administration
+    Marketing->>Pflege: Sende Kundenfeedback
+                </div>
+            </div>
+
+            <div class="diagram-container">
+                <h4>Input/Output-Diagramm (Funktionssicht)</h4>
+                <div class="mermaid">
+graph LR
+    Input1[Klienteninformation] --> Process[Inter RaiHC Schweiz]
+    Input2[Formular/Unterschrift] --> Process
+    Process --> Output1[Ausgefülltes Assessment]
+    Process --> Output2[Evaluation/Dokumentation]
+    Process --> Output3[Angepasste Pflegeplanung]
+                </div>
+            </div>
+        </section>
+
+        <section id="checklists" class="content-section">
+            <h3>Checklisten (für alle 7 Abteilungen)</h3>
+            
+            <div class="checklist-container" data-dept="strategisch">
+                <h4>Strategisch - Inter RaiHC Schweiz</h4>
+                <div class="checklist-section">
+                    <h5>Input-Checkliste:</h5>
+                    <ul>
+                        <li><input type="checkbox"> Marktanalysen zu RAI (Quelle: Marketing)</li>
+                        <li><input type="checkbox"> Qualitätskennzahlen aus Abklärungen (Quelle: Pflege)</li>
+                    </ul>
+                </div>
+                <div class="checklist-section">
+                    <h5>Prozess-Checkliste:</h5>
+                    <ul>
+                        <li><input type="checkbox"> Schritt 1: Überwache Einhaltung von interRAI-Standards</li>
+                        <li><input type="checkbox"> Schritt 2: Evaluiere Auswirkungen auf Ziele</li>
+                    </ul>
+                </div>
+                <div class="checklist-section">
+                    <h5>Output-Checkliste:</h5>
+                    <ul>
+                        <li><input type="checkbox"> Lieferung 1: Strategische Ziele (an: Administration)</li>
+                        <li><input type="checkbox"> Lieferung 2: Budgetvorgaben (an: Finanzen)</li>
+                    </ul>
+                </div>
+                <div class="dependencies-section">
+                    <h5>Abhängigkeiten:</h5>
+                    <p><strong>Warten auf:</strong> Evaluationsdaten (Pflege)</p>
+                    <p><strong>Blockiert:</strong> Budgetplanung (Finanzen)</p>
+                </div>
+            </div>
+
+            <div class="checklist-container" data-dept="administration">
+                <h4>Administration - Inter RaiHC Schweiz</h4>
+                <div class="checklist-section">
+                    <h5>Input-Checkliste:</h5>
+                    <ul>
+                        <li><input type="checkbox"> Strategievorgaben (Quelle: Strategisch)</li>
+                        <li><input type="checkbox"> Dokumentationsanfragen (Quelle: Pflege)</li>
+                    </ul>
+                </div>
+                <div class="checklist-section">
+                    <h5>Prozess-Checkliste:</h5>
+                    <ul>
+                        <li><input type="checkbox"> Schritt 1: Ausfüllen des RAI-Formulars in Verua</li>
+                        <li><input type="checkbox"> Schritt 2: Koordiniere Unterschriften und Scans</li>
+                    </ul>
+                </div>
+                <div class="checklist-section">
+                    <h5>Output-Checkliste:</h5>
+                    <ul>
+                        <li><input type="checkbox"> Lieferung 1: Koordinierte Abläufe (an: Pflege)</li>
+                        <li><input type="checkbox"> Lieferung 2: Compliance-Reports (an: Strategisch)</li>
+                    </ul>
+                </div>
+                <div class="dependencies-section">
+                    <h5>Abhängigkeiten:</h5>
+                    <p><strong>Warten auf:</strong> Klienteninformation (Pflege)</p>
+                    <p><strong>Blockiert:</strong> Systemupdates (Intern)</p>
+                </div>
+            </div>
+
+            <div class="checklist-container" data-dept="hr">
+                <h4>HR - Inter RaiHC Schweiz</h4>
+                <div class="checklist-section">
+                    <h5>Input-Checkliste:</h5>
+                    <ul>
+                        <li><input type="checkbox"> Personalbedarf für RAI (Quelle: Pflege)</li>
+                        <li><input type="checkbox"> Schulungsanfragen (Quelle: Lernende)</li>
+                    </ul>
+                </div>
+                <div class="checklist-section">
+                    <h5>Prozess-Checkliste:</h5>
+                    <ul>
+                        <li><input type="checkbox"> Schritt 1: Schule zu interRAI-Abklärung</li>
+                        <li><input type="checkbox"> Schritt 2: Passe Einsatzpläne an</li>
+                    </ul>
+                </div>
+                <div class="checklist-section">
+                    <h5>Output-Checkliste:</h5>
+                    <ul>
+                        <li><input type="checkbox"> Lieferung 1: Schulungspläne (an: Lernende)</li>
+                        <li><input type="checkbox"> Lieferung 2: Personalakten (an: Administration)</li>
+                    </ul>
+                </div>
+                <div class="dependencies-section">
+                    <h5>Abhängigkeiten:</h5>
+                    <p><strong>Warten auf:</strong> Pflegefeedback (Pflege)</p>
+                    <p><strong>Blockiert:</strong> Ausbildung (Lernende)</p>
+                </div>
+            </div>
+
+            <div class="checklist-container" data-dept="pflege">
+                <h4>Pflege - Inter RaiHC Schweiz</h4>
+                <div class="checklist-section">
+                    <h5>Input-Checkliste:</h5>
+                    <ul>
+                        <li><input type="checkbox"> Pflegeanweisungen und Patientendaten (Quelle: Administration)</li>
+                        <li><input type="checkbox"> Hygienestandards (Quelle: Strategisch)</li>
+                    </ul>
+                </div>
+                <div class="checklist-section">
+                    <h5>Prozess-Checkliste:</h5>
+                    <ul>
+                        <li><input type="checkbox"> Schritt 1: Sammle Klienteninformation durch Angehörige/Hausarzt</li>
+                        <li><input type="checkbox"> Schritt 2: Evaluiere und unterschreibe Assessment</li>
+                    </ul>
+                </div>
+                <div class="checklist-section">
+                    <h5>Output-Checkliste:</h5>
+                    <ul>
+                        <li><input type="checkbox"> Lieferung 1: Qualitätspflege und Dokumentation (an: Administration)</li>
+                        <li><input type="checkbox"> Lieferung 2: Hygienemaßnahmen (an: HR)</li>
+                    </ul>
+                </div>
+                <div class="dependencies-section">
+                    <h5>Abhängigkeiten:</h5>
+                    <p><strong>Warten auf:</strong> Eintritt (Extern)</p>
+                    <p><strong>Blockiert:</strong> Implementation (Intern)</p>
+                </div>
+            </div>
+
+            <div class="checklist-container" data-dept="finanzen">
+                <h4>Finanzen - Inter RaiHC Schweiz</h4>
+                <div class="checklist-section">
+                    <h5>Input-Checkliste:</h5>
+                    <ul>
+                        <li><input type="checkbox"> Budgetvorgaben (Quelle: Strategisch)</li>
+                        <li><input type="checkbox"> Kostenstellen aus RAI (Quelle: Administration)</li>
+                    </ul>
+                </div>
+                <div class="checklist-section">
+                    <h5>Prozess-Checkliste:</h5>
+                    <ul>
+                        <li><input type="checkbox"> Schritt 1: Analysiere Kosten der Abklärung</li>
+                        <li><input type="checkbox"> Schritt 2: Passe Budget an Evaluationen an</li>
+                    </ul>
+                </div>
+                <div class="checklist-section">
+                    <h5>Output-Checkliste:</h5>
+                    <ul>
+                        <li><input type="checkbox"> Lieferung 1: Kostenanalysen (an: Strategisch)</li>
+                        <li><input type="checkbox"> Lieferung 2: Budgetberichte (an: Administration)</li>
+                    </ul>
+                </div>
+                <div class="dependencies-section">
+                    <h5>Abhängigkeiten:</h5>
+                    <p><strong>Warten auf:</strong> Assessment-Aktualisierungen (Pflege)</p>
+                    <p><strong>Blockiert:</strong> Rechnungsstellung (Intern)</p>
+                </div>
+            </div>
+
+            <div class="checklist-container" data-dept="marketing">
+                <h4>Marketing & Akquisition - Inter RaiHC Schweiz</h4>
+                <div class="checklist-section">
+                    <h5>Input-Checkliste:</h5>
+                    <ul>
+                        <li><input type="checkbox"> Qualitätsstandards (Quelle: Strategisch)</li>
+                        <li><input type="checkbox"> Kundenanfragen zu RAI (Quelle: Pflege)</li>
+                    </ul>
+                </div>
+                <div class="checklist-section">
+                    <h5>Prozess-Checkliste:</h5>
+                    <ul>
+                        <li><input type="checkbox"> Schritt 1: Kommuniziere Abklärungsprozesse an Klienten</li>
+                        <li><input type="checkbox"> Schritt 2: Integriere Feedback in Akquisition</li>
+                    </ul>
+                </div>
+                <div class="checklist-section">
+                    <h5>Output-Checkliste:</h5>
+                    <ul>
+                        <li><input type="checkbox"> Lieferung 1: Marketingmaterial (an: Pflege)</li>
+                        <li><input type="checkbox"> Lieferung 2: Bewerberpool (an: HR)</li>
+                    </ul>
+                </div>
+                <div class="dependencies-section">
+                    <h5>Abhängigkeiten:</h5>
+                    <p><strong>Warten auf:</strong> Fertige Assessments (Pflege)</p>
+                    <p><strong>Blockiert:</strong> Kundenakquisition (Intern)</p>
+                </div>
+            </div>
+
+            <div class="checklist-container" data-dept="lernende">
+                <h4>Lernende - Inter RaiHC Schweiz</h4>
+                <div class="checklist-section">
+                    <h5>Input-Checkliste:</h5>
+                    <ul>
+                        <li><input type="checkbox"> Ausbildungspläne (Quelle: HR)</li>
+                        <li><input type="checkbox"> Schulungsinhalte zu RAI (Quelle: Administration)</li>
+                    </ul>
+                </div>
+                <div class="checklist-section">
+                    <h5>Prozess-Checkliste:</h5>
+                    <ul>
+                        <li><input type="checkbox"> Schritt 1: Erlerne administrative Abläufe zu interRAI-Abklärung</li>
+                        <li><input type="checkbox"> Schritt 2: Dokumentiere Lernfortschritt zu administrativen KV-Kompetenzen</li>
+                    </ul>
+                </div>
+                <div class="checklist-section">
+                    <h5>Output-Checkliste:</h5>
+                    <ul>
+                        <li><input type="checkbox"> Lieferung 1: Lernberichte zu KV-Administration (an: HR)</li>
+                        <li><input type="checkbox"> Lieferung 2: Zertifikate (an: Strategisch)</li>
+                    </ul>
+                </div>
+                <div class="dependencies-section">
+                    <h5>Abhängigkeiten:</h5>
+                    <p><strong>Warten auf:</strong> Schulungspläne (HR)</p>
+                    <p><strong>Blockiert:</strong> Zertifizierung (Intern)</p>
+                </div>
+            </div>
+        </section>
+    </main>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Spitex Bemeda</p>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <!-- Global Search Functionality -->
+    <script src="js/global-search.js"></script>
+</body>
+</html>

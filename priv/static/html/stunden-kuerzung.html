@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spitex-Handbuch: Stundenkürzung durch KK</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10.6.1/dist/mermaid.min.js"></script>
+    <script>
+        mermaid.initialize({ 
+            startOnLoad: true,
+            theme: 'default',
+            flowchart: {
+                useMaxWidth: true,
+                htmlLabels: true
+            },
+            sequence: {
+                diagramMarginX: 50,
+                diagramMarginY: 10,
+                actorMargin: 50,
+                width: 150,
+                height: 65,
+                boxMargin: 10,
+                boxTextMargin: 5,
+                noteMargin: 10,
+                messageMargin: 35,
+                mirrorActors: true,
+                bottomMarginAdj: 1,
+                useMaxWidth: true,
+                rightAngles: false,
+                showSequenceNumbers: false
+            }
+        });
+    </script>
+</head>
+<body>
+    <div class="dashboard">
+        <!-- Inline Header for Process Pages -->
+        <div class="process-inline-header">
+            <div class="logo-section">
+                <img src="Bemeda Slice 4.bmp" alt="Spitex Bemeda Logo" class="logo">
+            </div>
+            <div class="search-section">
+                <input type="text" placeholder="Suche im Handbuch..." id="search" class="main-search">
+            </div>
+            <div class="navigation-menu">
+                <div class="view-toggles">
+                    <button class="view-btn" onclick="window.location.href='index.html'"><i class="fas fa-building"></i> Abteilungen</button>
+                    <button class="view-btn active"><i class="fas fa-cogs"></i> Prozesse</button>
+                    <button class="view-btn" onclick="window.location.href='index.html'"><i class="fas fa-table"></i> Tabelle</button>
+                    <button class="view-btn" onclick="window.location.href='index.html'"><i class="fas fa-sitemap"></i> Hierarchie</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="filters">
+            <select id="deptFilter">
+                <option value="all">Alle Abteilungen</option>
+                <option value="verwaltungsrat">Verwaltungsrat</option>
+                <option value="administration">Administration</option>
+                <option value="hr">HR (Personal)</option>
+                <option value="pflege">Pflege</option>
+                <option value="finanzen">Finanzen</option>
+                <option value="marketing">Marketing</option>
+            </select>
+            <select id="statusFilter">
+                <option value="all">Alle Status</option>
+                <option value="active">Aktiv</option>
+                <option value="planning">Planung</option>
+                <option value="review">Prüfung</option>
+            </select>
+            <select id="processFilter">
+                <option value="all">Alle Prozesse</option>
+                <option value="hygiene">Hygiene und Infektionsprävention</option>
+                <option value="eintritt">Mitarbeitereintritt</option>
+                <option value="stunden-kuerzung">Stundenkürzung durch KK</option>
+                <option value="pflegeplanung">Pflegeplanung</option>
+                <option value="kontrollbesuch">Kontrollbesuch</option>
+                <option value="neue-klienten">Neue Klienten</option>
+            </select>
+            <select id="viewFilter">
+                <option value="all">Alle Ansichten</option>
+                <option value="strategisch">Strategische Sicht</option>
+                <option value="administration">Administrative Sicht</option>
+                <option value="hr">HR-Sicht</option>
+                <option value="pflege">Pflege-Sicht</option>
+            </select>
+        </div>
+    </div>
+    <main>
+        <section id="process-header">
+            <div class="process-header-info">
+                <div class="process-title-section">
+                    <span class="process-number">P-006</span>
+                    <h2>Prozess: Stundenkürzung durch Krankenkasse</h2>
+                    <span class="approval-status approved">✓ Genehmigt</span>
+                </div>
+                <div class="process-metadata">
+                    <div class="metadata-row">
+                        <p><strong>Datum:</strong> 15. August 2025 | <strong>Version:</strong> 1.0</p>
+                        <p><strong>Verantwortlich:</strong> <a href="benutzer-profil.html?user=leitung">Gesamtverantwortliche Leitung</a></p>
+                    </div>
+                    <div class="metadata-row">
+                        <p><strong>Erstellt von:</strong> <a href="benutzer-profil.html?user=admin">System Administrator</a></p>
+                        <p><strong>Genehmigt von:</strong> <a href="benutzer-profil.html?user=leitung">Gesamtverantwortliche Leitung</a></p>
+                    </div>
+                    <div class="metadata-row">
+                        <p><strong>Gültigkeitsbereich:</strong> Alle Standorte und Mitarbeiter der Spitex Bemeda im Kanton Zürich.</p>
+                        <p><strong>Zweck:</strong> Handhabung von Kürzungen der Pflegestunden durch Krankenkassen, basierend auf SVO, Pflegeplanung und RAI-HC.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- View Selection -->
+            <div class="view-selection">
+                <h3>Ansicht wählen:</h3>
+                <div class="view-buttons">
+                    <button class="view-btn active" data-view="all">Gesamtprozess</button>
+                    <button class="view-btn" data-view="workflow">Detaillierter Workflow</button>
+                    <button class="view-btn" data-view="strategisch">Strategische Sicht</button>
+                    <button class="view-btn" data-view="administration">Administrative Sicht</button>
+                    <button class="view-btn" data-view="hr">HR-Sicht</button>
+                    <button class="view-btn" data-view="pflege">Pflege-Sicht</button>
+                    <button class="view-btn" data-view="finanzen">Finanz-Sicht</button>
+                    <button class="view-btn" data-view="marketing">Marketing-Sicht</button>
+                    <button class="view-btn" data-view="lernende">Lernenden-Sicht</button>
+                    <button class="view-btn" data-view="function">Funktionssicht</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gesamtprozess View -->
+        <section id="view-all" class="process-view active">
+            <h3>Gesamtprozess-Diagramm: Stundenkürzung durch KK</h3>
+            <div class="mermaid">
+flowchart TD
+    subgraph "Externe Trigger"
+        KK[📧 KK-Brief eingetroffen]
+        RAI[📊 RAI-HC-Evaluation abgeschlossen]
+    end
+    
+    subgraph "Strategisch"
+        S1[📈 Überwache Kürzungen]
+        S2[📋 Evaluiere Compliance]
+    end
+    
+    subgraph "Administration"
+        A1[📨 Informiere über Rechnungen]
+        A2[💻 Anpasse Verua-System]
+        A3[📄 Dokumentiere Änderungen]
+    end
+    
+    subgraph "HR"
+        H1[🎓 Schule Mitarbeiter]
+        H2[👥 Passe Einsatzpläne an]
+    end
+    
+    subgraph "Pflege"
+        P1[📋 Anpasse Pflegeplan]
+        P2[👨‍⚕️ Informiere Mitarbeiter]
+        P3[📝 Dokumentiere Änderungen]
+    end
+    
+    subgraph "Finanzen"
+        F1[💰 Gestalte neue Rechnungen]
+        F2[📊 Analysiere Kostenauswirkungen]
+    end
+    
+    subgraph "Marketing"
+        M1[📞 Informiere Angehörige]
+        M2[📋 Passe Materialien an]
+    end
+    
+    subgraph "Lernende"
+        L1[📚 Erlerne Prozess]
+        L2[📝 Dokumentiere Lernfortschritt]
+    end
+    
+    KK --> A1
+    RAI --> P1
+    S1 --> A1
+    A1 --> A2
+    A2 --> P1
+    P1 --> P2
+    P2 --> H1
+    A2 --> F1
+    F1 --> F2
+    M1 --> P2
+    P1 --> M1
+    L1 --> H1
+    H1 --> H2
+    A3 --> S2
+    P3 --> A3
+    
+    style KK fill:#ffcdd2
+    style RAI fill:#e1f5fe
+    style S2 fill:#e8f5e8
+            </div>
+            
+            <h3>Sequence-Diagramm: Zeitlicher Ablauf</h3>
+            <div class="mermaid">
+sequenceDiagram
+    participant KK as Krankenkasse
+    participant Strategisch
+    participant Administration
+    participant HR
+    participant Pflege
+    participant Finanzen
+    participant Marketing
+    participant Lernende
+    
+    Note over KK: Kürzungsentscheid
+    KK->>Administration: KK-Brief mit Kürzung (1-2 Wochen Wartezeit)
+    
+    Strategisch->>Administration: Sende Richtlinien zu Kürzungen
+    Administration->>Pflege: Fordere Pflegeplan-Anpassung (1 Tag)
+    
+    Note over Pflege: RAI-HC muss abgeschlossen sein
+    Pflege->>Administration: Sende angepasste Daten (2-3 Stunden)
+    Administration->>Finanzen: Fordere Rechnungsanpassung (30 Min)
+    
+    Finanzen->>Administration: Bestätige Budget (1-2 Tage)
+    Pflege->>HR: Fordere Schulung (1 Stunde)
+    HR->>Lernende: Organisiere KV-Ausbildung in Administration
+    
+    Marketing->>Pflege: Sende Kundenfeedback
+    Administration->>Strategisch: Compliance-Report (Ende Woche)
+            </div>
+            
+            <h3>Wartezeiten und Abhängigkeiten</h3>
+            <div class="dependencies-info">
+                <div class="dependency-card waiting">
+                    <h4>⏳ Wartezeiten</h4>
+                    <ul>
+                        <li><strong>KK-Brief:</strong> 1-2 Wochen (extern)</li>
+                        <li><strong>RAI-HC-Evaluation:</strong> Muss abgeschlossen sein</li>
+                        <li><strong>Pflegeplanung:</strong> 1 Tag (intern)</li>
+                        <li><strong>Verua-Update:</strong> 2-3 Stunden</li>
+                    </ul>
+                </div>
+                <div class="dependency-card blocking">
+                    <h4>🚫 Blockiert</h4>
+                    <ul>
+                        <li>Rechnungsstellung (Finanzen)</li>
+                        <li>Patientenbetreuung (Pflege)</li>
+                        <li>Budgetplanung (Strategisch)</li>
+                        <li>Einsatzplanung (HR)</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Detaillierter Workflow View -->
+        <section id="view-workflow" class="process-view">
+            <h3>Detaillierter Workflow: Stundenkürzung durch KK</h3>
+            
+            <h4>Phase 1: Eingang und Erkennung (⏱️ 30 Min)</h4>
+            <div class="mermaid">
+flowchart TD
+    A[📬 KK-Brief eingetroffen] --> B[👁️ Post erkannt von Administration]
+    B --> C{📋 Kürzungstyp bestimmen}
+    C -->|SVO-Anpassung| D[📊 SVO-spezifische Bearbeitung]
+    C -->|RAI-HC-Änderung| E[🏥 RAI-HC-spezifische Bearbeitung]
+    C -->|Allgemeine Kürzung| F[📝 Standard-Kürzungsbearbeitung]
+    
+    D --> G[⚠️ Dringlichkeit: HOCH]
+    E --> H[⚠️ Dringlichkeit: MITTEL]
+    F --> I[⚠️ Dringlichkeit: NORMAL]
+    
+    G --> J[📤 Weiterleitung an Pflege]
+    H --> J
+    I --> J
+    
+    style A fill:#ffcdd2
+    style G fill:#ff5722,color:#fff
+    style H fill:#ff9800,color:#fff
+    style I fill:#4caf50,color:#fff
+            </div>
+            
+            <div class="workflow-steps">
+                <div class="step-card">
+                    <h5>Schritt 1: KK-Brief Eingang (⏱️ 5 Min)</h5>
+                    <p><strong>Verantwortlich:</strong> Administration</p>
+                    <p><strong>Aktion:</strong> Brief öffnen, Inhalt scannen, Dringlichkeit bewerten</p>
+                    <p><strong>Tools:</strong> <a href="dokumentenmanagement-system.html">DMS</a>, <a href="prioritaets-matrix.html">Prioritäts-Matrix</a></p>
+                </div>
+                
+                <div class="step-card">
+                    <h5>Schritt 2: Kategorisierung (⏱️ 10 Min)</h5>
+                    <p><strong>Verantwortlich:</strong> Administration</p>
+                    <p><strong>Aktion:</strong> Kürzungstyp bestimmen (SVO/RAI-HC/Allgemein)</p>
+                    <p><strong>Tools:</strong> <a href="kategorisierungs-tool.html">Kategorisierungs-Tool</a></p>
+                </div>
+                
+                <div class="step-card">
+                    <h5>Schritt 3: Digitalisierung (⏱️ 15 Min)</h5>
+                    <p><strong>Verantwortlich:</strong> Administration</p>
+                    <p><strong>Aktion:</strong> Brief einscannen, in DMS ablegen, Metadaten erfassen</p>
+                    <p><strong>Tools:</strong> Scanner, <a href="dms-verua.html">DMS-Verua</a></p>
+                </div>
+            </div>
+            
+            <h4>Phase 2: Pflegeplan-Anpassung (⏱️ 2-3 Stunden)</h4>
+            <div class="mermaid">
+flowchart TD
+    A[📋 Pflegeplan analysieren] --> B{🔍 RAI-HC aktuell?}
+    B -->|Ja| C[✅ Direkte Anpassung möglich]
+    B -->|Nein| D[⚠️ RAI-HC-Update erforderlich]
+    
+    C --> E[⏰ Neue Minutenzahl berechnen]
+    D --> F[📊 RAI-HC durchführen]
+    F --> E
+    
+    E --> G{💰 Budget ausreichend?}
+    G -->|Ja| H[✅ Anpassung umsetzen]
+    G -->|Nein| I[⚠️ Eskalation an Strategisch]
+    
+    H --> J[📝 Verua-System updaten]
+    I --> K[🔄 Alternative Lösungen prüfen]
+    K --> J
+    
+    J --> L[👨‍⚕️ Mitarbeiter informieren]
+    L --> M[📞 Familie/Angehörige kontaktieren]
+    
+    style D fill:#ff9800,color:#fff
+    style I fill:#f44336,color:#fff
+            </div>
+            
+            <div class="workflow-steps">
+                <div class="step-card">
+                    <h5>Schritt 4: Pflegebedarfs-Analyse (⏱️ 45 Min)</h5>
+                    <p><strong>Verantwortlich:</strong> Pflege (PDL)</p>
+                    <p><strong>Aktion:</strong> Aktuellen Pflegeplan gegen KK-Vorgaben prüfen</p>
+                    <p><strong>Tools:</strong> <a href="rai-hc-system.html">RAI-HC-System</a>, <a href="pflegeplanung-tool.html">Pflegeplanung-Tool</a></p>
+                </div>
+                
+                <div class="step-card">
+                    <h5>Schritt 5: Minutenberechnung (⏱️ 30 Min)</h5>
+                    <p><strong>Verantwortlich:</strong> Pflege</p>
+                    <p><strong>Aktion:</strong> Neue Pflegeminuten basierend auf KK-Kürzung berechnen</p>
+                    <p><strong>Tools:</strong> <a href="minuten-kalkulater.html">Minuten-Kalkulator</a></p>
+                </div>
+                
+                <div class="step-card error-handling">
+                    <h5>🚨 Error-Handling: RAI-HC veraltet</h5>
+                    <p><strong>Problem:</strong> RAI-HC-Daten älter als 6 Monate</p>
+                    <p><strong>Lösung:</strong> Neue RAI-HC-Evaluation durchführen (zusätzlich 2-3 Tage)</p>
+                    <p><strong>Eskalation:</strong> Bei Zeitdruck → Interims-Lösung mit PDL</p>
+                </div>
+            </div>
+            
+            <h4>Phase 3: System-Updates und Rechnungsanpassung (⏱️ 1-2 Stunden)</h4>
+            <div class="mermaid">
+flowchart TD
+    A[💻 Verua-System öffnen] --> B[🔐 Patientendaten aufrufen]
+    B --> C[📊 Neue Minutenwerte eingeben]
+    C --> D{✅ Validierung erfolgreich?}
+    
+    D -->|Ja| E[💾 Änderungen speichern]
+    D -->|Nein| F[❌ Fehlermeldung analysieren]
+    
+    F --> G{🔧 Fehlertyp bestimmen}
+    G -->|Datenfehler| H[📝 Daten korrigieren]
+    G -->|Systemfehler| I[🛠️ IT-Support kontaktieren]
+    
+    H --> C
+    I --> J[⏳ Auf IT-Lösung warten]
+    J --> C
+    
+    E --> K[📧 Finanzen benachrichtigen]
+    K --> L[💰 Neue Rechnungen erstellen]
+    L --> M[📤 Rechnungen versenden]
+    
+    style F fill:#ff5722,color:#fff
+    style I fill:#ff9800,color:#fff
+            </div>
+            
+            <h4>Phase 4: Kommunikation und Abschluss (⏱️ 1-2 Stunden)</h4>
+            <div class="workflow-steps">
+                <div class="step-card">
+                    <h5>Schritt 8: Interne Kommunikation (⏱️ 30 Min)</h5>
+                    <p><strong>Verantwortlich:</strong> Pflege → HR → Lernende</p>
+                    <p><strong>Aktion:</strong> Mitarbeiter über neue Pflegeminuten informieren</p>
+                    <p><strong>Tools:</strong> <a href="team-chat.html">Team-Chat</a>, <a href="schulungsportal.html">Schulungsportal</a></p>
+                </div>
+                
+                <div class="step-card">
+                    <h5>Schritt 9: Externe Kommunikation (⏱️ 45 Min)</h5>
+                    <p><strong>Verantwortlich:</strong> Marketing → Familie</p>
+                    <p><strong>Aktion:</strong> Angehörige über Änderungen informieren</p>
+                    <p><strong>Tools:</strong> <a href="telefon-system.html">Telefon-System</a>, <a href="email-templates.html">E-Mail-Templates</a></p>
+                </div>
+                
+                <div class="step-card">
+                    <h5>Schritt 10: Dokumentation und Abschluss (⏱️ 15 Min)</h5>
+                    <p><strong>Verantwortlich:</strong> Administration</p>
+                    <p><strong>Aktion:</strong> Gesamten Prozess dokumentieren, QS-Check</p>
+                    <p><strong>Tools:</strong> <a href="prozess-log.html">Prozess-Log</a></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Strategische Sicht -->
+        <section id="view-strategisch" class="process-view">
+            <h3>Strategische Sicht: Stundenkürzung durch KK</h3>
+            <div class="dept-focus">
+                <h4>Input:</h4>
+                <ul>
+                    <li><a href="marktanalysen-kk.html">Marktanalysen zu KK-Richtlinien</a></li>
+                    <li><a href="qualitaetskennzahlen.html">Qualitätskennzahlen aus Pflege</a></li>
+                    <li><a href="kostenwirkungsanalyse.html">Kostenwirkungsanalysen</a></li>
+                </ul>
+                
+                <h4>Aufgaben und Verantwortlichkeiten:</h4>
+                <div class="mermaid">
+flowchart TD
+                    A[📊 Überwache Kürzungsauswirkungen] --> B[📋 Evaluiere Compliance mit KLV]
+                    B --> C[🎯 Definiere strategische Ziele]
+                    C --> D[💰 Budgetvorgaben erstellen]
+                </div>
+                <ul>
+                    <li>Überwache Auswirkungen auf strategische Ziele (⏱️ 2 Stunden/Woche)</li>
+                    <li>Evaluiere Compliance mit <a href="klv-richtlinien.html">KLV-Richtlinien</a> (⏱️ 1 Tag/Monat)</li>
+                    <li>Definiere <a href="kuerzungsminimierung-ziele.html">Kürzungsminimierungs-Strategien</a></li>
+                    <li>Erstelle Budgetvorgaben für <a href="qualitaetssicherung-budget.html">Qualitätssicherung</a></li>
+                </ul>
+
+                <h4>Output:</h4>
+                <ul>
+                    <li><a href="strategische-ziele-kuerzung.html">Strategische Ziele zu Kürzungsminimierung</a></li>
+                    <li><a href="budgetvorgaben-finanzen.html">Budgetvorgaben an Finanzen</a></li>
+                    <li><a href="compliance-standards.html">Aktualisierte Compliance-Standards</a></li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Administrative Sicht -->
+        <section id="view-administration" class="process-view">
+            <h3>Administrative Sicht: Stundenkürzung durch KK</h3>
+            <div class="dept-focus">
+                <h4>Input:</h4>
+                <ul>
+                    <li><a href="strategievorgaben-kuerzung.html">Strategievorgaben zu Kürzungen</a></li>
+                    <li><a href="kk-brief-archiv.html">KK-Brief (extern)</a></li>
+                    <li><a href="system-updates-verua.html">Verua-System-Updates</a></li>
+                </ul>
+                
+                <h4>Aufgaben und Verantwortlichkeiten:</h4>
+                <div class="mermaid">
+flowchart TD
+                    A[📨 Informiere über Rechnungen] --> B[💻 Anpasse Verua-System]
+                    B --> C[📄 Dokumentiere Änderungen]
+                    C --> D[📊 Compliance-Report erstellen]
+                </div>
+                <ul>
+                    <li>Informiere über zu löschende Rechnungen (⏱️ 30 Min)</li>
+                    <li>Anpasse <a href="verua-system-admin.html">Verua-System</a> (⏱️ 2-3 Stunden)</li>
+                    <li>Koordiniere Abläufe zwischen Abteilungen (⏱️ fortlaufend)</li>
+                    <li>Erstelle <a href="compliance-reports.html">Compliance-Reports</a> (⏱️ 1 Stunde/Woche)</li>
+                </ul>
+
+                <h4>Output:</h4>
+                <ul>
+                    <li><a href="koordinierte-ablaeufe.html">Koordinierte Abläufe an Pflege</a></li>
+                    <li><a href="compliance-reports-strategisch.html">Compliance-Reports an Strategisch</a></li>
+                    <li><a href="systemupdates-log.html">Dokumentierte Systemänderungen</a></li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- HR-Sicht -->
+        <section id="view-hr" class="process-view">
+            <h3>HR-Sicht: Stundenkürzung durch KK</h3>
+            <div class="dept-focus">
+                <h4>Input:</h4>
+                <ul>
+                    <li><a href="personalbedarf-kuerzung.html">Personalbedarf nach Kürzung</a></li>
+                    <li><a href="schulungsanfragen-lernende.html">Schulungsanfragen von Lernenden</a></li>
+                    <li><a href="einsatzplan-anpassungen.html">Einsatzplan-Anpassungsanfragen</a></li>
+                </ul>
+                
+                <h4>Aufgaben und Verantwortlichkeiten:</h4>
+                <div class="mermaid">
+flowchart TD
+                    A[🎓 Schule Mitarbeiter] --> B[👥 Passe Einsatzpläne an]
+                    B --> C[📋 Aktualisiere Personalakten]
+                    C --> D[📊 Erstelle Schulungspläne]
+                </div>
+                <ul>
+                    <li>Schule Mitarbeiter zu <a href="kuerzungsprozess-schulung.html">Kürzungsprozessen</a> (⏱️ 2 Stunden)</li>
+                    <li>Passe <a href="einsatzplanung-tool.html">Einsatzpläne</a> an reduzierte Stunden an (⏱️ 4 Stunden)</li>
+                    <li>Organisiere <a href="weiterbildung-programme.html">Weiterbildungsprogramme</a></li>
+                    <li>Koordiniere mit <a href="lernenden-betreuung.html">Lernenden-Betreuung</a></li>
+                </ul>
+
+                <h4>Output:</h4>
+                <ul>
+                    <li><a href="schulungsplaene-lernende.html">Schulungspläne an Lernende</a></li>
+                    <li><a href="personalakten-updates.html">Aktualisierte Personalakten</a></li>
+                    <li><a href="einsatzplaene-angepasst.html">Angepasste Einsatzpläne</a></li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Weitere Sichten analog zu bisherigen Implementierungen -->
+        
+        <section id="requirements">
+            <h3>Spezifische Anforderungen</h3>
+            <p>Basierend auf <a href="klv-richtlinien.html">KLV-Richtlinien</a>, <a href="svo-standards.html">SVO-Standards</a> und <a href="rai-hc-guidelines.html">RAI-HC-Guidelines</a>. Verantwortung: Gesamtverantwortliche Leitung mit PDL und Stv. PDL.</p>
+            
+            <div class="timing-overview">
+                <h4>⏱️ Gesamte Durchlaufzeit: 1-3 Wochen</h4>
+                <ul>
+                    <li><strong>Kritischer Pfad:</strong> KK-Brief Eingang → RAI-HC-Update → Verua-Anpassung</li>
+                    <li><strong>Parallele Prozesse:</strong> Mitarbeiterschulung, Angehörigen-Information</li>
+                    <li><strong>Engpässe:</strong> Verua-System-Updates, RAI-HC-Evaluationen</li>
+                </ul>
+            </div>
+            
+            <button onclick="window.print()">Drucken</button>
+        </section>
+    </main>
+    </div>
+    <footer>
+        <p>&copy; 2025 Spitex Bemeda</p>
+    </footer>
+    <script src="js/script.js"></script>
+    <script>
+        // Process view switching functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const viewButtons = document.querySelectorAll('.view-btn');
+            const processViews = document.querySelectorAll('.process-view');
+            
+            viewButtons.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const targetView = btn.dataset.view;
+                    
+                    // Update active button
+                    viewButtons.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    
+                    // Show/hide views
+                    processViews.forEach(view => {
+                        if (view.id === `view-${targetView}`) {
+                            view.classList.add('active');
+                        } else {
+                            view.classList.remove('active');
+                        }
+                    });
+                });
+            });
+        });
+    </script>
+    <!-- Global Search Functionality -->
+    <script src="js/global-search.js"></script>
+</body>
+</html>

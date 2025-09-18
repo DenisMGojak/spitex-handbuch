@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vorschlag 4: Dashboard Layout - Bemeda Handbuch</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        /* Vorschlag 4: Dashboard Layout inspiriert von Uebersicht */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #667eea;
+            --primary-dark: #5a67d8;
+            --secondary: #764ba2;
+            --success: #48bb78;
+            --warning: #ed8936;
+            --danger: #f56565;
+            --info: #4299e1;
+            --light: #f7fafc;
+            --dark: #2d3748;
+            --gray-100: #f7fafc;
+            --gray-200: #edf2f7;
+            --gray-300: #e2e8f0;
+            --gray-600: #718096;
+            --gray-800: #2d3748;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background: linear-gradient(135deg, var(--gray-100) 0%, var(--gray-200) 100%);
+            min-height: 100vh;
+        }
+
+        .dashboard {
+            padding: 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+        }
+
+        .header h1 {
+            color: var(--dark);
+            font-size: 2rem;
+            font-weight: 700;
+        }
+
+        .header h1 i {
+            color: var(--primary);
+            margin-right: 10px;
+        }
+
+        .view-toggles {
+            display: flex;
+            gap: 5px;
+            background: var(--gray-100);
+            padding: 5px;
+            border-radius: 8px;
+        }
+
+        .view-btn {
+            padding: 8px 16px;
+            border: none;
+            background: transparent;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            color: var(--gray-600);
+            font-size: 0.9rem;
+        }
+
+        .view-btn:hover {
+            background: white;
+            color: var(--primary);
+        }
+
+        .view-btn.active {
+            background: var(--primary);
+            color: white;
+            box-shadow: var(--shadow);
+        }
+
+        /* Filters */
+        .filters {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .filters select,
+        .filters input {
+            padding: 10px 15px;
+            border: 1px solid var(--gray-300);
+            border-radius: 8px;
+            background: white;
+            color: var(--dark);
+            font-size: 0.9rem;
+            box-shadow: var(--shadow);
+        }
+
+        .filters input {
+            min-width: 250px;
+        }
+
+        /* Views Container */
+        .view {
+            display: none;
+        }
+
+        .view.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Cards View */
+        .departments-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 20px;
+        }
+
+        .dept-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border-left: 4px solid var(--primary);
+        }
+
+        .dept-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .dept-card.verwaltungsrat { border-left-color: #ff6b6b; }
+        .dept-card.administration { border-left-color: #4ecdc4; }
+        .dept-card.hr { border-left-color: #45b7d1; }
+        .dept-card.pflege { border-left-color: #f9ca24; }
+        .dept-card.finanzen { border-left-color: #6ab04c; }
+        .dept-card.marketing { border-left-color: #9c88ff; }
+
+        .dept-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .dept-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            font-size: 1.2rem;
+            color: white;
+        }
+
+        .dept-card.verwaltungsrat .dept-icon { background: #ff6b6b; }
+        .dept-card.administration .dept-icon { background: #4ecdc4; }
+        .dept-card.hr .dept-icon { background: #45b7d1; }
+        .dept-card.pflege .dept-icon { background: #f9ca24; }
+        .dept-card.finanzen .dept-icon { background: #6ab04c; }
+        .dept-card.marketing .dept-icon { background: #9c88ff; }
+
+        .dept-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--dark);
+            margin: 0;
+        }
+
+        .dept-description {
+            color: var(--gray-600);
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+
+        .dept-stats {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: var(--gray-600);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .dept-processes {
+            margin-top: 15px;
+        }
+
+        .process-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+        }
+
+        .process-tag {
+            background: var(--gray-100);
+            color: var(--gray-600);
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+
+        .process-tag.approved {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .process-tag.draft {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        /* List View */
+        .table-container {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        thead {
+            background: var(--gray-100);
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid var(--gray-200);
+        }
+
+        th {
+            font-weight: 600;
+            color: var(--dark);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        tbody tr:hover {
+            background: var(--gray-100);
+        }
+
+        .status-badge {
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .status-active { background: #d4edda; color: #155724; }
+        .status-planning { background: #cce5ff; color: #004085; }
+        .status-review { background: #fff3cd; color: #856404; }
+
+        /* Process Grid View */
+        .process-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .process-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .process-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .process-header {
+            display: flex;
+            justify-content: between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .process-number {
+            background: var(--primary);
+            color: white;
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-family: 'SF Mono', Monaco, monospace;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .process-status {
+            margin-left: auto;
+        }
+
+        .process-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 10px;
+        }
+
+        .process-description {
+            color: var(--gray-600);
+            font-size: 0.9rem;
+            line-height: 1.5;
+            margin-bottom: 15px;
+        }
+
+        .process-departments {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+        }
+
+        .dept-badge {
+            background: var(--gray-100);
+            color: var(--gray-600);
+            padding: 3px 8px;
+            border-radius: 3px;
+            font-size: 0.7rem;
+            font-weight: 500;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(5px);
+        }
+
+        .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            max-width: 600px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: var(--shadow-lg);
+            position: relative;
+        }
+
+        .close {
+            position: absolute;
+            right: 15px;
+            top: 15px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--gray-600);
+        }
+
+        .close:hover {
+            color: var(--danger);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .dashboard {
+                padding: 15px;
+            }
+
+            .header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .view-toggles {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .filters {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .filters input {
+                min-width: auto;
+            }
+
+            .departments-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .process-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Search Highlight */
+        .highlight {
+            background: yellow;
+            padding: 2px;
+            border-radius: 2px;
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard">
+        <header class="header">
+            <h1><i class="fas fa-hospital"></i> Bemeda Handbuch</h1>
+            <div class="view-toggles">
+                <button class="view-btn active" data-view="departments"><i class="fas fa-building"></i> Abteilungen</button>
+                <button class="view-btn" data-view="processes"><i class="fas fa-cogs"></i> Prozesse</button>
+                <button class="view-btn" data-view="table"><i class="fas fa-table"></i> Tabelle</button>
+                <button class="view-btn" data-view="hierarchy"><i class="fas fa-sitemap"></i> Hierarchie</button>
+            </div>
+        </header>
+
+        <div class="filters">
+            <select id="deptFilter">
+                <option value="all">Alle Abteilungen</option>
+                <option value="verwaltungsrat">Verwaltungsrat</option>
+                <option value="administration">Administration</option>
+                <option value="hr">HR (Personal)</option>
+                <option value="pflege">Pflege</option>
+                <option value="finanzen">Finanzen</option>
+                <option value="marketing">Marketing</option>
+            </select>
+            <select id="statusFilter">
+                <option value="all">Alle Status</option>
+                <option value="active">Aktiv</option>
+                <option value="planning">Planung</option>
+                <option value="review">Prüfung</option>
+            </select>
+            <input type="text" id="searchInput" placeholder="Suche in Abteilungen und Prozessen...">
+        </div>
+
+        <!-- Departments View -->
+        <div class="view departments-view active">
+            <div class="departments-grid" id="departmentsGrid">
+                <div class="dept-card verwaltungsrat" data-dept="verwaltungsrat" onclick="openDeptModal('verwaltungsrat')">
+                    <div class="dept-header">
+                        <div class="dept-icon"><i class="fas fa-users-cog"></i></div>
+                        <h3 class="dept-title">Verwaltungsrat</h3>
+                    </div>
+                    <p class="dept-description">Strategische Entscheidungen und langfristige Planung für alle Standorte</p>
+                    <div class="dept-stats">
+                        <div class="stat">
+                            <div class="stat-value">5</div>
+                            <div class="stat-label">Mitglieder</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">3</div>
+                            <div class="stat-label">Standorte</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">2</div>
+                            <div class="stat-label">Prozesse</div>
+                        </div>
+                    </div>
+                    <div class="dept-processes">
+                        <div class="process-list">
+                            <span class="process-tag approved">P-002 Eintritt</span>
+                            <span class="process-tag approved">P-006 Stundenkürzung</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dept-card administration" data-dept="administration" onclick="openDeptModal('administration')">
+                    <div class="dept-header">
+                        <div class="dept-icon"><i class="fas fa-clipboard-list"></i></div>
+                        <h3 class="dept-title">Administration</h3>
+                    </div>
+                    <p class="dept-description">Verwaltung, Koordination und operative Abläufe</p>
+                    <div class="dept-stats">
+                        <div class="stat">
+                            <div class="stat-value">5</div>
+                            <div class="stat-label">Mitarbeiter</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">2</div>
+                            <div class="stat-label">Standorte</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">6</div>
+                            <div class="stat-label">Prozesse</div>
+                        </div>
+                    </div>
+                    <div class="dept-processes">
+                        <div class="process-list">
+                            <span class="process-tag approved">P-008 Verordnung</span>
+                            <span class="process-tag approved">P-009 Klienten Verua</span>
+                            <span class="process-tag approved">P-011 Neue Klienten</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dept-card hr" data-dept="hr" onclick="openDeptModal('hr')">
+                    <div class="dept-header">
+                        <div class="dept-icon"><i class="fas fa-user-friends"></i></div>
+                        <h3 class="dept-title">HR (Personal)</h3>
+                    </div>
+                    <p class="dept-description">Personalwesen, Mitarbeiterbetreuung und Entwicklung</p>
+                    <div class="dept-stats">
+                        <div class="stat">
+                            <div class="stat-value">3</div>
+                            <div class="stat-label">Mitarbeiter</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">1</div>
+                            <div class="stat-label">Standort</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">3</div>
+                            <div class="stat-label">Prozesse</div>
+                        </div>
+                    </div>
+                    <div class="dept-processes">
+                        <div class="process-list">
+                            <span class="process-tag approved">P-002 Eintritt</span>
+                            <span class="process-tag approved">P-012 Kontrollbesuch</span>
+                            <span class="process-tag approved">P-013 Unterlagen</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dept-card pflege" data-dept="pflege" onclick="openDeptModal('pflege')">
+                    <div class="dept-header">
+                        <div class="dept-icon"><i class="fas fa-heartbeat"></i></div>
+                        <h3 class="dept-title">Pflege</h3>
+                    </div>
+                    <p class="dept-description">Direkte Patientenbetreuung und medizinische Versorgung</p>
+                    <div class="dept-stats">
+                        <div class="stat">
+                            <div class="stat-value">90+</div>
+                            <div class="stat-label">Mitarbeiter</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">9</div>
+                            <div class="stat-label">Kantone</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">4</div>
+                            <div class="stat-label">Prozesse</div>
+                        </div>
+                    </div>
+                    <div class="dept-processes">
+                        <div class="process-list">
+                            <span class="process-tag approved">P-001 Hygiene</span>
+                            <span class="process-tag approved">P-007 Pflegeplanung</span>
+                            <span class="process-tag approved">P-010 InterRAI</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dept-card finanzen" data-dept="finanzen" onclick="openDeptModal('finanzen')">
+                    <div class="dept-header">
+                        <div class="dept-icon"><i class="fas fa-calculator"></i></div>
+                        <h3 class="dept-title">Finanzen</h3>
+                    </div>
+                    <p class="dept-description">Buchhaltung, Finanzmanagement und Controlling</p>
+                    <div class="dept-stats">
+                        <div class="stat">
+                            <div class="stat-value">4</div>
+                            <div class="stat-label">Mitarbeiter</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">1</div>
+                            <div class="stat-label">Standort</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">2</div>
+                            <div class="stat-label">Prozesse</div>
+                        </div>
+                    </div>
+                    <div class="dept-processes">
+                        <div class="process-list">
+                            <span class="process-tag approved">P-002 Eintritt</span>
+                            <span class="process-tag approved">P-006 Stundenkürzung</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dept-card marketing" data-dept="marketing" onclick="openDeptModal('marketing')">
+                    <div class="dept-header">
+                        <div class="dept-icon"><i class="fas fa-bullhorn"></i></div>
+                        <h3 class="dept-title">Marketing</h3>
+                    </div>
+                    <p class="dept-description">Kundengewinnung und -bindung</p>
+                    <div class="dept-stats">
+                        <div class="stat">
+                            <div class="stat-value">4</div>
+                            <div class="stat-label">Mitarbeiter</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">Remote</div>
+                            <div class="stat-label">Arbeitsort</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">2</div>
+                            <div class="stat-label">Prozesse</div>
+                        </div>
+                    </div>
+                    <div class="dept-processes">
+                        <div class="process-list">
+                            <span class="process-tag approved">P-002 Eintritt</span>
+                            <span class="process-tag approved">P-006 Stundenkürzung</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Processes View -->
+        <div class="view processes-view">
+            <div class="process-grid" id="processGrid">
+                <div class="process-card" data-status="active" data-departments="verwaltungsrat,administration,hr,pflege">
+                    <div class="process-header">
+                        <span class="process-number">P-001</span>
+                        <span class="process-status status-badge status-active">Aktiv</span>
+                    </div>
+                    <h4 class="process-title">Hygiene und Infektionsprävention</h4>
+                    <p class="process-description">Hygienische Standards zur Infektionsprävention in der Patientenbetreuung.</p>
+                    <div class="process-departments">
+                        <span class="dept-badge">Verwaltungsrat</span>
+                        <span class="dept-badge">Administration</span>
+                        <span class="dept-badge">HR</span>
+                        <span class="dept-badge">Pflege</span>
+                    </div>
+                </div>
+
+                <div class="process-card" data-status="active" data-departments="verwaltungsrat,administration,hr,pflege,finanzen,marketing">
+                    <div class="process-header">
+                        <span class="process-number">P-002</span>
+                        <span class="process-status status-badge status-active">Aktiv</span>
+                    </div>
+                    <h4 class="process-title">Mitarbeitereintritt</h4>
+                    <p class="process-description">Einstellung neuer Mitarbeiter mit rechtlicher Compliance.</p>
+                    <div class="process-departments">
+                        <span class="dept-badge">Alle Abteilungen</span>
+                    </div>
+                </div>
+
+                <div class="process-card" data-status="active" data-departments="verwaltungsrat,administration,hr,pflege,finanzen,marketing">
+                    <div class="process-header">
+                        <span class="process-number">P-006</span>
+                        <span class="process-status status-badge status-active">Aktiv</span>
+                    </div>
+                    <h4 class="process-title">Stundenkürzung durch KK</h4>
+                    <p class="process-description">Handhabung von Pflegestunden-Kürzungen durch Krankenkassen.</p>
+                    <div class="process-departments">
+                        <span class="dept-badge">Alle Abteilungen</span>
+                    </div>
+                </div>
+
+                <div class="process-card" data-status="active" data-departments="verwaltungsrat,administration,hr,pflege,finanzen,marketing">
+                    <div class="process-header">
+                        <span class="process-number">P-007</span>
+                        <span class="process-status status-badge status-active">Aktiv</span>
+                    </div>
+                    <h4 class="process-title">Pflegeplanung</h4>
+                    <p class="process-description">Systematische Pflegeplanung durch Assessment und Maßnahmenplanung.</p>
+                    <div class="process-departments">
+                        <span class="dept-badge">Alle Abteilungen</span>
+                    </div>
+                </div>
+
+                <div class="process-card" data-status="planning" data-departments="administration,pflege">
+                    <div class="process-header">
+                        <span class="process-number">P-003</span>
+                        <span class="process-status status-badge status-planning">Planung</span>
+                    </div>
+                    <h4 class="process-title">Patientenaufnahme</h4>
+                    <p class="process-description">Prozess von Kontaktaufnahme bis Pflegeplanung.</p>
+                    <div class="process-departments">
+                        <span class="dept-badge">Administration</span>
+                        <span class="dept-badge">Pflege</span>
+                    </div>
+                </div>
+
+                <div class="process-card" data-status="review" data-departments="pflege,finanzen">
+                    <div class="process-header">
+                        <span class="process-number">P-004</span>
+                        <span class="process-status status-badge status-review">Prüfung</span>
+                    </div>
+                    <h4 class="process-title">Medikamentenmanagement</h4>
+                    <p class="process-description">Sichere Handhabung, Lagerung und Verabreichung von Medikamenten.</p>
+                    <div class="process-departments">
+                        <span class="dept-badge">Pflege</span>
+                        <span class="dept-badge">Finanzen</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Table View -->
+        <div class="view table-view">
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Abteilung/Prozess</th>
+                            <th>Status</th>
+                            <th>Mitarbeiter</th>
+                            <th>Standorte</th>
+                            <th>Prozesse</th>
+                            <th>Verantwortung</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr onclick="openDeptModal('verwaltungsrat')">
+                            <td><strong>Verwaltungsrat</strong></td>
+                            <td><span class="status-badge status-active">Aktiv</span></td>
+                            <td>5 Mitglieder</td>
+                            <td>Luzern, Zürich, Aadorf</td>
+                            <td>2</td>
+                            <td>Strategische Entscheidungen</td>
+                        </tr>
+                        <tr onclick="openDeptModal('administration')">
+                            <td><strong>Administration</strong></td>
+                            <td><span class="status-badge status-active">Aktiv</span></td>
+                            <td>5 Mitarbeiter</td>
+                            <td>Zürich, Luzern</td>
+                            <td>6</td>
+                            <td>Operative Abläufe</td>
+                        </tr>
+                        <tr onclick="openDeptModal('hr')">
+                            <td><strong>HR (Personal)</strong></td>
+                            <td><span class="status-badge status-active">Aktiv</span></td>
+                            <td>3 Mitarbeiter</td>
+                            <td>Luzern</td>
+                            <td>3</td>
+                            <td>Personalwesen</td>
+                        </tr>
+                        <tr onclick="openDeptModal('pflege')">
+                            <td><strong>Pflege</strong></td>
+                            <td><span class="status-badge status-active">Aktiv</span></td>
+                            <td>90+ Mitarbeiter</td>
+                            <td>9 Kantone</td>
+                            <td>4</td>
+                            <td>Patientenbetreuung</td>
+                        </tr>
+                        <tr onclick="openDeptModal('finanzen')">
+                            <td><strong>Finanzen</strong></td>
+                            <td><span class="status-badge status-active">Aktiv</span></td>
+                            <td>4 Mitarbeiter</td>
+                            <td>Aadorf</td>
+                            <td>2</td>
+                            <td>Finanzmanagement</td>
+                        </tr>
+                        <tr onclick="openDeptModal('marketing')">
+                            <td><strong>Marketing</strong></td>
+                            <td><span class="status-badge status-active">Aktiv</span></td>
+                            <td>4 Mitarbeiter</td>
+                            <td>Remote</td>
+                            <td>2</td>
+                            <td>Kundengewinnung</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Hierarchy View -->
+        <div class="view hierarchy-view">
+            <div style="text-align: center; padding: 50px; color: var(--gray-600);">
+                <i class="fas fa-sitemap" style="font-size: 3rem; margin-bottom: 20px;"></i>
+                <h3>Hierarchie-Ansicht</h3>
+                <p>Organisationshierarchie wird hier dargestellt</p>
+            </div>
+        </div>
+
+        <!-- Modal -->
+        <div class="modal" id="deptModal">
+            <div class="modal-content">
+                <span class="close" onclick="closeModal()">&times;</span>
+                <div id="modalContent">
+                    <!-- Modal content will be generated by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // View Management
+        document.querySelectorAll('.view-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const view = this.dataset.view;
+                
+                // Update active button
+                document.querySelectorAll('.view-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                
+                // Update active view
+                document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+                document.querySelector(`.${view}-view`).classList.add('active');
+            });
+        });
+
+        // Filter Management
+        document.getElementById('deptFilter').addEventListener('change', filterContent);
+        document.getElementById('statusFilter').addEventListener('change', filterContent);
+        document.getElementById('searchInput').addEventListener('input', filterContent);
+
+        function filterContent() {
+            const deptFilter = document.getElementById('deptFilter').value;
+            const statusFilter = document.getElementById('statusFilter').value;
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+
+            // Filter department cards
+            document.querySelectorAll('.dept-card').forEach(card => {
+                const deptType = card.dataset.dept;
+                const text = card.textContent.toLowerCase();
+                
+                const matchesDept = deptFilter === 'all' || deptType === deptFilter;
+                const matchesSearch = searchTerm === '' || text.includes(searchTerm);
+                
+                card.style.display = matchesDept && matchesSearch ? 'block' : 'none';
+            });
+
+            // Filter process cards
+            document.querySelectorAll('.process-card').forEach(card => {
+                const status = card.dataset.status;
+                const departments = card.dataset.departments;
+                const text = card.textContent.toLowerCase();
+                
+                const matchesStatus = statusFilter === 'all' || status === statusFilter;
+                const matchesDept = deptFilter === 'all' || departments.includes(deptFilter);
+                const matchesSearch = searchTerm === '' || text.includes(searchTerm);
+                
+                card.style.display = matchesStatus && matchesDept && matchesSearch ? 'block' : 'none';
+            });
+        }
+
+        // Modal Management
+        function openDeptModal(deptName) {
+            const departments = {
+                'verwaltungsrat': {
+                    title: 'Verwaltungsrat',
+                    icon: 'fas fa-users-cog',
+                    description: 'Strategische Entscheidungen und langfristige Planung',
+                    members: [
+                        'Dr. Max Muster (VR Präsident, Luzern)',
+                        'Dr. Anna Beispiel (VR Vizepräsidentin, Luzern)',
+                        'lic. Peter Schmidt (VR Mitglied, Zürich)',
+                        'Maria Müller (VR Mitglied, Aadorf)',
+                        'Thomas Weber (VR Mitglied, Aadorf)'
+                    ],
+                    processes: ['P-002 Mitarbeitereintritt', 'P-006 Stundenkürzung durch KK'],
+                    locations: ['Luzern', 'Zürich', 'Aadorf']
+                },
+                'administration': {
+                    title: 'Administration',
+                    icon: 'fas fa-clipboard-list',
+                    description: 'Verwaltung, Koordination und operative Abläufe',
+                    members: [
+                        'Sarah Johnson (Administration Lead, Zürich)',
+                        'Andrea Keller (Berufsbildnerin, Luzern)',
+                        'Lisa Meyer (Lernende, Luzern)',
+                        'Marco Bauer (Lernende, Luzern)',
+                        'Nina Steiner (Lernende, Luzern)'
+                    ],
+                    processes: ['P-008 Ablauf Verordnung', 'P-009 Klienten Verua', 'P-011 Neue Klienten'],
+                    locations: ['Zürich', 'Luzern']
+                },
+                'hr': {
+                    title: 'HR (Personal)',
+                    icon: 'fas fa-user-friends',
+                    description: 'Personalwesen, Mitarbeiterbetreuung und Entwicklung',
+                    members: [
+                        'Michael Zimmerman (HR Lead, Luzern)',
+                        'Andrea Keller (Berufsbildnerin, Luzern)',
+                        'Julia Fischer (HR Mitarbeiter, Luzern)'
+                    ],
+                    processes: ['P-002 Mitarbeitereintritt', 'P-012 Kontrollbesuch', 'P-013 Unterlagen nach Eintritt'],
+                    locations: ['Luzern']
+                },
+                'pflege': {
+                    title: 'Pflege',
+                    icon: 'fas fa-heartbeat',
+                    description: 'Direkte Patientenbetreuung und medizinische Versorgung in 9 Kantonen',
+                    members: [
+                        'PDL Teams (je 1 PDL + 1 Stv. PDL pro Kanton)',
+                        'Pflegefachpersonen (je 5 Dipl. Pflegefachpersonen pro Kanton)'
+                    ],
+                    processes: ['P-001 Hygiene', 'P-007 Pflegeplanung', 'P-010 InterRAI HC'],
+                    locations: ['ZH', 'SG', 'SZ', 'AG', 'BE', 'LZ', 'TG', 'SO', 'GL']
+                },
+                'finanzen': {
+                    title: 'Finanzen',
+                    icon: 'fas fa-calculator',
+                    description: 'Buchhaltung, Finanzmanagement und Controlling',
+                    members: [
+                        'Robert Meier (Finanzen Lead, Aadorf)',
+                        'Susanne Keller (Finanzmitarbeiter, Aadorf)',
+                        'Daniel Huber (Finanzmitarbeiter, Aadorf)',
+                        'Carmen Steiner (Finanzmitarbeiter, Aadorf)'
+                    ],
+                    processes: ['P-002 Mitarbeitereintritt', 'P-006 Stundenkürzung durch KK'],
+                    locations: ['Aadorf']
+                },
+                'marketing': {
+                    title: 'Marketing & Akquisition',
+                    icon: 'fas fa-bullhorn',
+                    description: 'Kundengewinnung und -bindung',
+                    members: [
+                        'Laura Weber (Marketing Lead)',
+                        'Tim Bauer (Marketing Mitarbeiter)',
+                        'Nina Hofmann (Marketing Mitarbeiter)',
+                        'Alex Zimmermann (Marketing Mitarbeiter)'
+                    ],
+                    processes: ['P-002 Mitarbeitereintritt', 'P-006 Stundenkürzung durch KK'],
+                    locations: ['Remote']
+                }
+            };
+
+            const dept = departments[deptName];
+            if (!dept) return;
+
+            const content = `
+                <h2><i class="${dept.icon}"></i> ${dept.title}</h2>
+                <p style="color: var(--gray-600); margin-bottom: 20px;">${dept.description}</p>
+                
+                <h3 style="margin: 20px 0 10px 0;">Team Mitglieder</h3>
+                <ul style="margin-bottom: 20px;">
+                    ${dept.members.map(member => `<li style="margin-bottom: 5px;">${member}</li>`).join('')}
+                </ul>
+                
+                <h3 style="margin: 20px 0 10px 0;">Standorte</h3>
+                <p style="margin-bottom: 20px;">${dept.locations.join(', ')}</p>
+                
+                <h3 style="margin: 20px 0 10px 0;">Beteiligte Prozesse</h3>
+                <div style="display: flex; flex-wrap: wrap; gap: 5px;">
+                    ${dept.processes.map(process => `<span class="process-tag approved">${process}</span>`).join('')}
+                </div>
+            `;
+
+            document.getElementById('modalContent').innerHTML = content;
+            document.getElementById('deptModal').classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('deptModal').classList.remove('active');
+        }
+
+        // Close modal when clicking outside
+        window.addEventListener('click', function(e) {
+            const modal = document.getElementById('deptModal');
+            if (e.target === modal) {
+                closeModal();
+            }
+        });
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            // Any initialization code here
+        });
+    </script>
+</body>
+</html>

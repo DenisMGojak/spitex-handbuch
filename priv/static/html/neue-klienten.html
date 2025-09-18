@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spitex-Handbuch: Neue Klienten Erfassung</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10.6.1/dist/mermaid.min.js"></script>
+    <script>
+        mermaid.initialize({ 
+            startOnLoad: true,
+            theme: 'default',
+            flowchart: {
+                useMaxWidth: true,
+                htmlLabels: true
+            },
+            sequence: {
+                diagramMarginX: 50,
+                diagramMarginY: 10,
+                actorMargin: 50,
+                width: 150,
+                height: 65,
+                boxMargin: 10,
+                boxTextMargin: 5,
+                noteMargin: 10,
+                messageMargin: 35,
+                mirrorActors: true,
+                bottomMarginAdj: 1,
+                useMaxWidth: true,
+                rightAngles: false,
+                showSequenceNumbers: false
+            }
+        });
+    </script>
+</head>
+<body>
+    <div class="dashboard">
+        <!-- Inline Header for Process Pages -->
+        <div class="process-inline-header">
+            <div class="logo-section">
+                <img src="Bemeda Slice 4.bmp" alt="Spitex Bemeda Logo" class="logo">
+            </div>
+            <div class="search-section">
+                <input type="text" placeholder="Suche im Handbuch..." id="search" class="main-search">
+            </div>
+            <div class="navigation-menu">
+                <div class="view-toggles">
+                    <button class="view-btn" onclick="window.location.href='index.html'"><i class="fas fa-building"></i> Abteilungen</button>
+                    <button class="view-btn active"><i class="fas fa-cogs"></i> Prozesse</button>
+                    <button class="view-btn" onclick="window.location.href='index.html'"><i class="fas fa-table"></i> Tabelle</button>
+                    <button class="view-btn" onclick="window.location.href='index.html'"><i class="fas fa-sitemap"></i> Hierarchie</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="filters">
+            <select id="deptFilter">
+                <option value="all">Alle Abteilungen</option>
+                <option value="verwaltungsrat">Verwaltungsrat</option>
+                <option value="administration">Administration</option>
+                <option value="hr">HR (Personal)</option>
+                <option value="pflege">Pflege</option>
+                <option value="finanzen">Finanzen</option>
+                <option value="marketing">Marketing</option>
+            </select>
+            <select id="statusFilter">
+                <option value="all">Alle Status</option>
+                <option value="active">Aktiv</option>
+                <option value="planning">Planung</option>
+                <option value="review">Prüfung</option>
+            </select>
+            <select id="processFilter">
+                <option value="all">Alle Prozesse</option>
+                <option value="hygiene">Hygiene und Infektionsprävention</option>
+                <option value="eintritt">Mitarbeitereintritt</option>
+                <option value="stunden-kuerzung">Stundenkürzung durch KK</option>
+                <option value="pflegeplanung">Pflegeplanung</option>
+                <option value="kontrollbesuch">Kontrollbesuch</option>
+                <option value="neue-klienten">Neue Klienten</option>
+            </select>
+            <select id="viewFilter">
+                <option value="all">Alle Ansichten</option>
+                <option value="strategisch">Strategische Sicht</option>
+                <option value="administration">Administrative Sicht</option>
+                <option value="hr">HR-Sicht</option>
+                <option value="pflege">Pflege-Sicht</option>
+            </select>
+        </div>
+    </div>
+
+    <main>
+        <section id="overview" class="content-section">
+            <h3>Gesamtsicht</h3>
+            <p>Dieser Prozess umfasst die initiale Erfassung neuer Klienten, von Vor-Eintritt (Click Up) bis Nach-Eintritt (Sea File, Verua), inklusive Kommentar, Geburtsdatum und Ergänzungen (SV, CS). Er integriert EPD-Standards (aus spitex.ch).</p>
+            
+            <div class="info-box">
+                <h4>Wartezeiten & Abhängigkeiten</h4>
+                <ul>
+                    <li><strong>Wartezeiten:</strong> 1 Tag für Vor-Erfassung</li>
+                    <li><strong>Abhängigkeiten:</strong> Warten auf Eintritt</li>
+                    <li><strong>Blockierungen:</strong> Blockiert Akquisition</li>
+                </ul>
+            </div>
+
+            <div class="diagram-container">
+                <h4>Swimlane-Diagramm (Gesamtsicht)</h4>
+                <div class="mermaid">
+flowchart TD
+    subgraph "Strategisch"
+        S1[Überwache Erfassungsstandards]
+    end
+    subgraph "Administration"
+        A1[Erfasse in Click Up] --> A2[Übertrage zu Verua]
+    end
+    subgraph "HR"
+        H1[Schule zu Erfassung]
+    end
+    subgraph "Pflege"
+        P1[Validiere neue Klienten] --> P2[Ergänze Kommentare]
+    end
+    subgraph "Finanzen"
+        F1[Analysiere Kosten]
+    end
+    subgraph "Marketing & Akquisition"
+        M1[Akquiriere Klienten]
+    end
+    subgraph "Lernende"
+        L1[Erlerne Erfassung]
+    end
+    S1 --> A1
+    A2 --> P1
+    P2 --> H1
+    A2 --> F1
+    M1 --> P2
+    L1 --> H1
+                </div>
+            </div>
+
+            <div class="diagram-container">
+                <h4>Input/Output-Diagramm (Funktionssicht)</h4>
+                <div class="mermaid">
+graph LR
+    Input1[Name/Tel. Nr.] --> Process[Neue Klienten Erfassung]
+    Input2[Geburtsdatum] --> Process
+    Process --> Output1[Erfasster Klient in Verua]
+    Process --> Output2[Dokumentation in Sea File]
+    Process --> Output3[Ergänzte Infos]
+                </div>
+            </div>
+        </section>
+    </main>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Spitex Bemeda</p>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <!-- Global Search Functionality -->
+    <script src="js/global-search.js"></script>
+</body>
+</html>

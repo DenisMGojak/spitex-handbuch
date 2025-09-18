@@ -23,9 +23,79 @@ import {LiveSocket} from "phoenix_live_view"
 import topbar from "../vendor/topbar"
 
 let csrfToken = document.querySelector("meta[name='csrf-token']").getAttribute("content")
+
+// Hooks for LiveView
+let Hooks = {}
+
+Hooks.LoadPageContent = {
+  mounted() {
+    const pageSlug = this.el.dataset.pageSlug
+    this.loadStaticContent(pageSlug)
+  },
+
+  loadStaticContent(slug) {
+    // Map the slugs to the corresponding static HTML files
+    const contentFiles = {
+      'ablauf-verordnung': '/static/html/ablauf-verordnung.html',
+      'hygiene': '/static/html/hygiene.html',
+      'pflegeplanung': '/static/html/pflegeplanung.html',
+      'neue-klienten': '/static/html/neue-klienten.html',
+      'eintritt': '/static/html/eintritt.html',
+      'klienten-verua': '/static/html/klienten-verua.html',
+      'kontrollbesuch': '/static/html/kontrollbesuch.html',
+      'migrationssensitive-palliative-care': '/static/html/migrationssensitive-palliative-care.html',
+      'person-profile': '/static/html/person-profile.html',
+      'stunden-kuerzung': '/static/html/stunden-kuerzung.html',
+      'unterlagen-eintritt': '/static/html/unterlagen-eintritt.html',
+      'view-hierarchy': '/static/html/view-hierarchy.html',
+      'view-processes': '/static/html/view-processes.html',
+      'view-table': '/static/html/view-table.html'
+    }
+
+    const filePath = contentFiles[slug]
+    if (!filePath) {
+      this.el.innerHTML = '<p class="text-gray-500">Content not found for this page.</p>'
+      return
+    }
+
+    fetch(filePath)
+      .then(response => {
+        if (!response.ok) {
+          throw new Error('Content not found')
+        }
+        return response.text()
+      })
+      .then(html => {
+        // Extract content from the body tag, excluding scripts and navigation
+        const parser = new DOMParser()
+        const doc = parser.parseFromString(html, 'text/html')
+
+        // Remove navigation, header, and footer elements
+        const elementsToRemove = doc.querySelectorAll('nav, header, footer, .navigation, .header, .footer')
+        elementsToRemove.forEach(el => el.remove())
+
+        // Get main content area or fallback to body content
+        let content = doc.querySelector('main, .main-content, .content, article')
+        if (!content) {
+          content = doc.body
+        }
+
+        this.el.innerHTML = content.innerHTML
+
+        // Re-apply any styling classes
+        this.el.classList.add('prose', 'max-w-none')
+      })
+      .catch(error => {
+        console.error('Error loading page content:', error)
+        this.el.innerHTML = '<p class="text-red-500">Failed to load page content. Please try again later.</p>'
+      })
+  }
+}
+
 let liveSocket = new LiveSocket("/live", Socket, {
   longPollFallbackMs: 2500,
-  params: {_csrf_token: csrfToken}
+  params: {_csrf_token: csrfToken},
+  hooks: Hooks
 })
 
 // Show progress bar on live navigation and form submits

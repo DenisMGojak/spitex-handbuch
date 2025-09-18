@@ -1,0 +1,1118 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vorschlag 3: Sidebar Layout - Spitex-Handbuch</title>
+    <style>
+        /* Vorschlag 3: Hierarchisches Sidebar-Layout mit Visueller Hierarchie */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            background-color: #f8f9fa;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .layout-container {
+            display: flex;
+            height: 100vh;
+        }
+
+        /* Sidebar Navigation */
+        .sidebar {
+            width: 280px;
+            background: #fff;
+            border-right: 1px solid #dee2e6;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 2px 0 4px rgba(0,0,0,0.1);
+            z-index: 1000;
+            transition: transform 0.3s ease;
+        }
+
+        .sidebar.collapsed {
+            transform: translateX(-100%);
+        }
+
+        .sidebar-header {
+            padding: 20px;
+            border-bottom: 1px solid #e9ecef;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .logo-icon {
+            width: 32px;
+            height: 32px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 10px;
+            font-size: 1.2rem;
+        }
+
+        .sidebar h1 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin: 0;
+        }
+
+        .sidebar-search {
+            margin-top: 15px;
+        }
+
+        .sidebar-search input {
+            width: 100%;
+            padding: 8px 12px;
+            border: 1px solid rgba(255,255,255,0.3);
+            border-radius: 6px;
+            background: rgba(255,255,255,0.1);
+            color: white;
+            font-size: 0.9rem;
+        }
+
+        .sidebar-search input::placeholder {
+            color: rgba(255,255,255,0.7);
+        }
+
+        .sidebar-search input:focus {
+            outline: none;
+            background: rgba(255,255,255,0.2);
+            border-color: rgba(255,255,255,0.5);
+        }
+
+        .sidebar-nav {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px 0;
+        }
+
+        .nav-section {
+            margin-bottom: 30px;
+        }
+
+        .nav-section-title {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #6c757d;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding: 0 20px 10px 20px;
+            border-bottom: 1px solid #f1f3f4;
+            margin-bottom: 15px;
+        }
+
+        .nav-list {
+            list-style: none;
+        }
+
+        .nav-item {
+            margin-bottom: 2px;
+        }
+
+        .nav-link {
+            display: block;
+            padding: 12px 20px;
+            color: #495057;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            border-left: 3px solid transparent;
+            position: relative;
+        }
+
+        .nav-link:hover {
+            background: #f8f9fa;
+            color: #007bff;
+            border-left-color: #007bff;
+        }
+
+        .nav-link.active {
+            background: #e3f2fd;
+            color: #1976d2;
+            border-left-color: #1976d2;
+            font-weight: 500;
+        }
+
+        .nav-link .nav-icon {
+            display: inline-block;
+            width: 16px;
+            margin-right: 10px;
+            text-align: center;
+        }
+
+        .nav-submenu {
+            list-style: none;
+            margin-left: 30px;
+            border-left: 1px solid #f1f3f4;
+        }
+
+        .nav-submenu .nav-link {
+            padding: 8px 20px;
+            font-size: 0.9rem;
+            color: #6c757d;
+        }
+
+        .nav-toggle {
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .nav-toggle::before {
+            content: '▶';
+            display: inline-block;
+            margin-right: 8px;
+            font-size: 0.8rem;
+            transition: transform 0.2s ease;
+        }
+
+        .nav-toggle.expanded::before {
+            transform: rotate(90deg);
+        }
+
+        /* Mobile Sidebar Toggle */
+        .sidebar-toggle {
+            display: none;
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 1001;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            padding: 10px;
+            cursor: pointer;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        /* Main Content Area */
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .content-header {
+            background: #fff;
+            padding: 20px 30px;
+            border-bottom: 1px solid #dee2e6;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .breadcrumb {
+            list-style: none;
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+            color: #6c757d;
+        }
+
+        .breadcrumb li {
+            display: flex;
+            align-items: center;
+        }
+
+        .breadcrumb li:not(:last-child)::after {
+            content: '/';
+            margin: 0 8px;
+            color: #adb5bd;
+        }
+
+        .breadcrumb a {
+            color: #007bff;
+            text-decoration: none;
+        }
+
+        .page-title {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: #2c3e50;
+            margin: 0;
+        }
+
+        .content-body {
+            flex: 1;
+            overflow-y: auto;
+            padding: 30px;
+        }
+
+        /* Content Cards */
+        .content-section {
+            background: #fff;
+            border-radius: 8px;
+            padding: 25px;
+            margin-bottom: 25px;
+            border: 1px solid #e9ecef;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .section-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        .section-icon {
+            width: 24px;
+            height: 24px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 10px;
+            font-size: 0.9rem;
+        }
+
+        /* Department Grid in Sidebar Style */
+        .dept-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .dept-card {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            padding: 20px;
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+
+        .dept-card:hover {
+            background: #e9ecef;
+            border-color: #007bff;
+        }
+
+        .dept-card.active {
+            background: #e3f2fd;
+            border-color: #2196f3;
+        }
+
+        .dept-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .dept-icon {
+            width: 20px;
+            height: 20px;
+            background: #007bff;
+            color: white;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 10px;
+            font-size: 0.8rem;
+        }
+
+        .dept-title {
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: #2c3e50;
+            margin: 0;
+        }
+
+        .dept-meta {
+            font-size: 0.85rem;
+            color: #6c757d;
+            margin-bottom: 10px;
+        }
+
+        .dept-stats {
+            display: flex;
+            gap: 15px;
+            font-size: 0.8rem;
+            color: #6c757d;
+        }
+
+        /* Process List */
+        .process-list {
+            display: grid;
+            gap: 15px;
+        }
+
+        .process-item {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            padding: 20px;
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+
+        .process-item:hover {
+            background: #e9ecef;
+            border-color: #007bff;
+        }
+
+        .process-header {
+            display: flex;
+            justify-content: between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .process-number {
+            background: #007bff;
+            color: white;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-family: 'SF Mono', Monaco, monospace;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .status-badge {
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            margin-left: auto;
+        }
+
+        .status-badge.approved {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status-badge.draft {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .process-title {
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: #2c3e50;
+            margin: 10px 0 5px 0;
+        }
+
+        .process-title a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .process-title a:hover {
+            color: #007bff;
+        }
+
+        .process-description {
+            font-size: 0.9rem;
+            color: #6c757d;
+            line-height: 1.4;
+        }
+
+        /* Filter Bar */
+        .filter-bar {
+            background: #f8f9fa;
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border: 1px solid #dee2e6;
+        }
+
+        .filter-title {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #495057;
+            margin-bottom: 10px;
+        }
+
+        .filter-options {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background: #fff;
+            border: 1px solid #dee2e6;
+            padding: 6px 12px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .filter-btn.active {
+            background: #007bff;
+            color: white;
+            border-color: #007bff;
+        }
+
+        .filter-btn:hover:not(.active) {
+            background: #e9ecef;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .sidebar {
+                position: fixed;
+                left: 0;
+                top: 0;
+                height: 100vh;
+                z-index: 1000;
+            }
+
+            .sidebar-toggle {
+                display: block;
+            }
+
+            .main-content {
+                margin-left: 0;
+            }
+
+            .content-body {
+                padding: 20px;
+            }
+
+            .dept-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Details Panel */
+        .details-panel {
+            background: #fff;
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            padding: 25px;
+            margin-top: 20px;
+            display: none;
+        }
+
+        .details-panel.active {
+            display: block;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .person-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 15px 0;
+        }
+
+        .person-item {
+            background: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 6px;
+            padding: 15px;
+            text-align: center;
+        }
+
+        .person-role {
+            font-weight: 500;
+            color: #495057;
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+        }
+
+        .person-name {
+            color: #6c757d;
+            font-size: 0.85rem;
+        }
+
+        .io-section {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #e9ecef;
+        }
+
+        .io-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 10px;
+        }
+
+        .io-item {
+            padding: 15px;
+            border-radius: 6px;
+        }
+
+        .io-input {
+            background: #e8f5e8;
+            border-left: 4px solid #28a745;
+        }
+
+        .io-output {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+        }
+
+        .io-label {
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 8px;
+        }
+
+        .io-content {
+            font-size: 0.9rem;
+            color: #495057;
+            line-height: 1.4;
+        }
+    </style>
+</head>
+<body>
+    <button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+    
+    <div class="layout-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-section">
+                    <div class="logo-icon">🏥</div>
+                    <h1>Spitex Handbuch</h1>
+                </div>
+                <div class="sidebar-search">
+                    <input type="text" placeholder="Suche..." id="sidebar-search">
+                </div>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <div class="nav-section-title">Navigation</div>
+                    <ul class="nav-list">
+                        <li class="nav-item">
+                            <a href="#overview" class="nav-link active">
+                                <span class="nav-icon">🏠</span>
+                                Übersicht
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="#organization" class="nav-link nav-toggle" onclick="toggleSubmenu(this)">
+                                <span class="nav-icon">🏢</span>
+                                Organisation
+                            </a>
+                            <ul class="nav-submenu" style="display: none;">
+                                <li><a href="#dept-vr" class="nav-link" onclick="showDepartment('verwaltungsrat')">Verwaltungsrat</a></li>
+                                <li><a href="#dept-admin" class="nav-link" onclick="showDepartment('administration')">Administration</a></li>
+                                <li><a href="#dept-hr" class="nav-link" onclick="showDepartment('hr')">HR (Personal)</a></li>
+                                <li><a href="#dept-pflege" class="nav-link" onclick="showDepartment('pflege')">Pflege</a></li>
+                                <li><a href="#dept-finanzen" class="nav-link" onclick="showDepartment('finanzen')">Finanzen</a></li>
+                                <li><a href="#dept-marketing" class="nav-link" onclick="showDepartment('marketing')">Marketing</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item">
+                            <a href="#processes" class="nav-link nav-toggle" onclick="toggleSubmenu(this)">
+                                <span class="nav-icon">⚙️</span>
+                                Prozesse
+                            </a>
+                            <ul class="nav-submenu" style="display: none;">
+                                <li><a href="#process-approved" class="nav-link" onclick="showProcesses('approved')">Genehmigte</a></li>
+                                <li><a href="#process-draft" class="nav-link" onclick="showProcesses('draft')">Entwürfe</a></li>
+                                <li><a href="#process-review" class="nav-link" onclick="showProcesses('review')">In Prüfung</a></li>
+                                <li><a href="#process-all" class="nav-link" onclick="showProcesses('all')">Alle Prozesse</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="nav-section">
+                    <div class="nav-section-title">Prozesse</div>
+                    <ul class="nav-list">
+                        <li class="nav-item">
+                            <a href="hygiene.html" class="nav-link">
+                                <span class="nav-icon">🧼</span>
+                                P-001 Hygiene
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="eintritt.html" class="nav-link">
+                                <span class="nav-icon">👤</span>
+                                P-002 Eintritt
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="stunden-kuerzung.html" class="nav-link">
+                                <span class="nav-icon">⏰</span>
+                                P-006 Stundenkürzung
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="pflegeplanung.html" class="nav-link">
+                                <span class="nav-icon">📋</span>
+                                P-007 Pflegeplanung
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="nav-section">
+                    <div class="nav-section-title">Tools</div>
+                    <ul class="nav-list">
+                        <li class="nav-item">
+                            <a href="#help" class="nav-link">
+                                <span class="nav-icon">❓</span>
+                                Hilfe
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="#settings" class="nav-link">
+                                <span class="nav-icon">⚙️</span>
+                                Einstellungen
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="content-header">
+                <nav class="breadcrumb">
+                    <li><a href="#home">Home</a></li>
+                    <li>Organisationshandbuch</li>
+                </nav>
+                <h1 class="page-title" id="page-title">Organisations Handbuch</h1>
+            </header>
+            
+            <div class="content-body">
+                <!-- Overview Content -->
+                <div id="overview-content" class="view-content">
+                    <div class="content-section">
+                        <h2 class="section-title">
+                            <span class="section-icon">🏢</span>
+                            Organisationsstruktur
+                        </h2>
+                        <p>Wählen Sie eine Abteilung aus der Sidebar oder klicken Sie auf eine Abteilungskarte für Details:</p>
+                        
+                        <div class="dept-grid">
+                            <div class="dept-card" onclick="showDepartment('verwaltungsrat')">
+                                <div class="dept-header">
+                                    <div class="dept-icon">👔</div>
+                                    <h3 class="dept-title">Verwaltungsrat</h3>
+                                </div>
+                                <div class="dept-meta">Strategische Entscheidungen und langfristige Planung</div>
+                                <div class="dept-stats">
+                                    <span>5 Mitglieder</span>
+                                    <span>3 Standorte</span>
+                                </div>
+                            </div>
+
+                            <div class="dept-card" onclick="showDepartment('administration')">
+                                <div class="dept-header">
+                                    <div class="dept-icon">📋</div>
+                                    <h3 class="dept-title">Administration</h3>
+                                </div>
+                                <div class="dept-meta">Verwaltung, Koordination und operative Abläufe</div>
+                                <div class="dept-stats">
+                                    <span>5 Mitarbeiter</span>
+                                    <span>2 Standorte</span>
+                                </div>
+                            </div>
+
+                            <div class="dept-card" onclick="showDepartment('hr')">
+                                <div class="dept-header">
+                                    <div class="dept-icon">👥</div>
+                                    <h3 class="dept-title">HR (Personal)</h3>
+                                </div>
+                                <div class="dept-meta">Personalwesen, Mitarbeiterbetreuung und Entwicklung</div>
+                                <div class="dept-stats">
+                                    <span>3 Mitarbeiter</span>
+                                    <span>1 Standort</span>
+                                </div>
+                            </div>
+
+                            <div class="dept-card" onclick="showDepartment('pflege')">
+                                <div class="dept-header">
+                                    <div class="dept-icon">🏥</div>
+                                    <h3 class="dept-title">Pflege</h3>
+                                </div>
+                                <div class="dept-meta">Direkte Patientenbetreuung in 9 Kantonen</div>
+                                <div class="dept-stats">
+                                    <span>90+ Mitarbeiter</span>
+                                    <span>9 Kantone</span>
+                                </div>
+                            </div>
+
+                            <div class="dept-card" onclick="showDepartment('finanzen')">
+                                <div class="dept-header">
+                                    <div class="dept-icon">💰</div>
+                                    <h3 class="dept-title">Finanzen</h3>
+                                </div>
+                                <div class="dept-meta">Buchhaltung, Finanzmanagement und Controlling</div>
+                                <div class="dept-stats">
+                                    <span>4 Mitarbeiter</span>
+                                    <span>1 Standort</span>
+                                </div>
+                            </div>
+
+                            <div class="dept-card" onclick="showDepartment('marketing')">
+                                <div class="dept-header">
+                                    <div class="dept-icon">📢</div>
+                                    <h3 class="dept-title">Marketing</h3>
+                                </div>
+                                <div class="dept-meta">Kundengewinnung und -bindung</div>
+                                <div class="dept-stats">
+                                    <span>4 Mitarbeiter</span>
+                                    <span>Remote</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="content-section">
+                        <h2 class="section-title">
+                            <span class="section-icon">⚙️</span>
+                            Prozess-Matrix
+                        </h2>
+                        
+                        <div class="filter-bar">
+                            <div class="filter-title">Filter nach Status:</div>
+                            <div class="filter-options">
+                                <button class="filter-btn active" onclick="filterProcesses('all')">Alle</button>
+                                <button class="filter-btn" onclick="filterProcesses('approved')">Genehmigt</button>
+                                <button class="filter-btn" onclick="filterProcesses('draft')">Entwurf</button>
+                                <button class="filter-btn" onclick="filterProcesses('review')">Prüfung</button>
+                            </div>
+                        </div>
+
+                        <div class="process-list" id="process-list">
+                            <div class="process-item" data-status="approved">
+                                <div class="process-header">
+                                    <span class="process-number">P-001</span>
+                                    <span class="status-badge approved">✓ Genehmigt</span>
+                                </div>
+                                <h4 class="process-title"><a href="hygiene.html">Hygiene und Infektionsprävention</a></h4>
+                                <p class="process-description">Hygienische Standards zur Infektionsprävention in der Patientenbetreuung.</p>
+                            </div>
+
+                            <div class="process-item" data-status="approved">
+                                <div class="process-header">
+                                    <span class="process-number">P-002</span>
+                                    <span class="status-badge approved">✓ Genehmigt</span>
+                                </div>
+                                <h4 class="process-title"><a href="eintritt.html">Mitarbeitereintritt</a></h4>
+                                <p class="process-description">Einstellung neuer Mitarbeiter mit rechtlicher Compliance.</p>
+                            </div>
+
+                            <div class="process-item" data-status="approved">
+                                <div class="process-header">
+                                    <span class="process-number">P-006</span>
+                                    <span class="status-badge approved">✓ Genehmigt</span>
+                                </div>
+                                <h4 class="process-title"><a href="stunden-kuerzung.html">Stundenkürzung durch KK</a></h4>
+                                <p class="process-description">Handhabung von Pflegestunden-Kürzungen durch Krankenkassen.</p>
+                            </div>
+
+                            <div class="process-item" data-status="approved">
+                                <div class="process-header">
+                                    <span class="process-number">P-007</span>
+                                    <span class="status-badge approved">✓ Genehmigt</span>
+                                </div>
+                                <h4 class="process-title"><a href="pflegeplanung.html">Pflegeplanung</a></h4>
+                                <p class="process-description">Systematische Pflegeplanung durch Assessment und Maßnahmenplanung.</p>
+                            </div>
+
+                            <div class="process-item" data-status="draft">
+                                <div class="process-header">
+                                    <span class="process-number">P-003</span>
+                                    <span class="status-badge draft">⚠ Entwurf</span>
+                                </div>
+                                <h4 class="process-title">Patientenaufnahme</h4>
+                                <p class="process-description">Prozess von Kontaktaufnahme bis Pflegeplanung.</p>
+                            </div>
+
+                            <div class="process-item" data-status="review">
+                                <div class="process-header">
+                                    <span class="process-number">P-004</span>
+                                    <span class="status-badge review">⏳ Prüfung</span>
+                                </div>
+                                <h4 class="process-title">Medikamentenmanagement</h4>
+                                <p class="process-description">Sichere Handhabung, Lagerung und Verabreichung von Medikamenten.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Department Details Panel -->
+                <div id="department-details" class="details-panel">
+                    <div id="dept-content">
+                        <!-- Dynamic content will be loaded here -->
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // Sidebar Management
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            sidebar.classList.toggle('collapsed');
+        }
+
+        function toggleSubmenu(element) {
+            const submenu = element.nextElementSibling;
+            const isExpanded = element.classList.contains('expanded');
+            
+            if (isExpanded) {
+                submenu.style.display = 'none';
+                element.classList.remove('expanded');
+            } else {
+                submenu.style.display = 'block';
+                element.classList.add('expanded');
+            }
+        }
+
+        // Department Management
+        function showDepartment(deptName) {
+            const departments = {
+                'verwaltungsrat': {
+                    title: 'Verwaltungsrat',
+                    icon: '👔',
+                    description: 'Strategische Entscheidungen und langfristige Planung',
+                    people: [
+                        { role: 'VR Präsident (Luzern)', name: 'Dr. Max Muster' },
+                        { role: 'VR Vizepräsidentin (Luzern)', name: 'Dr. Anna Beispiel' },
+                        { role: 'VR Mitglied (Zürich)', name: 'lic. Peter Schmidt' },
+                        { role: 'VR Mitglied (Aadorf)', name: 'Maria Müller' },
+                        { role: 'VR Mitglied (Aadorf)', name: 'Thomas Weber' }
+                    ],
+                    input: 'Marktanalysen, Qualitätskennzahlen, Mitarbeiterfeedback',
+                    output: 'Strategische Ziele, Budgetvorgaben, Qualitätsstandards'
+                },
+                'administration': {
+                    title: 'Administration',
+                    icon: '📋',
+                    description: 'Verwaltung, Koordination und operative Abläufe',
+                    people: [
+                        { role: 'Administration Lead (Zürich)', name: 'Sarah Johnson' },
+                        { role: 'Berufsbildnerin (Luzern)', name: 'Andrea Keller' },
+                        { role: 'Lernende (Luzern)', name: 'Lisa Meyer' },
+                        { role: 'Lernende (Luzern)', name: 'Marco Bauer' },
+                        { role: 'Lernende (Luzern)', name: 'Nina Steiner' }
+                    ],
+                    input: 'Strategievorgaben, Meldungen, Dokumentationsanfragen',
+                    output: 'Koordinierte Abläufe, Dokumentation, Compliance-Reports'
+                },
+                'hr': {
+                    title: 'HR (Personal)',
+                    icon: '👥',
+                    description: 'Personalwesen, Mitarbeiterbetreuung und Entwicklung',
+                    people: [
+                        { role: 'HR Lead (Luzern)', name: 'Michael Zimmerman' },
+                        { role: 'Berufsbildnerin (Luzern)', name: 'Andrea Keller' },
+                        { role: 'HR Mitarbeiter (Luzern)', name: 'Julia Fischer' }
+                    ],
+                    input: 'Personalbedarf, Bewerbungen, Schulungsanfragen',
+                    output: 'Qualifizierte Mitarbeiter, Schulungspläne, Personalakten'
+                },
+                'pflege': {
+                    title: 'Pflege',
+                    icon: '🏥',
+                    description: 'Direkte Patientenbetreuung und medizinische Versorgung in 9 Kantonen',
+                    people: [
+                        { role: 'PDL Teams', name: 'Je 1 PDL und 1 Stv. PDL pro Kanton' },
+                        { role: 'Pflegefachpersonen', name: 'Je 5 Dipl. Pflegefachpersonen pro Kanton' }
+                    ],
+                    input: 'Pflegeanweisungen, Hygienestandards, Patientendaten',
+                    output: 'Qualitätspflege, Dokumentation, Hygienemaßnahmen'
+                },
+                'finanzen': {
+                    title: 'Finanzen',
+                    icon: '💰',
+                    description: 'Buchhaltung, Finanzmanagement und Controlling',
+                    people: [
+                        { role: 'Finanzen Lead (Aadorf)', name: 'Robert Meier' },
+                        { role: 'Finanzmitarbeiter (Aadorf)', name: 'Susanne Keller' },
+                        { role: 'Finanzmitarbeiter (Aadorf)', name: 'Daniel Huber' },
+                        { role: 'Finanzmitarbeiter (Aadorf)', name: 'Carmen Steiner' }
+                    ],
+                    input: 'Budgetvorgaben, Kostenstellen, Lohndaten',
+                    output: 'Kostenanalysen, Lohnabrechnungen, Budgetberichte'
+                },
+                'marketing': {
+                    title: 'Marketing & Akquisition',
+                    icon: '📢',
+                    description: 'Kundengewinnung und -bindung',
+                    people: [
+                        { role: 'Marketing Lead', name: 'Laura Weber' },
+                        { role: 'Marketing Mitarbeiter', name: 'Tim Bauer' },
+                        { role: 'Marketing Mitarbeiter', name: 'Nina Hofmann' },
+                        { role: 'Marketing Mitarbeiter', name: 'Alex Zimmermann' }
+                    ],
+                    input: 'Qualitätsstandards, Kundenanfragen, Marktdaten',
+                    output: 'Marketingmaterial, Kundenkommunikation, Bewerberpool'
+                }
+            };
+
+            const dept = departments[deptName];
+            if (!dept) return;
+
+            const content = `
+                <h2 class="section-title">
+                    <span class="section-icon">${dept.icon}</span>
+                    ${dept.title}
+                </h2>
+                <p>${dept.description}</p>
+                
+                <h3 style="margin: 20px 0 15px 0; color: #2c3e50;">Team</h3>
+                <div class="person-list">
+                    ${dept.people.map(person => `
+                        <div class="person-item">
+                            <div class="person-role">${person.role}</div>
+                            <div class="person-name">${person.name}</div>
+                        </div>
+                    `).join('')}
+                </div>
+                
+                <div class="io-section">
+                    <h3 style="margin-bottom: 15px; color: #2c3e50;">Input/Output</h3>
+                    <div class="io-grid">
+                        <div class="io-item io-input">
+                            <div class="io-label">Input</div>
+                            <div class="io-content">${dept.input}</div>
+                        </div>
+                        <div class="io-item io-output">
+                            <div class="io-label">Output</div>
+                            <div class="io-content">${dept.output}</div>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('dept-content').innerHTML = content;
+            document.getElementById('department-details').classList.add('active');
+            document.getElementById('page-title').textContent = dept.title;
+            
+            // Update breadcrumb
+            const breadcrumb = document.querySelector('.breadcrumb');
+            breadcrumb.innerHTML = `
+                <li><a href="#home" onclick="showOverview()">Home</a></li>
+                <li><a href="#organization">Organisation</a></li>
+                <li>${dept.title}</li>
+            `;
+
+            // Hide overview content
+            document.getElementById('overview-content').style.display = 'none';
+        }
+
+        function showOverview() {
+            document.getElementById('overview-content').style.display = 'block';
+            document.getElementById('department-details').classList.remove('active');
+            document.getElementById('page-title').textContent = 'Organisations Handbuch';
+            
+            // Reset breadcrumb
+            const breadcrumb = document.querySelector('.breadcrumb');
+            breadcrumb.innerHTML = `
+                <li><a href="#home">Home</a></li>
+                <li>Organisationshandbuch</li>
+            `;
+        }
+
+        // Process Filtering
+        function filterProcesses(status) {
+            const processes = document.querySelectorAll('.process-item');
+            const buttons = document.querySelectorAll('.filter-btn');
+            
+            // Update active button
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            // Filter processes
+            processes.forEach(process => {
+                if (status === 'all' || process.dataset.status === status) {
+                    process.style.display = 'block';
+                } else {
+                    process.style.display = 'none';
+                }
+            });
+        }
+
+        function showProcesses(status) {
+            showOverview();
+            setTimeout(() => filterProcesses(status), 100);
+        }
+
+        // Search Functionality
+        document.getElementById('sidebar-search').addEventListener('input', function(e) {
+            const searchTerm = e.target.value.toLowerCase();
+            const navLinks = document.querySelectorAll('.nav-link');
+            const processes = document.querySelectorAll('.process-item');
+            
+            // Filter navigation links
+            navLinks.forEach(link => {
+                const text = link.textContent.toLowerCase();
+                const listItem = link.closest('.nav-item');
+                if (text.includes(searchTerm) || searchTerm === '') {
+                    listItem.style.display = 'block';
+                } else {
+                    listItem.style.display = 'none';
+                }
+            });
+            
+            // Filter processes
+            processes.forEach(process => {
+                const text = process.textContent.toLowerCase();
+                if (text.includes(searchTerm) || searchTerm === '') {
+                    process.style.display = 'block';
+                } else {
+                    process.style.display = 'none';
+                }
+            });
+        });
+
+        // Navigation Link Management
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                if (!this.classList.contains('nav-toggle')) {
+                    // Remove active class from all links
+                    document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+                    // Add active class to clicked link
+                    this.classList.add('active');
+                }
+            });
+        });
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            // Expand organization submenu by default
+            const orgToggle = document.querySelector('.nav-toggle');
+            if (orgToggle) {
+                toggleSubmenu(orgToggle);
+            }
+        });
+    </script>
+</body>
+</html>

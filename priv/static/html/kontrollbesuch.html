@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spitex-Handbuch Bemeda: Kontrollbesuch vor Ort</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10.6.1/dist/mermaid.min.js"></script>
+    <script>
+        mermaid.initialize({ 
+            startOnLoad: true,
+            theme: 'default',
+            flowchart: {
+                useMaxWidth: true,
+                htmlLabels: true
+            },
+            sequence: {
+                diagramMarginX: 50,
+                diagramMarginY: 10,
+                actorMargin: 50,
+                width: 150,
+                height: 65,
+                boxMargin: 10,
+                boxTextMargin: 5,
+                noteMargin: 10,
+                messageMargin: 35,
+                mirrorActors: true,
+                bottomMarginAdj: 1,
+                useMaxWidth: true,
+                rightAngles: false,
+                showSequenceNumbers: false
+            }
+        });
+    </script>
+</head>
+<body>
+    <div class="dashboard">
+    <header class="header">
+        <h1><i class="fas fa-hospital"></i> Spitex Bemeda Handbuch</h1>
+        <div class="view-toggles">
+            <button class="view-btn" onclick="window.location.href='index.html'"><i class="fas fa-building"></i> Abteilungen</button>
+            <button class="view-btn active"><i class="fas fa-cogs"></i> Prozesse</button>
+            <button class="view-btn" onclick="window.location.href='index.html'"><i class="fas fa-table"></i> Tabelle</button>
+            <button class="view-btn" onclick="window.location.href='index.html'"><i class="fas fa-sitemap"></i> Hierarchie</button>
+            <a href="index2.html" class="view-btn" style="text-decoration: none;"><i class="fas fa-history"></i> Vorherige Version</a>
+        </div>
+    </header>
+
+    <div class="filters">
+        <select id="deptFilter">
+            <option value="all">Alle Abteilungen</option>
+            <option value="verwaltungsrat">Verwaltungsrat</option>
+            <option value="administration">Administration</option>
+            <option value="hr">HR (Personal)</option>
+            <option value="pflege">Pflege</option>
+            <option value="finanzen">Finanzen</option>
+            <option value="marketing">Marketing</option>
+        </select>
+        <select id="statusFilter">
+            <option value="all">Alle Status</option>
+            <option value="active">Aktiv</option>
+            <option value="planning">Planung</option>
+            <option value="review">Prüfung</option>
+            
+        </select>
+        <input type="text" id="searchInput" placeholder="Suche in Abteilungen und Prozessen...">
+    </div>
+
+    <main>
+        <section id="overview" class="content-section">
+            <h3>Gesamtsicht</h3>
+            <p>Dieser Prozess regelt Kontrollbesuche vor Ort für SRK-Kurse/Pflegehelfer, inklusive Fragen zu Fortschritt, Zertifikaten und Inhalten. Basierend auf Sicherheitsstandards (z. B. aus bfu.ch).</p>
+            
+            <div class="info-box">
+                <h4>Wartezeiten & Abhängigkeiten</h4>
+                <ul>
+                    <li><strong>Wartezeiten:</strong> 1-2 Wochen für Termin</li>
+                    <li><strong>Abhängigkeiten:</strong> Warten auf Mitarbeiterfeedback</li>
+                    <li><strong>Blockierungen:</strong> Blockiert Schulungen</li>
+                </ul>
+            </div>
+
+            <div class="diagram-container">
+                <h4>Swimlane-Diagramm (Gesamtsicht)</h4>
+                <div class="mermaid">
+flowchart TD
+    subgraph "Strategisch"
+        S1[Überwache Kontrollstandards]
+    end
+    subgraph "Administration"
+        A1[Koordiniere Besuche] --> A2[Protokolliere Fragen]
+    end
+    subgraph "HR"
+        H1[Schule zu Kontrollen]
+    end
+    subgraph "Pflege"
+        P1[Durchführe Besuch] --> P2[Überprüfe Fortschritt]
+    end
+    subgraph "Finanzen"
+        F1[Analysiere Kosten]
+    end
+    subgraph "Marketing & Akquisition"
+        M1[Kommuniziere Kontrollen]
+    end
+    subgraph "Lernende"
+        L1[Erlerne Besuche]
+    end
+    S1 --> A1
+    A2 --> P1
+    P2 --> H1
+    A2 --> F1
+    M1 --> P2
+    L1 --> H1
+                </div>
+            </div>
+
+            <div class="diagram-container">
+                <h4>Input/Output-Diagramm (Funktionssicht)</h4>
+                <div class="mermaid">
+graph LR
+    Input1[Anmeldung/Datum] --> Process[Kontrollbesuch vor Ort]
+    Input2[Fragen/Checkliste] --> Process
+    Process --> Output1[Protokoll/Fortschritt]
+    Process --> Output2[Dokumentation]
+    Process --> Output3[Anpassungen]
+                </div>
+            </div>
+        </section>
+    </main>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Spitex Bemeda</p>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <!-- Global Search Functionality -->
+    <script src="js/global-search.js"></script>
+</body>
+</html>

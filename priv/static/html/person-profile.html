@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mitarbeiterprofil - Spitex Bemeda</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="js/avatar-generator.js"></script>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <div class="logo-section">
+                <img src="Bemeda Slice 4.bmp" alt="Spitex Bemeda Logo" class="logo">
+                <div class="header-text">
+                    <h1>Spitex Bemeda</h1>
+                    <h2>Mitarbeiterprofil</h2>
+                </div>
+            </div>
+            <a href="index.html" style="color: #007bff; text-decoration: none; padding: 8px 16px; background: white; border: 2px solid #007bff; border-radius: 4px;">← Zurück zur Übersicht</a>
+        </div>
+    </header>
+
+    <main>
+        <section id="person-profile">
+            <div class="profile-header">
+                <div class="profile-photo">
+                    <div class="profile-avatar" id="profile-avatar">📸</div>
+                </div>
+                <div class="profile-basic-info">
+                    <h2 id="person-name">Name wird geladen...</h2>
+                    <h3 id="person-role">Position wird geladen...</h3>
+                    <p id="person-location">Standort wird geladen...</p>
+                </div>
+            </div>
+
+            <div class="profile-content">
+                <div class="profile-section">
+                    <h4>Aufgabenbereiche</h4>
+                    <ul id="person-responsibilities">
+                        <li>Aufgaben werden geladen...</li>
+                    </ul>
+                </div>
+
+                <div class="profile-section">
+                    <h4>Zuständige Prozesse</h4>
+                    <div id="person-processes">
+                        <p>Prozesse werden geladen...</p>
+                    </div>
+                </div>
+
+                <div class="profile-section">
+                    <h4>Kontaktinformationen</h4>
+                    <div id="person-contact">
+                        <p>Kontaktdaten werden geladen...</p>
+                    </div>
+                </div>
+
+                <div class="profile-section">
+                    <h4>Qualifikationen & Zertifikate</h4>
+                    <div id="person-qualifications">
+                        <p>Qualifikationen werden geladen...</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Spitex Bemeda</p>
+    </footer>
+
+    <script>
+        // Get person ID from URL parameters
+        const urlParams = new URLSearchParams(window.location.search);
+        const personId = urlParams.get('id');
+
+        // Person data (in a real application, this would come from a database)
+        const personData = {
+            'vr-president': {
+                name: 'Dr. Max Muster',
+                role: 'VR Präsident',
+                location: 'Luzern',
+                responsibilities: [
+                    'Strategische Führung des Verwaltungsrats',
+                    'Überwachung der Geschäftsführung',
+                    'Stakeholder-Management',
+                    'Compliance und Governance'
+                ],
+                processes: [
+                    { name: 'Strategische Planung', link: 'hygiene.html?view=strategisch' },
+                    { name: 'Qualitätsmanagement', link: 'pflegeplanung.html?view=strategisch' },
+                    { name: 'Risikomanagement', link: 'ablauf-verordnung.html?view=strategisch' }
+                ],
+                contact: {
+                    email: 'max.muster@spitex-bemeda.ch',
+                    phone: '+41 41 123 45 67',
+                    office: 'Hauptsitz Luzern'
+                },
+                qualifications: [
+                    'Dr. med., Universität Zürich',
+                    'MBA Healthcare Management',
+                    'Zertifikat Verwaltungsrat (Swiss Board School)'
+                ]
+            },
+            'admin-lead-zh': {
+                name: 'Sarah Johnson',
+                role: 'Administration Lead',
+                location: 'Zürich',
+                responsibilities: [
+                    'Leitung des Administrationsteams',
+                    'Prozessoptimierung und -überwachung',
+                    'Koordination mit allen Abteilungen',
+                    'Compliance-Sicherstellung'
+                ],
+                processes: [
+                    { name: 'Ablauf Verordnung', link: 'ablauf-verordnung.html?view=administration' },
+                    { name: 'Klienten im Verua erfassen', link: 'klienten-verua.html?view=administration' },
+                    { name: 'Mitarbeitereintritt', link: 'eintritt.html?view=administration' }
+                ],
+                contact: {
+                    email: 'sarah.johnson@spitex-bemeda.ch',
+                    phone: '+41 44 123 45 67',
+                    office: 'Standort Zürich'
+                },
+                qualifications: [
+                    'MAS Health Service Management',
+                    'Dipl. Betriebswirtschafterin FH',
+                    'Zertifikat Lean Management'
+                ]
+            },
+            'berufsbildnerin-lz': {
+                name: 'Andrea Keller',
+                role: 'Berufsbildnerin (20% Admin | 80% HR)',
+                location: 'Luzern',
+                responsibilities: [
+                    'Ausbildung und Betreuung der Lernenden',
+                    'Koordination zwischen Administration und HR',
+                    'Entwicklung von Ausbildungsplänen',
+                    'Qualitätssicherung in der Ausbildung'
+                ],
+                processes: [
+                    { name: 'Unterlagen nach Eintritt', link: 'unterlagen-eintritt.html?view=hr' },
+                    { name: 'Kontrollbesuch vor Ort', link: 'kontrollbesuch.html?view=hr' },
+                    { name: 'Mitarbeitereintritt', link: 'eintritt.html?view=hr' }
+                ],
+                contact: {
+                    email: 'andrea.keller@spitex-bemeda.ch',
+                    phone: '+41 41 789 01 23',
+                    office: 'Standort Luzern'
+                },
+                qualifications: [
+                    'Dipl. Pflegefachfrau HF',
+                    'CAS Berufsbildnerin',
+                    'Zertifikat Praxisausbildung'
+                ]
+            }
+        };
+
+        // Load person data
+        if (personId && personData[personId]) {
+            const person = personData[personId];
+            
+            document.getElementById('person-name').textContent = person.name;
+            document.getElementById('person-role').textContent = person.role;
+            document.getElementById('person-location').textContent = `Standort: ${person.location}`;
+            
+            // Generate and set avatar
+            const nameParts = person.name.split(' ');
+            let initials = '';
+            if (nameParts.length >= 2) {
+                initials = nameParts[0].charAt(0) + nameParts[nameParts.length - 1].charAt(0);
+            } else if (nameParts.length === 1) {
+                initials = nameParts[0].charAt(0) + nameParts[0].charAt(1);
+            }
+            document.getElementById('profile-avatar').textContent = initials.toUpperCase();
+            
+            // Load responsibilities
+            const responsibilitiesList = document.getElementById('person-responsibilities');
+            responsibilitiesList.innerHTML = '';
+            person.responsibilities.forEach(resp => {
+                const li = document.createElement('li');
+                li.textContent = resp;
+                responsibilitiesList.appendChild(li);
+            });
+            
+            // Load processes
+            const processesDiv = document.getElementById('person-processes');
+            processesDiv.innerHTML = '';
+            person.processes.forEach(process => {
+                const link = document.createElement('a');
+                link.href = process.link;
+                link.textContent = process.name;
+                link.className = 'process-link';
+                link.style.display = 'block';
+                link.style.margin = '5px 0';
+                link.style.color = '#007bff';
+                link.style.textDecoration = 'none';
+                link.style.padding = '8px 12px';
+                link.style.border = '1px solid #007bff';
+                link.style.borderRadius = '4px';
+                link.style.transition = 'all 0.3s';
+                link.onmouseover = function() { this.style.background = '#007bff'; this.style.color = 'white'; };
+                link.onmouseout = function() { this.style.background = 'transparent'; this.style.color = '#007bff'; };
+                processesDiv.appendChild(link);
+            });
+            
+            // Load contact
+            const contactDiv = document.getElementById('person-contact');
+            contactDiv.innerHTML = `
+                <p><strong>Email:</strong> <a href="mailto:${person.contact.email}">${person.contact.email}</a></p>
+                <p><strong>Telefon:</strong> <a href="tel:${person.contact.phone}">${person.contact.phone}</a></p>
+                <p><strong>Büro:</strong> ${person.contact.office}</p>
+            `;
+            
+            // Load qualifications
+            const qualificationsDiv = document.getElementById('person-qualifications');
+            qualificationsDiv.innerHTML = '';
+            const ul = document.createElement('ul');
+            person.qualifications.forEach(qual => {
+                const li = document.createElement('li');
+                li.textContent = qual;
+                ul.appendChild(li);
+            });
+            qualificationsDiv.appendChild(ul);
+            
+        } else {
+            document.getElementById('person-name').textContent = 'Person nicht gefunden';
+            document.getElementById('person-role').textContent = 'Unbekannte Position';
+            document.getElementById('person-location').textContent = 'Unbekannter Standort';
+        }
+    </script>
+
+    <style>
+        .profile-header {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+
+        .profile-photo {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .profile-avatar {
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(135deg, #007bff, #0056b3);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2.5em;
+            font-weight: bold;
+            box-shadow: 0 8px 24px rgba(0,123,255,0.3);
+        }
+
+        .profile-basic-info h2 {
+            margin: 0 0 10px 0;
+            color: #007bff;
+        }
+
+        .profile-basic-info h3 {
+            margin: 0 0 10px 0;
+            color: #666;
+            font-weight: normal;
+        }
+
+        .profile-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .profile-section {
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            border: 1px solid #dee2e6;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .profile-section h4 {
+            margin: 0 0 20px 0;
+            color: #007bff;
+            border-bottom: 2px solid #007bff;
+            padding-bottom: 10px;
+        }
+
+        .profile-section ul {
+            padding-left: 20px;
+        }
+
+        .profile-section li {
+            margin: 8px 0;
+        }
+
+        .profile-section a {
+            color: #007bff;
+            text-decoration: none;
+        }
+
+        .profile-section a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 768px) {
+            .profile-header {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .profile-content {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</body>
+</html>

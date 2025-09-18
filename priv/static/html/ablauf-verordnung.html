@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spitex-Handbuch Bemeda: Ablauf Verordnung</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10.6.1/dist/mermaid.min.js"></script>
+    <script>
+        mermaid.initialize({ 
+            startOnLoad: true,
+            theme: 'default',
+            flowchart: {
+                useMaxWidth: true,
+                htmlLabels: true
+            },
+            sequence: {
+                diagramMarginX: 50,
+                diagramMarginY: 10,
+                actorMargin: 50,
+                width: 150,
+                height: 65,
+                boxMargin: 10,
+                boxTextMargin: 5,
+                noteMargin: 10,
+                messageMargin: 35,
+                mirrorActors: true,
+                bottomMarginAdj: 1,
+                useMaxWidth: true,
+                rightAngles: false,
+                showSequenceNumbers: false
+            }
+        });
+    </script>
+</head>
+<body>
+    <div class="dashboard">
+        <header class="header">
+            <h1><i class="fas fa-hospital"></i> Spitex Bemeda Handbuch</h1>
+            <div class="view-toggles">
+                <button class="view-btn" onclick="window.location.href='index.html'"><i class="fas fa-building"></i> Abteilungen</button>
+                <button class="view-btn active"><i class="fas fa-cogs"></i> Prozesse</button>
+                <button class="view-btn" onclick="window.location.href='index.html'"><i class="fas fa-table"></i> Tabelle</button>
+                <button class="view-btn" onclick="window.location.href='index.html'"><i class="fas fa-sitemap"></i> Hierarchie</button>
+                <a href="index2.html" class="view-btn" style="text-decoration: none;"><i class="fas fa-history"></i> Vorherige Version</a>
+            </div>
+        </header>
+
+        <div class="filters">
+            <select id="deptFilter">
+                <option value="all">Alle Abteilungen</option>
+                <option value="verwaltungsrat">Verwaltungsrat</option>
+                <option value="administration">Administration</option>
+                <option value="hr">HR (Personal)</option>
+                <option value="pflege">Pflege</option>
+                <option value="finanzen">Finanzen</option>
+                <option value="marketing">Marketing</option>
+            </select>
+            <select id="statusFilter">
+                <option value="all">Alle Status</option>
+                <option value="active">Aktiv</option>
+                <option value="planning">Planung</option>
+                <option value="review">Prüfung</option>
+            </select>
+            <input type="text" id="searchInput" placeholder="Suche in Abteilungen und Prozessen...">
+        </div>
+
+    <main>
+        <section id="overview" class="content-section">
+            <h3>Gesamtsicht</h3>
+            <p>Dieser Prozess regelt den Ablauf der Spitex-Verordnung (SVO), von der Bestätigung bis zur Umsetzung, inklusive Bedarfsabklärung (interRAI HC), Stundenausrechnen, Pflegeplanung und Evaluation. Er stellt Einhaltung von KLV und interRAI-Standards sicher.</p>
+            
+            <div class="info-box">
+                <h4>Wartezeiten & Abhängigkeiten</h4>
+                <ul>
+                    <li><strong>Wartezeiten:</strong> Typisch 1-7 Tage für HA-Unterschrift</li>
+                    <li><strong>Abhängigkeiten:</strong> Warten auf Bedarfsabklärung (RAI-HC) oder Eintritt</li>
+                    <li><strong>Blockierungen:</strong> Verua-Updates blockieren Pflege</li>
+                </ul>
+            </div>
+
+            <h4>Input/Output-Mapping zwischen Abteilungen</h4>
+            <div class="mapping-grid">
+                <div class="mapping-item">
+                    <strong>Strategisch → Administration:</strong> Strategische Vorgaben zu Verordnungsstandards (Input); Compliance-Berichte (Output)
+                </div>
+                <div class="mapping-item">
+                    <strong>Administration → Finanzen:</strong> Dokumentierte Verordnungen für Rechnungsprüfung (Input); Budgetanpassungen (Output)
+                </div>
+                <div class="mapping-item">
+                    <strong>HR → Pflege:</strong> Schulungspläne zu Verordnungsprozessen (Input); Qualifizierte Pflegekräfte (Output)
+                </div>
+                <div class="mapping-item">
+                    <strong>Pflege → Administration:</strong> Aktualisierte Verordnungen und RAI-Daten (Input); Patientendaten (Output)
+                </div>
+                <div class="mapping-item">
+                    <strong>Finanzen → Strategisch:</strong> Kostenanalysen von Verordnungen (Input); Budgetberichte (Output)
+                </div>
+                <div class="mapping-item">
+                    <strong>Marketing & Akquisition → Pflege:</strong> Kundenfeedback zu Verordnungen (Input); Akquisitionsmaterialien (Output)
+                </div>
+                <div class="mapping-item">
+                    <strong>Lernende → HR:</strong> Lernberichte zu Verordnungsabläufen (Input); Zertifikate (Output)
+                </div>
+            </div>
+
+            <h4>Funktionale Abhängigkeiten und Wartezeiten</h4>
+            <div class="dependencies-box">
+                <div class="wait-for">
+                    <h5>Warten auf:</h5>
+                    <ul>
+                        <li>HA-Unterschrift (extern, 1-7 Tage)</li>
+                        <li>interRAI HC-Daten (intern, 1-4 Tage)</li>
+                    </ul>
+                </div>
+                <div class="blocks">
+                    <h5>Blockiert:</h5>
+                    <ul>
+                        <li>Nachgelagerte Prozesse wie Pflegeimplementation</li>
+                        <li>Rechnungsstellung</li>
+                    </ul>
+                </div>
+                <div class="dependencies">
+                    <h5>Abhängigkeiten:</h5>
+                    <ul>
+                        <li>Verordnung muss mit Bedarfsabklärung übereinstimmen</li>
+                        <li>Updates in Verua blockieren alle Abteilungen</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="departments" class="content-section">
+            <h3>Aufklappbare Organisationsstruktur</h3>
+            
+            <details class="department" data-dept="strategisch">
+                <summary>▶ Strategisch</summary>
+                <div class="dept-content">
+                    <p><strong>Funktion:</strong> Überwachung des Verordnungsablaufs im Kontext strategischer Qualitätsziele.</p>
+                    <p><strong>Zugehörige Prozesse:</strong> 
+                        <a href="#gesamt" onclick="changeView('gesamt')">Link zu Gesamtsicht</a>, 
+                        <a href="#strategisch" onclick="changeView('strategisch')">Link zu Abteilungssicht</a>
+                    </p>
+                    <div class="io-section">
+                        <div class="input-section">
+                            <h5>Input:</h5>
+                            <ul>
+                                <li>Marktanalysen</li>
+                                <li>Qualitätskennzahlen</li>
+                                <li>Mitarbeiterfeedback</li>
+                            </ul>
+                        </div>
+                        <div class="output-section">
+                            <h5>Output:</h5>
+                            <ul>
+                                <li>Strategische Ziele</li>
+                                <li>Budgetvorgaben</li>
+                                <li>Qualitätsstandards</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </details>
+
+            <details class="department" data-dept="administration">
+                <summary>▶ Administration</summary>
+                <div class="dept-content">
+                    <p><strong>Funktion:</strong> Koordination der Dokumentation und Systemupdates für Verordnungen.</p>
+                    <p><strong>Zugehörige Prozesse:</strong> 
+                        <a href="#gesamt" onclick="changeView('gesamt')">Link zu Gesamtsicht</a>, 
+                        <a href="#administration" onclick="changeView('administration')">Link zu Abteilungssicht</a>
+                    </p>
+                    <div class="io-section">
+                        <div class="input-section">
+                            <h5>Input:</h5>
+                            <ul>
+                                <li>Strategievorgaben</li>
+                                <li>Meldungen</li>
+                                <li>Dokumentationsanfragen</li>
+                            </ul>
+                        </div>
+                        <div class="output-section">
+                            <h5>Output:</h5>
+                            <ul>
+                                <li>Koordinierte Abläufe</li>
+                                <li>Dokumentation</li>
+                                <li>Compliance-Reports</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </details>
+
+            <details class="department" data-dept="hr">
+                <summary>▶ HR</summary>
+                <div class="dept-content">
+                    <p><strong>Funktion:</strong> Schulung und Personaleinsatz für Verordnungsprozesse.</p>
+                    <p><strong>Zugehörige Prozesse:</strong> 
+                        <a href="#gesamt" onclick="changeView('gesamt')">Link zu Gesamtsicht</a>, 
+                        <a href="#hr" onclick="changeView('hr')">Link zu Abteilungssicht</a>
+                    </p>
+                    <div class="io-section">
+                        <div class="input-section">
+                            <h5>Input:</h5>
+                            <ul>
+                                <li>Personalbedarf</li>
+                                <li>Bewerbungen</li>
+                                <li>Schulungsanfragen</li>
+                            </ul>
+                        </div>
+                        <div class="output-section">
+                            <h5>Output:</h5>
+                            <ul>
+                                <li>Qualifizierte Mitarbeiter</li>
+                                <li>Schulungspläne</li>
+                                <li>Personalakten</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </details>
+
+            <details class="department" data-dept="pflege">
+                <summary>▶ Pflege</summary>
+                <div class="dept-content">
+                    <p><strong>Funktion:</strong> Erstellung und Umsetzung von Verordnungen basierend auf Bedarfsabklärung.</p>
+                    <p><strong>Zugehörige Prozesse:</strong> 
+                        <a href="#gesamt" onclick="changeView('gesamt')">Link zu Gesamtsicht</a>, 
+                        <a href="#pflege" onclick="changeView('pflege')">Link zu Abteilungssicht</a>
+                    </p>
+                    <div class="io-section">
+                        <div class="input-section">
+                            <h5>Input:</h5>
+                            <ul>
+                                <li>Pflegeanweisungen</li>
+                                <li>Hygienestandards</li>
+                                <li>Patientendaten</li>
+                            </ul>
+                        </div>
+                        <div class="output-section">
+                            <h5>Output:</h5>
+                            <ul>
+                                <li>Qualitätspflege</li>
+                                <li>Dokumentation</li>
+                                <li>Hygienemaßnahmen</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </details>
+
+            <details class="department" data-dept="finanzen">
+                <summary>▶ Finanzen</summary>
+                <div class="dept-content">
+                    <p><strong>Funktion:</strong> Budgetierung und Kostenanalyse für Verordnungen.</p>
+                    <p><strong>Zugehörige Prozesse:</strong> 
+                        <a href="#gesamt" onclick="changeView('gesamt')">Link zu Gesamtsicht</a>, 
+                        <a href="#finanzen" onclick="changeView('finanzen')">Link zu Abteilungssicht</a>
+                    </p>
+                    <div class="io-section">
+                        <div class="input-section">
+                            <h5>Input:</h5>
+                            <ul>
+                                <li>Budgetvorgaben</li>
+                                <li>Kostenstellen</li>
+                                <li>Lohndaten</li>
+                            </ul>
+                        </div>
+                        <div class="output-section">
+                            <h5>Output:</h5>
+                            <ul>
+                                <li>Kostenanalysen</li>
+                                <li>Lohnabrechnungen</li>
+                                <li>Budgetberichte</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </details>
+
+            <details class="department" data-dept="marketing">
+                <summary>▶ Marketing & Akquisition</summary>
+                <div class="dept-content">
+                    <p><strong>Funktion:</strong> Kommunikation von Verordnungen an Kunden.</p>
+                    <p><strong>Zugehörige Prozesse:</strong> 
+                        <a href="#gesamt" onclick="changeView('gesamt')">Link zu Gesamtsicht</a>, 
+                        <a href="#marketing" onclick="changeView('marketing')">Link zu Abteilungssicht</a>
+                    </p>
+                    <div class="io-section">
+                        <div class="input-section">
+                            <h5>Input:</h5>
+                            <ul>
+                                <li>Qualitätsstandards</li>
+                                <li>Kundenanfragen</li>
+                                <li>Marktdaten</li>
+                            </ul>
+                        </div>
+                        <div class="output-section">
+                            <h5>Output:</h5>
+                            <ul>
+                                <li>Marketingmaterial</li>
+                                <li>Kundenkommunikation</li>
+                                <li>Bewerberpool</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </details>
+
+            <details class="department" data-dept="lernende">
+                <summary>▶ Lernende</summary>
+                <div class="dept-content">
+                    <p><strong>Funktion:</strong> Ausbildung in Verordnungsabläufen.</p>
+                    <p><strong>Zugehörige Prozesse:</strong> 
+                        <a href="#gesamt" onclick="changeView('gesamt')">Link zu Gesamtsicht</a>, 
+                        <a href="#lernende" onclick="changeView('lernende')">Link zu Abteilungssicht</a>
+                    </p>
+                    <div class="io-section">
+                        <div class="input-section">
+                            <h5>Input:</h5>
+                            <ul>
+                                <li>Ausbildungspläne</li>
+                                <li>Schulungsinhalte</li>
+                                <li>Bewertungskriterien</li>
+                            </ul>
+                        </div>
+                        <div class="output-section">
+                            <h5>Output:</h5>
+                            <ul>
+                                <li>Qualifizierte Nachwuchskräfte</li>
+                                <li>Lernberichte</li>
+                                <li>Zertifikate</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </details>
+        </section>
+
+        <section id="diagrams" class="content-section">
+            <h3>Mermaid-Diagramme</h3>
+            
+            <div class="diagram-container">
+                <h4>Swimlane-Diagramm (Gesamtsicht)</h4>
+                <div class="mermaid">
+flowchart TD
+    subgraph "Strategisch"
+        S1[Überwache Verordnungsstandards]
+    end
+    subgraph "Administration"
+        A1[Bestätige Verordnung in Verua] --> A2[Koordiniere HA-Unterschrift]
+    end
+    subgraph "HR"
+        H1[Schule zu SVO-Prozessen]
+    end
+    subgraph "Pflege"
+        P1[Erstelle SVO nach RAI-HC] --> P2[Stundenausrechnen und Pflegeplanung]
+    end
+    subgraph "Finanzen"
+        F1[Analysiere Kosten von Verordnungen]
+    end
+    subgraph "Marketing & Akquisition"
+        M1[Kommuniziere Verordnungen an Kunden]
+    end
+    subgraph "Lernende"
+        L1[Erlerne Verordnungsabläufe]
+    end
+    S1 --> A1
+    A2 --> P1
+    P2 --> H1
+    A2 --> F1
+    M1 --> P2
+    L1 --> H1
+                </div>
+            </div>
+
+            <div class="diagram-container">
+                <h4>Sequence-Diagramm (Zeitlicher Ablauf)</h4>
+                <div class="mermaid">
+sequenceDiagram
+    participant Strategisch
+    participant Administration
+    participant HR
+    participant Pflege
+    participant Finanzen
+    participant Marketing
+    participant Lernende
+    Strategisch->>Administration: Sende Vorgaben zu Verordnungen
+    Administration->>Pflege: Fordere SVO-Erstellung
+    Pflege->>Administration: Sende erstellte Verordnung
+    Administration->>Finanzen: Fordere Kostenanalyse
+    Finanzen->>Administration: Bestätige Budget
+    Pflege->>HR: Fordere Schulung
+    HR->>Lernende: Organisiere Ausbildung
+    Marketing->>Pflege: Sende Kundenfeedback
+                </div>
+            </div>
+
+            <div class="diagram-container">
+                <h4>Input/Output-Diagramm (Funktionssicht)</h4>
+                <div class="mermaid">
+graph LR
+    Input1[Patientendaten/RAI-HC] --> Process[Ablauf Verordnung]
+    Input2[HA-Unterschrift] --> Process
+    Process --> Output1[Erstellte SVO mit Stunden]
+    Process --> Output2[Dokumentation in Verua]
+    Process --> Output3[Angepasste Pflegeplanung]
+                </div>
+            </div>
+        </section>
+
+        <section id="checklists" class="content-section">
+            <h3>Checklisten (für alle 7 Abteilungen)</h3>
+            
+            <div class="checklist-container" data-dept="strategisch">
+                <h4>Strategisch - Ablauf Verordnung</h4>
+                <div class="checklist-section">
+                    <h5>Input-Checkliste:</h5>
+                    <ul>
+                        <li><input type="checkbox"> Marktanalysen zu Verordnungsrichtlinien (Quelle: Marketing)</li>
+                        <li><input type="checkbox"> Qualitätskennzahlen aus Verordnungen (Quelle: Pflege)</li>
+                    </ul>
+                </div>
+                <div class="checklist-section">
+                    <h5>Prozess-Checkliste:</h5>
+                    <ul>
+                        <li><input type="checkbox"> Schritt 1: Überwache Einhaltung von interRAI-Standards</li>
+                        <li><input type="checkbox"> Schritt 2: Evaluiere Auswirkungen auf Ziele</li>
+                    </ul>
+                </div>
+                <div class="checklist-section">
+                    <h5>Output-Checkliste:</h5>
+                    <ul>
+                        <li><input type="checkbox"> Lieferung 1: Strategische Ziele (an: Administration)</li>
+                        <li><input type="checkbox"> Lieferung 2: Budgetvorgaben (an: Finanzen)</li>
+                    </ul>
+                </div>
+                <div class="dependencies-section">
+                    <h5>Abhängigkeiten:</h5>
+                    <p><strong>Warten auf:</strong> Evaluationsdaten (Pflege)</p>
+                    <p><strong>Blockiert:</strong> Budgetplanung (Finanzen)</p>
+                </div>
+            </div>
+
+            <div class="checklist-container" data-dept="administration">
+                <h4>Administration - Ablauf Verordnung</h4>
+                <div class="checklist-section">
+                    <h5>Input-Checkliste:</h5>
+                    <ul>
+                        <li><input type="checkbox"> Strategievorgaben (Quelle: Strategisch)</li>
+                        <li><input type="checkbox"> Dokumentationsanfragen (Quelle: Pflege)</li>
+                    </ul>
+                </div>
+                <div class="checklist-section">
+                    <h5>Prozess-Checkliste:</h5>
+                    <ul>
+                        <li><input type="checkbox"> Schritt 1: Bestätige Verordnung in Verua</li>
+                        <li><input type="checkbox"> Schritt 2: Koordiniere HA-Unterschrift und Scans</li>
+                    </ul>
+                </div>
+                <div class="checklist-section">
+                    <h5>Output-Checkliste:</h5>
+                    <ul>
+                        <li><input type="checkbox"> Lieferung 1: Koordinierte Abläufe (an: Pflege)</li>
+                        <li><input type="checkbox"> Lieferung 2: Compliance-Reports (an: Strategisch)</li>
+                    </ul>
+                </div>
+                <div class="dependencies-section">
+                    <h5>Abhängigkeiten:</h5>
+                    <p><strong>Warten auf:</strong> SVO-Entwurf (Pflege)</p>
+                    <p><strong>Blockiert:</strong> Systemupdates (Intern)</p>
+                </div>
+            </div>
+
+            <div class="checklist-container" data-dept="hr">
+                <h4>HR - Ablauf Verordnung</h4>
+                <div class="checklist-section">
+                    <h5>Input-Checkliste:</h5>
+                    <ul>
+                        <li><input type="checkbox"> Personalbedarf für Verordnungen (Quelle: Pflege)</li>
+                        <li><input type="checkbox"> Schulungsanfragen (Quelle: Lernende)</li>
+                    </ul>
+                </div>
+                <div class="checklist-section">
+                    <h5>Prozess-Checkliste:</h5>
+                    <ul>
+                        <li><input type="checkbox"> Schritt 1: Schule zu SVO-Erstellung und RAI-HC</li>
+                        <li><input type="checkbox"> Schritt 2: Passe Einsatzpläne an</li>
+                    </ul>
+                </div>
+                <div class="checklist-section">
+                    <h5>Output-Checkliste:</h5>
+                    <ul>
+                        <li><input type="checkbox"> Lieferung 1: Schulungspläne (an: Lernende)</li>
+                        <li><input type="checkbox"> Lieferung 2: Personalakten (an: Administration)</li>
+                    </ul>
+                </div>
+                <div class="dependencies-section">
+                    <h5>Abhängigkeiten:</h5>
+                    <p><strong>Warten auf:</strong> Pflegefeedback (Pflege)</p>
+                    <p><strong>Blockiert:</strong> Ausbildung (Lernende)</p>
+                </div>
+            </div>
+
+            <div class="checklist-container" data-dept="pflege">
+                <h4>Pflege - Ablauf Verordnung</h4>
+                <div class="checklist-section">
+                    <h5>Input-Checkliste:</h5>
+                    <ul>
+                        <li><input type="checkbox"> Pflegeanweisungen und Patientendaten (Quelle: Administration)</li>
+                        <li><input type="checkbox"> Hygienestandards (Quelle: Strategisch)</li>
+                    </ul>
+                </div>
+                <div class="checklist-section">
+                    <h5>Prozess-Checkliste:</h5>
+                    <ul>
+                        <li><input type="checkbox"> Schritt 1: Erstelle SVO nach Bedarfsabklärung (RAI-HC)</li>
+                        <li><input type="checkbox"> Schritt 2: Stundenausrechnen und Pflegeplanung anpassen</li>
+                    </ul>
+                </div>
+                <div class="checklist-section">
+                    <h5>Output-Checkliste:</h5>
+                    <ul>
+                        <li><input type="checkbox"> Lieferung 1: Qualitätspflege und Dokumentation (an: Administration)</li>
+                        <li><input type="checkbox"> Lieferung 2: Hygienemaßnahmen (an: HR)</li>
+                    </ul>
+                </div>
+                <div class="dependencies-section">
+                    <h5>Abhängigkeiten:</h5>
+                    <p><strong>Warten auf:</strong> HA-Unterschrift (Extern)</p>
+                    <p><strong>Blockiert:</strong> Implementation (Intern)</p>
+                </div>
+            </div>
+
+            <div class="checklist-container" data-dept="finanzen">
+                <h4>Finanzen - Ablauf Verordnung</h4>
+                <div class="checklist-section">
+                    <h5>Input-Checkliste:</h5>
+                    <ul>
+                        <li><input type="checkbox"> Budgetvorgaben (Quelle: Strategisch)</li>
+                        <li><input type="checkbox"> Kostenstellen aus Verordnungen (Quelle: Administration)</li>
+                    </ul>
+                </div>
+                <div class="checklist-section">
+                    <h5>Prozess-Checkliste:</h5>
+                    <ul>
+                        <li><input type="checkbox"> Schritt 1: Analysiere Kosten von SVO-Maßnahmen</li>
+                        <li><input type="checkbox"> Schritt 2: Passe Budget an Verordnungsänderungen an</li>
+                    </ul>
+                </div>
+                <div class="checklist-section">
+                    <h5>Output-Checkliste:</h5>
+                    <ul>
+                        <li><input type="checkbox"> Lieferung 1: Kostenanalysen (an: Strategisch)</li>
+                        <li><input type="checkbox"> Lieferung 2: Budgetberichte (an: Administration)</li>
+                    </ul>
+                </div>
+                <div class="dependencies-section">
+                    <h5>Abhängigkeiten:</h5>
+                    <p><strong>Warten auf:</strong> Verordnungsaktualisierungen (Pflege)</p>
+                    <p><strong>Blockiert:</strong> Rechnungsstellung (Intern)</p>
+                </div>
+            </div>
+
+            <div class="checklist-container" data-dept="marketing">
+                <h4>Marketing & Akquisition - Ablauf Verordnung</h4>
+                <div class="checklist-section">
+                    <h5>Input-Checkliste:</h5>
+                    <ul>
+                        <li><input type="checkbox"> Qualitätsstandards (Quelle: Strategisch)</li>
+                        <li><input type="checkbox"> Kundenanfragen zu Verordnungen (Quelle: Pflege)</li>
+                    </ul>
+                </div>
+                <div class="checklist-section">
+                    <h5>Prozess-Checkliste:</h5>
+                    <ul>
+                        <li><input type="checkbox"> Schritt 1: Kommuniziere Verordnungen an Angehörige</li>
+                        <li><input type="checkbox"> Schritt 2: Integriere Feedback in Akquisition</li>
+                    </ul>
+                </div>
+                <div class="checklist-section">
+                    <h5>Output-Checkliste:</h5>
+                    <ul>
+                        <li><input type="checkbox"> Lieferung 1: Marketingmaterial (an: Pflege)</li>
+                        <li><input type="checkbox"> Lieferung 2: Bewerberpool (an: HR)</li>
+                    </ul>
+                </div>
+                <div class="dependencies-section">
+                    <h5>Abhängigkeiten:</h5>
+                    <p><strong>Warten auf:</strong> Fertige Verordnungen (Pflege)</p>
+                    <p><strong>Blockiert:</strong> Kundenakquisition (Intern)</p>
+                </div>
+            </div>
+
+            <div class="checklist-container" data-dept="lernende">
+                <h4>Lernende - Ablauf Verordnung</h4>
+                <div class="checklist-section">
+                    <h5>Input-Checkliste:</h5>
+                    <ul>
+                        <li><input type="checkbox"> Ausbildungspläne (Quelle: HR)</li>
+                        <li><input type="checkbox"> Schulungsinhalte zu SVO/RAI-HC (Quelle: Pflege)</li>
+                    </ul>
+                </div>
+                <div class="checklist-section">
+                    <h5>Prozess-Checkliste:</h5>
+                    <ul>
+                        <li><input type="checkbox"> Schritt 1: Erlerne Verordnungsabläufe und Bedarfsabklärung</li>
+                        <li><input type="checkbox"> Schritt 2: Dokumentiere Lernfortschritt</li>
+                    </ul>
+                </div>
+                <div class="checklist-section">
+                    <h5>Output-Checkliste:</h5>
+                    <ul>
+                        <li><input type="checkbox"> Lieferung 1: Lernberichte (an: HR)</li>
+                        <li><input type="checkbox"> Lieferung 2: Zertifikate (an: Strategisch)</li>
+                    </ul>
+                </div>
+                <div class="dependencies-section">
+                    <h5>Abhängigkeiten:</h5>
+                    <p><strong>Warten auf:</strong> Schulungspläne (HR)</p>
+                    <p><strong>Blockiert:</strong> Zertifizierung (Intern)</p>
+                </div>
+            </div>
+        </section>
+    </main>
+    </div>
+    <footer>
+        <p>&copy; 2025 Spitex Bemeda</p>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <!-- Global Search Functionality -->
+    <script src="js/global-search.js"></script>
+</body>
+</html>

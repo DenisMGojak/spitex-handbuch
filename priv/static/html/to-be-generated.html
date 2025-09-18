@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seite wird erstellt - Digitales Handbuch</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <header>
+        <h1>Digitales-Handbuch der Spitex Bemeda</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">Startseite</a></li>
+                <li><a href="hygiene.html">Hygiene und Infektionsprävention</a></li>
+                <li><a href="eintritt.html">Mitarbeitereintritt</a></li>
+                <li><a href="stunden-kuerzung.html">Stundenkürzung durch KK</a></li>
+                <li><a href="pflegeplanung.html">Pflegeplanung</a></li>
+                <li><input type="text" placeholder="Suche..." id="search"></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <section id="to-be-generated">
+            <div class="placeholder-content">
+                <h2>🚧 Diese Seite wird erstellt</h2>
+                <p class="page-info" id="page-info">Diese Seite ist noch nicht verfügbar.</p>
+                
+                <div class="generation-status">
+                    <h3>Status der Erstellung:</h3>
+                    <div class="status-item">
+                        <span class="status-icon">📝</span>
+                        <span class="status-text">Inhalt wird geplant</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="status-icon">⏳</span>
+                        <span class="status-text">Erstellung läuft</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="status-icon">🔍</span>
+                        <span class="status-text">Qualitätsprüfung ausstehend</span>
+                    </div>
+                </div>
+                
+                <div class="related-links">
+                    <h3>Verwandte Themen:</h3>
+                    <ul>
+                        <li><a href="index.html">Zurück zur Startseite</a></li>
+                        <li><a href="hygiene.html">Hygiene und Infektionsprävention</a></li>
+                        <li><a href="eintritt.html">Mitarbeitereintritt</a></li>
+                        <li><a href="stunden-kuerzung.html">Stundenkürzung durch KK</a></li>
+                        <li><a href="pflegeplanung.html">Pflegeplanung</a></li>
+                    </ul>
+                </div>
+                
+                <div class="contact-info">
+                    <h3>Fragen oder Anregungen?</h3>
+                    <p>Kontaktieren Sie die <a href="benutzer-profil.html?user=admin">Systemverwaltung</a> für weitere Informationen zu dieser Seite.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <p>&copy; 2025 Spitex Bemeda</p>
+    </footer>
+    <script src="js/script.js"></script>
+    <script>
+        // Get page name from URL parameter
+        document.addEventListener('DOMContentLoaded', function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const pageName = urlParams.get('page') || 'diese Seite';
+            const pageInfo = document.getElementById('page-info');
+            
+            if (pageName !== 'diese Seite') {
+                pageInfo.textContent = `Die Seite "${pageName}" wird derzeit erstellt und ist bald verfügbar.`;
+                document.title = `${pageName} - Wird erstellt - Digitales Handbuch`;
+            }
+        });
+    </script>
+</body>
+</html>
